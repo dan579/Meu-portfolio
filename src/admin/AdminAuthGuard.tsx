@@ -8,15 +8,15 @@ interface AdminAuthGuardProps {
 }
 
 export const AdminAuthGuard: React.FC<AdminAuthGuardProps> = ({ children }) => {
-  const { user, loading, isAuthorized, adminEmail, logout } = useAdminAuth();
+  const { user, loading, isAuthorized, logout } = useAdminAuth();
   const location = useLocation();
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#09090B] flex items-center justify-center p-4">
+      <div className="min-h-screen bg-[#F3F5F8] flex items-center justify-center p-4">
         <div className="flex flex-col items-center gap-3">
-          <div className="w-8 h-8 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
-          <p className="text-xs font-mono text-slate-400">Verificando autorização de acesso...</p>
+          <div className="w-8 h-8 border-2 border-[#2563EB] border-t-transparent rounded-full animate-spin" />
+          <p className="text-xs font-medium text-slate-600">Verificando autorização de acesso...</p>
         </div>
       </div>
     );
@@ -30,44 +30,44 @@ export const AdminAuthGuard: React.FC<AdminAuthGuardProps> = ({ children }) => {
   // Authenticated but unauthorized (Email mismatch: Rule of Single Account)
   if (!isAuthorized) {
     return (
-      <div className="min-h-screen bg-[#09090B] text-slate-100 flex items-center justify-center p-4">
-        <div className="w-full max-w-md bg-[#111113] border border-rose-900/60 rounded-2xl p-6 sm:p-8 space-y-6 shadow-2xl shadow-rose-950/20">
-          <div className="w-12 h-12 rounded-xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-center text-rose-400 mx-auto">
+      <div className="min-h-screen bg-[#F3F5F8] text-[#172033] flex items-center justify-center p-4">
+        <div className="w-full max-w-md bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl shadow-slate-900/5">
+          <div className="w-12 h-12 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-center text-rose-600 mx-auto">
             <ShieldAlert className="w-6 h-6" />
           </div>
 
-          <div className="text-center space-y-2">
-            <h1 className="text-xl font-bold text-white tracking-tight">
+          <div className="text-center space-y-1.5">
+            <h1 className="font-display text-xl font-bold text-[#172033] tracking-tight">
               Acesso Não Autorizado
             </h1>
-            <p className="text-xs text-slate-400 leading-relaxed">
-              O painel de administração é restrito exclusivamente ao proprietário do portfólio.
+            <p className="text-xs text-slate-600 leading-relaxed">
+              O painel de administração é restrito exclusivamente ao proprietário e contas autorizadas do portfólio.
             </p>
           </div>
 
-          <div className="bg-[#16161B] border border-slate-800 rounded-lg p-3 space-y-2 text-xs font-mono">
-            <div className="flex justify-between text-slate-400">
-              <span>Conta conectada:</span>
-              <span className="text-rose-300 truncate max-w-[200px]">{user.email}</span>
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2 text-xs">
+            <div className="flex items-center justify-between gap-2 text-slate-500">
+              <span>Conta conectada</span>
+              <span className="font-mono font-medium text-rose-700 truncate max-w-[210px]">{user.email}</span>
             </div>
-            <div className="flex justify-between text-slate-400 border-t border-slate-800/80 pt-2">
-              <span>Status de permissão:</span>
-              <span className="text-rose-400 font-semibold">Conta não autorizada no RLS</span>
+            <div className="flex items-center justify-between gap-2 text-slate-500 border-t border-slate-200 pt-2">
+              <span>Permissão</span>
+              <span className="text-rose-700 font-semibold">Não autorizada</span>
             </div>
           </div>
 
-          <div className="bg-rose-500/10 border border-rose-500/20 rounded-lg p-3 text-[11px] text-rose-300 leading-normal flex items-start gap-2">
-            <Lock className="w-4 h-4 shrink-0 mt-0.5" />
+          <div className="bg-rose-50 border border-rose-200 rounded-xl p-3 text-[11px] text-rose-800 leading-normal flex items-start gap-2">
+            <Lock className="w-4 h-4 shrink-0 mt-0.5 text-rose-600" />
             <span>
               <strong>Regra de Segurança:</strong> As políticas de RLS do banco PostgreSQL recusam qualquer operação de escrita de contas não autorizadas.
             </span>
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-3 pt-2">
+          <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
             <button
               onClick={() => logout()}
               id="admin-unauthorized-logout-btn"
-              className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-rose-600/20 hover:bg-rose-600/30 border border-rose-500/30 text-rose-300 text-xs font-bold transition-all cursor-pointer"
+              className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition-colors cursor-pointer"
             >
               <LogOut className="w-4 h-4" />
               <span>Desconectar Conta</span>
@@ -76,7 +76,7 @@ export const AdminAuthGuard: React.FC<AdminAuthGuardProps> = ({ children }) => {
             <a
               href="/"
               id="admin-unauthorized-back-btn"
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#18181D] hover:bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold transition-all"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-[#172033] text-xs font-semibold transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Site Público</span>

@@ -7,6 +7,12 @@ import { useAdminAuth } from '../../admin/AdminAuthContext.tsx';
 import { MediaPicker } from '../../admin/components/MediaPicker.tsx';
 import { MediaAsset } from '../../content/types.ts';
 import {
+  AdminConfirmDialog,
+  AdminErrorState,
+  AdminPageHeader,
+  AdminStatusBadge,
+} from '../../admin/components';
+import {
   User,
   Save,
   Check,
@@ -58,6 +64,7 @@ export const AdminProfilePage: React.FC = () => {
   const [adminActionLoading, setAdminActionLoading] = useState(false);
   const [adminActionMessage, setAdminActionMessage] = useState<string | null>(null);
   const [adminActionError, setAdminActionError] = useState<string | null>(null);
+  const [adminToRemoveEmail, setAdminToRemoveEmail] = useState<string | null>(null);
 
   // Helper checkers to avoid displaying outdated prompt v1 or transition texts
   const isOutdatedHeadline = (h?: string) => !h || h.toLowerCase().includes('transição') || h.toLowerCase().includes('transition') || h.includes('Analista de Sistemas & Infraestrutura • Redes') || h.includes('Systems & Infrastructure Analyst • Networks');
@@ -123,23 +130,27 @@ export const AdminProfilePage: React.FC = () => {
     }
   };
 
-  const handleRemoveAuthorizedAdmin = async (adminToRemove: string) => {
+  const handleRemoveAuthorizedAdmin = (adminToRemove: string) => {
     if (authorizedAdmins.length <= 1) {
       setAdminActionError('Operação negada: Não é permitido remover o único administrador restante.');
       return;
     }
-    if (!window.confirm(`Tem certeza que deseja remover ${adminToRemove} da lista de administradores autorizados?`)) {
-      return;
-    }
+    setAdminToRemoveEmail(adminToRemove);
+  };
+
+  const confirmRemoveAuthorizedAdmin = async () => {
+    if (!adminToRemoveEmail) return;
     setAdminActionLoading(true);
     setAdminActionError(null);
     setAdminActionMessage(null);
-    const { error } = await removeAdmin(adminToRemove);
+    const targetEmail = adminToRemoveEmail;
+    const { error } = await removeAdmin(targetEmail);
     setAdminActionLoading(false);
+    setAdminToRemoveEmail(null);
     if (error) {
       setAdminActionError(error.message || 'Falha ao remover administrador.');
     } else {
-      setAdminActionMessage(`E-mail ${adminToRemove} removido com sucesso.`);
+      setAdminActionMessage(`E-mail ${targetEmail} removido com sucesso.`);
       setTimeout(() => setAdminActionMessage(null), 4000);
     }
   };
@@ -451,69 +462,64 @@ export const AdminProfilePage: React.FC = () => {
   };
 
   return (
-    <form onSubmit={handleSaveProfile} className="space-y-8" id="admin-profile-form">
-      {/* Top Header & Save Button */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800/80">
-        <div>
-          <div className="flex items-center gap-2 text-blue-400 text-xs font-semibold uppercase tracking-wider mb-1">
-            <User className="w-4 h-4" />
-            <span>Administração • Perfil</span>
-          </div>
-          <h1 className="text-2xl font-extrabold text-white tracking-tight">
-            Perfil & Foco de Atuação
-          </h1>
-        </div>
-
-        <button
-          type="submit"
-          disabled={saving}
-          id="profile-save-btn"
-          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs transition-all shadow-lg shadow-blue-600/20 disabled:opacity-50 cursor-pointer"
-        >
-          {saving ? (
-            <>
-              <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-              <span>Gravando no Banco...</span>
-            </>
-          ) : (
-            <>
-              <Save className="w-4 h-4" />
-              <span>Salvar Alterações</span>
-            </>
-          )}
-        </button>
-      </div>
+    <form onSubmit={handleSaveProfile} className="space-y-6" id="admin-profile-form">
+      <AdminPageHeader
+        eyebrow="Meu Currículo"
+        title="Perfil profissional"
+        description="Gerencie sua apresentação, foto oficial, contatos, headline bilíngue, trajetória, formação, certificações e administradores autorizados."
+        icon={<User className="w-5 h-5" />}
+        actions={
+          <button
+            type="submit"
+            disabled={saving}
+            id="profile-save-btn"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-xs transition-colors shadow-xs disabled:opacity-50 cursor-pointer"
+          >
+            {saving ? (
+              <>
+                <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                <span>Salvando...</span>
+              </>
+            ) : (
+              <>
+                <Save className="w-4 h-4" />
+                <span>Salvar alterações</span>
+              </>
+            )}
+          </button>
+        }
+      />
 
       {/* Alert Notifications */}
       {successMessage && (
-        <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-4 text-xs font-semibold text-emerald-300 flex items-center gap-2">
-          <Check className="w-4 h-4 text-emerald-400" />
+        <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 text-xs font-semibold text-emerald-800 flex items-center gap-2">
+          <Check className="w-4 h-4 text-emerald-600 shrink-0" />
           <span>{successMessage}</span>
         </div>
       )}
 
       {errorMessage && (
-        <div className="bg-rose-500/10 border border-rose-500/30 rounded-xl p-4 text-xs font-semibold text-rose-300 flex items-center gap-2">
-          <AlertCircle className="w-4 h-4 text-rose-400" />
-          <span>{errorMessage}</span>
-        </div>
+        <AdminErrorState
+          message={errorMessage}
+          onDismiss={() => setErrorMessage(null)}
+        />
       )}
 
       {/* Language Switcher Tabs for Multilingual fields */}
-      <div className="flex items-center justify-between bg-[#111113] border border-slate-800 p-2 rounded-xl">
-        <div className="flex items-center gap-2 text-xs font-semibold text-slate-300 pl-2">
-          <Globe className="w-4 h-4 text-blue-400" />
-          <span>Idioma dos Textos Descritivos:</span>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white border border-slate-200/90 p-3 rounded-2xl shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+        <div className="flex items-center gap-2 text-xs font-semibold text-[#172033] pl-1">
+          <Globe className="w-4 h-4 text-[#2563EB]" />
+          <span>Idioma dos textos descritivos</span>
         </div>
 
-        <div className="flex items-center gap-1 bg-[#16161B] p-1 rounded-lg border border-slate-800">
+        <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200 self-start sm:self-auto">
           <button
             type="button"
             onClick={() => setActiveLangTab('pt')}
-            className={`px-3 py-1.5 rounded-md text-xs font-bold transition-all ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
               activeLangTab === 'pt'
-                ? 'bg-blue-600 text-white shadow-sm'
-                : 'text-slate-400 hover:text-white'
+                ? 'bg-[#2563EB] text-white shadow-xs'
+                : 'text-slate-600 hover:text-[#172033]'
             }`}
           >
             Português (PT-BR)
@@ -521,10 +527,10 @@ export const AdminProfilePage: React.FC = () => {
           <button
             type="button"
             onClick={() => setActiveLangTab('en')}
-            className={`px-3 py-1.5 rounded-md text-xs font-bold transition-all ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
               activeLangTab === 'en'
-                ? 'bg-blue-600 text-white shadow-sm'
-                : 'text-slate-400 hover:text-white'
+                ? 'bg-[#2563EB] text-white shadow-xs'
+                : 'text-slate-600 hover:text-[#172033]'
             }`}
           >
             English (EN-US)
@@ -533,49 +539,47 @@ export const AdminProfilePage: React.FC = () => {
       </div>
 
       {/* 1. Identification & Contact */}
-      <section className="bg-[#111113] border border-slate-800/90 rounded-xl p-6 space-y-6">
-        <h2 className="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-2">
-          <User className="w-4 h-4 text-blue-400" />
-          <span>1. Dados Cadastrais, Foto & Contato</span>
+      <section className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 space-y-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+        <h2 className="font-display text-sm font-bold text-[#172033] flex items-center gap-2 border-b border-slate-100 pb-3">
+          <User className="w-4 h-4 text-[#2563EB]" />
+          <span>1. Dados cadastrais, foto e contato</span>
         </h2>
 
         {/* Photo Avatar Management via Supabase Storage MediaPicker */}
-        <div className="bg-[#16161B] border border-slate-800 rounded-xl p-5 flex flex-col sm:flex-row items-start sm:items-center gap-5">
+        <div className="bg-slate-50/80 border border-slate-200 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center gap-5">
           {/* Round Avatar Preview */}
           <div className="relative shrink-0">
-            <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-tr from-blue-600 via-blue-500 to-cyan-400 p-[2px] shadow-xl shadow-blue-500/10 overflow-hidden flex items-center justify-center bg-[#111113]">
+            <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-tr from-[#2563EB] via-blue-500 to-[#06B6D4] p-[2px] shadow-md overflow-hidden flex items-center justify-center">
               {avatarUrl ? (
                 <img
                   src={avatarUrl}
                   alt={name || 'Avatar'}
                   referrerPolicy="no-referrer"
-                  className="w-full h-full rounded-full object-cover"
+                  className="w-full h-full rounded-full object-cover bg-white"
                 />
               ) : (
-                <div className="w-full h-full rounded-full bg-[#111113] flex items-center justify-center text-2xl font-extrabold text-blue-400 tracking-wider">
+                <div className="w-full h-full rounded-full bg-[#172033] flex items-center justify-center text-2xl font-extrabold text-white tracking-wider">
                   {initials || 'DS'}
                 </div>
               )}
             </div>
             {avatarUrl && (
-              <span className="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-emerald-500 border-2 border-[#16161B]" title="Foto ativa vinculada" />
+              <span className="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-emerald-500 border-2 border-white" title="Foto ativa vinculada" />
             )}
           </div>
 
           {/* Photo Controls & Recommendations */}
           <div className="space-y-3 flex-1">
             <div>
-              <div className="flex items-center gap-2">
-                <h3 className="text-sm font-bold text-white">Foto de Perfil (Avatar Oficial)</h3>
-                <span className="text-[10px] font-mono font-semibold text-blue-400 bg-blue-500/10 border border-blue-500/20 px-2 py-0.5 rounded">
-                  Supabase Storage • RLS
-                </span>
+              <div className="flex flex-wrap items-center gap-2">
+                <h3 className="text-sm font-bold text-[#172033]">Foto de perfil oficial</h3>
+                <AdminStatusBadge variant="info" label="Supabase Storage" />
               </div>
-              <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-                A foto de perfil é gerenciada como asset real de mídia do Supabase Storage e exibida na barra lateral, no cabeçalho e na apresentação pública.
+              <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                Gerenciada como arquivo real no Storage e exibida na apresentação pública e no currículo.
               </p>
-              <p className="text-[11px] text-slate-500 font-mono mt-1">
-                💡 <strong className="text-slate-400 font-semibold">Recomendado:</strong> imagem quadrada, proporção 1:1, mínimo 400x400px (Máx. 5MB • JPG, PNG, WEBP, SVG).
+              <p className="text-[11px] text-slate-500 mt-1">
+                Recomendado: imagem quadrada (1:1), mínimo 400×400 px, até 5 MB (JPG, PNG, WEBP, SVG).
               </p>
             </div>
 
@@ -585,10 +589,10 @@ export const AdminProfilePage: React.FC = () => {
                 type="button"
                 id="btn-change-avatar"
                 onClick={() => setIsMediaPickerOpen(true)}
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition-all shadow-md shadow-blue-600/20 cursor-pointer"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold transition-colors cursor-pointer"
               >
                 <Camera className="w-3.5 h-3.5" />
-                <span>{avatarUrl ? 'Alterar Foto de Perfil' : 'Selecionar Foto de Perfil'}</span>
+                <span>{avatarUrl ? 'Alterar foto' : 'Selecionar foto'}</span>
               </button>
 
               {avatarUrl && (
@@ -599,10 +603,10 @@ export const AdminProfilePage: React.FC = () => {
                     setAvatarMediaId(null);
                     setAvatarUrl(null);
                   }}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#1F1F24] hover:bg-rose-950/40 border border-slate-700 hover:border-rose-800 text-slate-300 hover:text-rose-300 text-xs font-semibold transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-rose-50 border border-slate-200 hover:border-rose-200 text-slate-700 hover:text-rose-700 text-xs font-semibold transition-colors cursor-pointer"
                 >
-                  <Trash2 className="w-3.5 h-3.5 text-rose-400" />
-                  <span>Remover Foto (Usar Iniciais)</span>
+                  <Trash2 className="w-3.5 h-3.5 text-rose-500" />
+                  <span>Remover foto</span>
                 </button>
               )}
             </div>
@@ -611,40 +615,40 @@ export const AdminProfilePage: React.FC = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
-            <label className="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">
-              Nome Completo
+            <label className="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
+              Nome completo
             </label>
             <input
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full bg-[#16161B] border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:border-blue-500 focus:outline-none"
+              className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
               required
             />
           </div>
 
           <div>
-            <label className="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">
-              Nome de Exibição
+            <label className="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
+              Nome de exibição
             </label>
             <input
               type="text"
               value={shortName}
               onChange={(e) => setShortName(e.target.value)}
-              className="w-full bg-[#16161B] border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:border-blue-500 focus:outline-none"
+              className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
               required
             />
           </div>
 
           <div>
-            <label className="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">
-              Iniciais (Avatar)
+            <label className="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
+              Iniciais (avatar)
             </label>
             <input
               type="text"
               value={initials}
               onChange={(e) => setInitials(e.target.value)}
-              className="w-full bg-[#16161B] border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:border-blue-500 focus:outline-none"
+              className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
               maxLength={4}
               required
             />
@@ -653,41 +657,41 @@ export const AdminProfilePage: React.FC = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
-            <label className="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">
+            <label className="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
               Localização
             </label>
             <input
               type="text"
               value={location}
               onChange={(e) => setLocation(e.target.value)}
-              className="w-full bg-[#16161B] border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:border-blue-500 focus:outline-none"
+              className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
               required
             />
           </div>
 
           <div>
-            <label className="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">
-              E-mail de Contato
+            <label className="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
+              E-mail de contato
             </label>
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full bg-[#16161B] border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:border-blue-500 focus:outline-none"
+              className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
               required
             />
           </div>
 
           <div>
-            <label className="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">
-              Status de Disponibilidade
+            <label className="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
+              Status de disponibilidade
             </label>
             {activeLangTab === 'pt' ? (
               <input
                 type="text"
                 value={availabilityPt}
                 onChange={(e) => setAvailabilityPt(e.target.value)}
-                className="w-full bg-[#16161B] border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:border-blue-500 focus:outline-none"
+                className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
                 required
               />
             ) : (
@@ -695,7 +699,7 @@ export const AdminProfilePage: React.FC = () => {
                 type="text"
                 value={availabilityEn}
                 onChange={(e) => setAvailabilityEn(e.target.value)}
-                className="w-full bg-[#16161B] border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:border-blue-500 focus:outline-none"
+                className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
                 required
               />
             )}
@@ -704,46 +708,47 @@ export const AdminProfilePage: React.FC = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">
+            <label className="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
               LinkedIn URL
             </label>
             <input
               type="text"
               value={linkedin}
               onChange={(e) => setLinkedin(e.target.value)}
-              className="w-full bg-[#16161B] border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:border-blue-500 focus:outline-none"
+              className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
             />
           </div>
           <div>
-            <label className="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">
+            <label className="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
               GitHub URL
             </label>
             <input
               type="text"
               value={github}
               onChange={(e) => setGithub(e.target.value)}
-              className="w-full bg-[#16161B] border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:border-blue-500 focus:outline-none"
+              className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
             />
           </div>
         </div>
       </section>
 
       {/* 2. Headline & Biografia */}
-      <section className="bg-[#111113] border border-slate-800/90 rounded-xl p-6 space-y-4">
-        <h2 className="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center justify-between">
-          <span className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-blue-400" />
-            <span>2. Cargos, Headline & Biografia</span>
-          </span>
-          <span className="text-[10px] font-mono text-blue-400 bg-blue-500/10 px-2 py-0.5 rounded border border-blue-500/20">
-            Editando: {activeLangTab === 'pt' ? 'Português' : 'English'}
-          </span>
-        </h2>
+      <section className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 space-y-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <h2 className="font-display text-sm font-bold text-[#172033] flex items-center gap-2">
+            <Sparkles className="w-4 h-4 text-[#2563EB]" />
+            <span>2. Cargos, headline e biografia</span>
+          </h2>
+          <AdminStatusBadge
+            variant="bilingual"
+            label={`Editando: ${activeLangTab === 'pt' ? 'Português' : 'English'}`}
+          />
+        </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">
-              Cargo Atual ({activeLangTab.toUpperCase()})
+            <label className="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
+              Cargo atual ({activeLangTab.toUpperCase()})
             </label>
             <input
               type="text"
@@ -751,14 +756,14 @@ export const AdminProfilePage: React.FC = () => {
               onChange={(e) =>
                 activeLangTab === 'pt' ? setCurrentRolePt(e.target.value) : setCurrentRoleEn(e.target.value)
               }
-              className="w-full bg-[#16161B] border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:border-blue-500 focus:outline-none"
+              className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
               required
             />
           </div>
 
           <div>
-            <label className="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">
-              Cargo Alvo ({activeLangTab.toUpperCase()})
+            <label className="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
+              Cargo alvo ({activeLangTab.toUpperCase()})
             </label>
             <input
               type="text"
@@ -766,15 +771,15 @@ export const AdminProfilePage: React.FC = () => {
               onChange={(e) =>
                 activeLangTab === 'pt' ? setTargetRolePt(e.target.value) : setTargetRoleEn(e.target.value)
               }
-              className="w-full bg-[#16161B] border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:border-blue-500 focus:outline-none"
+              className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
               required
             />
           </div>
         </div>
 
         <div>
-          <label className="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">
-            Headline Profissional ({activeLangTab.toUpperCase()})
+          <label className="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
+            Headline profissional ({activeLangTab.toUpperCase()})
           </label>
           <input
             type="text"
@@ -782,14 +787,14 @@ export const AdminProfilePage: React.FC = () => {
             onChange={(e) =>
               activeLangTab === 'pt' ? setHeadlinePt(e.target.value) : setHeadlineEn(e.target.value)
             }
-            className="w-full bg-[#16161B] border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:border-blue-500 focus:outline-none"
+            className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
             required
           />
         </div>
 
         <div>
-          <label className="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">
-            Resumo Curto (Short Summary - {activeLangTab.toUpperCase()})
+          <label className="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
+            Resumo curto ({activeLangTab.toUpperCase()})
           </label>
           <textarea
             rows={2}
@@ -797,14 +802,14 @@ export const AdminProfilePage: React.FC = () => {
             onChange={(e) =>
               activeLangTab === 'pt' ? setShortSummaryPt(e.target.value) : setShortSummaryEn(e.target.value)
             }
-            className="w-full bg-[#16161B] border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:border-blue-500 focus:outline-none leading-relaxed"
+            className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none leading-relaxed"
             required
           />
         </div>
 
         <div>
-          <label className="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">
-            Biografia Completa (Parágrafos separados por duas quebras de linha - {activeLangTab.toUpperCase()})
+          <label className="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
+            Biografia completa (parágrafos separados por linha em branco · {activeLangTab.toUpperCase()})
           </label>
           <textarea
             rows={5}
@@ -812,45 +817,45 @@ export const AdminProfilePage: React.FC = () => {
             onChange={(e) =>
               activeLangTab === 'pt' ? setFullBioPtText(e.target.value) : setFullBioEnText(e.target.value)
             }
-            className="w-full bg-[#16161B] border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:border-blue-500 focus:outline-none font-mono text-[11px] leading-relaxed"
+            className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none leading-relaxed"
             required
           />
         </div>
       </section>
 
       {/* 3. Formação Acadêmica (Education) */}
-      <section className="bg-[#111113] border border-slate-800/90 rounded-xl p-6 space-y-4">
-        <div className="flex items-center justify-between">
-          <h2 className="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-2">
-            <GraduationCap className="w-4 h-4 text-blue-400" />
-            <span>3. Formação Acadêmica & Graduação ({educationList.length})</span>
+      <section className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 space-y-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <h2 className="font-display text-sm font-bold text-[#172033] flex items-center gap-2">
+            <GraduationCap className="w-4 h-4 text-[#2563EB]" />
+            <span>3. Formação acadêmica ({educationList.length})</span>
           </h2>
 
           <button
             type="button"
             onClick={handleAddEducation}
             id="add-education-item-btn"
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#18181D] hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 transition-all cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-xs font-semibold text-[#172033] transition-colors cursor-pointer"
           >
-            <Plus className="w-3.5 h-3.5 text-blue-400" />
-            <span>Adicionar Curso</span>
+            <Plus className="w-3.5 h-3.5 text-[#2563EB]" />
+            <span>Adicionar curso</span>
           </button>
         </div>
 
-        <div className="space-y-4">
+        <div className="space-y-3">
           {educationList.map((edu, index) => (
             <div
               key={edu.id || index}
-              className="bg-[#15151A] border border-slate-800 rounded-xl p-4 space-y-3"
+              className="bg-slate-50/70 border border-slate-200 rounded-xl p-4 space-y-3"
             >
-              <div className="flex items-center justify-between border-b border-slate-800/80 pb-2">
-                <span className="text-xs font-bold text-white">Item #{index + 1}</span>
+              <div className="flex items-center justify-between border-b border-slate-200/70 pb-2">
+                <span className="text-xs font-bold text-[#172033]">Formação #{index + 1}</span>
                 <div className="flex items-center gap-1">
                   <button
                     type="button"
                     onClick={() => handleMoveEducation(index, 'up')}
                     disabled={index === 0}
-                    className="p-1 rounded bg-[#101013] text-slate-400 hover:text-white disabled:opacity-30"
+                    className="p-1.5 rounded-lg bg-white border border-slate-200 text-slate-600 hover:text-[#172033] disabled:opacity-30 cursor-pointer"
                     title="Mover para cima"
                   >
                     <MoveUp className="w-3.5 h-3.5" />
@@ -859,7 +864,7 @@ export const AdminProfilePage: React.FC = () => {
                     type="button"
                     onClick={() => handleMoveEducation(index, 'down')}
                     disabled={index === educationList.length - 1}
-                    className="p-1 rounded bg-[#101013] text-slate-400 hover:text-white disabled:opacity-30"
+                    className="p-1.5 rounded-lg bg-white border border-slate-200 text-slate-600 hover:text-[#172033] disabled:opacity-30 cursor-pointer"
                     title="Mover para baixo"
                   >
                     <MoveDown className="w-3.5 h-3.5" />
@@ -867,7 +872,7 @@ export const AdminProfilePage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => handleDeleteEducation(index)}
-                    className="p-1 rounded bg-rose-950/40 text-rose-400 hover:bg-rose-900/60"
+                    className="p-1.5 rounded-lg bg-white border border-rose-200 text-rose-600 hover:bg-rose-50 cursor-pointer"
                     title="Remover"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
@@ -877,51 +882,51 @@ export const AdminProfilePage: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[10px] font-semibold text-slate-400 uppercase mb-1">Instituição</label>
+                  <label className="block text-[10px] font-semibold text-slate-500 uppercase mb-1">Instituição</label>
                   <input
                     type="text"
                     value={edu.institution}
                     onChange={(e) => handleUpdateEducation(index, { institution: e.target.value })}
-                    className="w-full bg-[#101013] border border-slate-800 rounded px-2.5 py-1.5 text-xs text-white"
+                    className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-[#172033] focus:border-[#2563EB] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-semibold text-slate-400 uppercase mb-1">Curso / Grau</label>
+                  <label className="block text-[10px] font-semibold text-slate-500 uppercase mb-1">Curso / Grau</label>
                   <input
                     type="text"
                     value={edu.degree}
                     onChange={(e) => handleUpdateEducation(index, { degree: e.target.value })}
-                    className="w-full bg-[#101013] border border-slate-800 rounded px-2.5 py-1.5 text-xs text-white"
+                    className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-[#172033] focus:border-[#2563EB] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-[10px] font-semibold text-slate-400 uppercase mb-1">Área / Campo</label>
+                  <label className="block text-[10px] font-semibold text-slate-500 uppercase mb-1">Área / Campo</label>
                   <input
                     type="text"
                     value={edu.field}
                     onChange={(e) => handleUpdateEducation(index, { field: e.target.value })}
-                    className="w-full bg-[#101013] border border-slate-800 rounded px-2.5 py-1.5 text-xs text-white"
+                    className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-[#172033] focus:border-[#2563EB] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-semibold text-slate-400 uppercase mb-1">Período</label>
+                  <label className="block text-[10px] font-semibold text-slate-500 uppercase mb-1">Período</label>
                   <input
                     type="text"
                     value={edu.period}
                     onChange={(e) => handleUpdateEducation(index, { period: e.target.value })}
-                    className="w-full bg-[#101013] border border-slate-800 rounded px-2.5 py-1.5 text-xs text-white"
+                    className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-[#172033] focus:border-[#2563EB] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-semibold text-slate-400 uppercase mb-1">Status</label>
+                  <label className="block text-[10px] font-semibold text-slate-500 uppercase mb-1">Status</label>
                   <input
                     type="text"
                     value={edu.status}
                     onChange={(e) => handleUpdateEducation(index, { status: e.target.value })}
-                    className="w-full bg-[#101013] border border-slate-800 rounded px-2.5 py-1.5 text-xs text-white"
+                    className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-[#172033] focus:border-[#2563EB] focus:outline-none"
                   />
                 </div>
               </div>
@@ -931,21 +936,21 @@ export const AdminProfilePage: React.FC = () => {
       </section>
 
       {/* 4. Certificações (Certifications) */}
-      <section className="bg-[#111113] border border-slate-800/90 rounded-xl p-6 space-y-4">
-        <div className="flex items-center justify-between">
-          <h2 className="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-2">
-            <Award className="w-4 h-4 text-blue-400" />
-            <span>4. Certificações & Cursos Técnicos ({certificationsList.length})</span>
+      <section className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 space-y-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <h2 className="font-display text-sm font-bold text-[#172033] flex items-center gap-2">
+            <Award className="w-4 h-4 text-[#2563EB]" />
+            <span>4. Certificações e cursos técnicos ({certificationsList.length})</span>
           </h2>
 
           <button
             type="button"
             onClick={handleAddCertification}
             id="add-cert-item-btn"
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#18181D] hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 transition-all cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-xs font-semibold text-[#172033] transition-colors cursor-pointer"
           >
-            <Plus className="w-3.5 h-3.5 text-blue-400" />
-            <span>Adicionar Certificação</span>
+            <Plus className="w-3.5 h-3.5 text-[#2563EB]" />
+            <span>Adicionar certificação</span>
           </button>
         </div>
 
@@ -953,34 +958,34 @@ export const AdminProfilePage: React.FC = () => {
           {certificationsList.map((c, index) => (
             <div
               key={c.id || index}
-              className="bg-[#15151A] border border-slate-800 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3"
+              className="bg-slate-50/70 border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3"
             >
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 flex-1 w-full">
                 <div>
-                  <label className="block text-[10px] font-semibold text-slate-400 uppercase mb-1">Nome da Certificação</label>
+                  <label className="block text-[10px] font-semibold text-slate-500 uppercase mb-1">Nome da certificação</label>
                   <input
                     type="text"
                     value={c.name}
                     onChange={(e) => handleUpdateCertification(index, { name: e.target.value })}
-                    className="w-full bg-[#101013] border border-slate-800 rounded px-2.5 py-1.5 text-xs text-white"
+                    className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-[#172033] focus:border-[#2563EB] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-semibold text-slate-400 uppercase mb-1">Emissor / Órgão</label>
+                  <label className="block text-[10px] font-semibold text-slate-500 uppercase mb-1">Emissor / Órgão</label>
                   <input
                     type="text"
                     value={c.issuer}
                     onChange={(e) => handleUpdateCertification(index, { issuer: e.target.value })}
-                    className="w-full bg-[#101013] border border-slate-800 rounded px-2.5 py-1.5 text-xs text-white"
+                    className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-[#172033] focus:border-[#2563EB] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-semibold text-slate-400 uppercase mb-1">Ano de Conclusão</label>
+                  <label className="block text-[10px] font-semibold text-slate-500 uppercase mb-1">Ano de conclusão</label>
                   <input
                     type="text"
                     value={c.year}
                     onChange={(e) => handleUpdateCertification(index, { year: e.target.value })}
-                    className="w-full bg-[#101013] border border-slate-800 rounded px-2.5 py-1.5 text-xs text-white"
+                    className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-[#172033] focus:border-[#2563EB] focus:outline-none"
                   />
                 </div>
               </div>
@@ -990,7 +995,7 @@ export const AdminProfilePage: React.FC = () => {
                   type="button"
                   onClick={() => handleMoveCertification(index, 'up')}
                   disabled={index === 0}
-                  className="p-1 rounded bg-[#101013] text-slate-400 hover:text-white disabled:opacity-30"
+                  className="p-1.5 rounded-lg bg-white border border-slate-200 text-slate-600 hover:text-[#172033] disabled:opacity-30 cursor-pointer"
                 >
                   <MoveUp className="w-3.5 h-3.5" />
                 </button>
@@ -998,14 +1003,14 @@ export const AdminProfilePage: React.FC = () => {
                   type="button"
                   onClick={() => handleMoveCertification(index, 'down')}
                   disabled={index === certificationsList.length - 1}
-                  className="p-1 rounded bg-[#101013] text-slate-400 hover:text-white disabled:opacity-30"
+                  className="p-1.5 rounded-lg bg-white border border-slate-200 text-slate-600 hover:text-[#172033] disabled:opacity-30 cursor-pointer"
                 >
                   <MoveDown className="w-3.5 h-3.5" />
                 </button>
                 <button
                   type="button"
                   onClick={() => handleDeleteCertification(index)}
-                  className="p-1 rounded bg-rose-950/40 text-rose-400 hover:bg-rose-900/60"
+                  className="p-1.5 rounded-lg bg-white border border-rose-200 text-rose-600 hover:bg-rose-50 cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
@@ -1016,52 +1021,53 @@ export const AdminProfilePage: React.FC = () => {
       </section>
 
       {/* 5. Administradores Autorizados (Multi-Admin RLS) */}
-      <section className="bg-[#111113] border border-slate-800/90 rounded-xl p-6 space-y-5" id="admin-management-section">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800/80 pb-3">
+      <section className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 space-y-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)]" id="admin-management-section">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <div>
-            <h2 className="text-xs font-bold text-slate-200 uppercase tracking-wider flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-emerald-400" />
-              <span>5. Administradores Autorizados (Multi-Admin RLS)</span>
+            <h2 className="font-display text-sm font-bold text-[#172033] flex items-center gap-2">
+              <ShieldCheck className="w-4 h-4 text-emerald-600" />
+              <span>5. Administradores autorizados</span>
             </h2>
-            <p className="text-[11px] text-slate-400 mt-0.5">
-              Controle de contas com permissão de escrita e gestão via Row Level Security no PostgreSQL.
+            <p className="text-xs text-slate-500 mt-0.5">
+              Controle de contas com permissão de acesso e edição protegidas por RLS no Supabase.
             </p>
           </div>
-          <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-md self-start sm:self-auto">
-            {authorizedAdmins.length} {authorizedAdmins.length === 1 ? 'administrador ativo' : 'administradores ativos'}
-          </span>
+          <AdminStatusBadge
+            variant="complete"
+            label={`${authorizedAdmins.length} ${authorizedAdmins.length === 1 ? 'conta ativa' : 'contas ativas'}`}
+          />
         </div>
 
         {/* Security Info Card */}
-        <div className="bg-[#16161B] border border-slate-800 rounded-lg p-3.5 space-y-2 text-xs">
-          <div className="flex items-center gap-2 text-slate-300 font-semibold text-xs">
-            <Lock className="w-3.5 h-3.5 text-blue-400" />
-            <span>Regra de Autorização & Proteção Anti-Lockout</span>
+        <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-1.5 text-xs">
+          <div className="flex items-center gap-2 text-[#172033] font-semibold">
+            <Lock className="w-3.5 h-3.5 text-[#2563EB]" />
+            <span>Proteção anti-bloqueio</span>
           </div>
-          <p className="text-slate-400 text-[11px] leading-relaxed">
-            Todos os e-mails listados abaixo possuem privilégios de acesso ao painel e permissão de mutação nas tabelas do Supabase via função <code className="text-emerald-400 bg-emerald-500/10 px-1 py-0.5 rounded font-mono">is_authorized_admin()</code>. O banco de dados recusa automaticamente a exclusão do último administrador remanescente para evitar bloqueio acidental.
+          <p className="text-slate-600 text-[11px] leading-relaxed">
+            Os e-mails listados possuem permissão de escrita via <code className="text-emerald-700 bg-emerald-50 border border-emerald-200 px-1 py-0.5 rounded font-mono">is_authorized_admin()</code>. O banco impede a remoção do último administrador restante.
           </p>
         </div>
 
         {/* Action feedback */}
         {adminActionMessage && (
-          <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-lg text-emerald-300 text-xs flex items-center gap-2">
-            <Check className="w-4 h-4 shrink-0" />
+          <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 text-xs flex items-center gap-2">
+            <Check className="w-4 h-4 text-emerald-600 shrink-0" />
             <span>{adminActionMessage}</span>
           </div>
         )}
 
         {adminActionError && (
-          <div className="p-3 bg-rose-500/10 border border-rose-500/30 rounded-lg text-rose-300 text-xs flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 shrink-0" />
-            <span>{adminActionError}</span>
-          </div>
+          <AdminErrorState
+            message={adminActionError}
+            onDismiss={() => setAdminActionError(null)}
+          />
         )}
 
         {/* Add new admin form */}
-        <div className="bg-[#15151A] border border-slate-800 rounded-xl p-4 space-y-3">
-          <label className="block text-[10px] font-semibold text-slate-300 uppercase tracking-wider">
-            Autorizar Novo E-mail de Administrador
+        <div className="bg-slate-50/70 border border-slate-200 rounded-xl p-4 space-y-3">
+          <label className="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider">
+            Autorizar novo e-mail de administrador
           </label>
           <div className="flex flex-col sm:flex-row gap-2">
             <input
@@ -1069,27 +1075,27 @@ export const AdminProfilePage: React.FC = () => {
               value={newAdminEmail}
               onChange={(e) => setNewAdminEmail(e.target.value)}
               placeholder="novo.admin@exemplo.com"
-              className="flex-1 bg-[#101013] border border-slate-700 focus:border-blue-500 rounded-lg px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none transition-colors"
+              className="flex-1 bg-white border border-slate-200 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 rounded-xl px-3 py-2 text-xs text-[#172033] placeholder:text-slate-400 focus:outline-none transition-colors"
             />
             <button
               type="button"
               onClick={handleAddAuthorizedAdmin}
               disabled={adminActionLoading || !newAdminEmail.trim()}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-xs font-bold text-white transition-all cursor-pointer shadow-md shadow-blue-600/20"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-50 text-xs font-semibold text-white transition-colors cursor-pointer"
             >
               <UserPlus className="w-3.5 h-3.5" />
-              <span>{adminActionLoading ? 'Processando...' : 'Adicionar Administrador'}</span>
+              <span>{adminActionLoading ? 'Processando...' : 'Adicionar'}</span>
             </button>
           </div>
-          <p className="text-[10px] text-slate-500">
-            O usuário precisará ter uma conta criada no Supabase Auth correspondente a este e-mail para logar com sua senha.
+          <p className="text-[11px] text-slate-500">
+            O usuário também precisa ter conta criada no Supabase Auth com o mesmo e-mail.
           </p>
         </div>
 
         {/* List of current authorized admins */}
         <div className="space-y-2">
-          <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">
-            Administradores Atualmente Autorizados
+          <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+            Contas autorizadas
           </div>
           {authorizedAdmins.map((adm) => {
             const isCurrentUser = authUser?.email?.toLowerCase().trim() === adm.email.toLowerCase().trim();
@@ -1098,39 +1104,33 @@ export const AdminProfilePage: React.FC = () => {
             return (
               <div
                 key={adm.email}
-                className="bg-[#15151A] border border-slate-800 hover:border-slate-700/80 rounded-xl p-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 transition-colors"
+                className="bg-slate-50/60 border border-slate-200 rounded-xl p-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 shrink-0">
+                  <div className="w-8 h-8 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 shrink-0">
                     <ShieldCheck className="w-4 h-4" />
                   </div>
                   <div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-xs font-mono font-bold text-white">{adm.email}</span>
-                      {isCurrentUser && (
-                        <span className="text-[9px] font-mono text-blue-400 bg-blue-500/10 border border-blue-500/20 px-1.5 py-0.2 rounded">
-                          Sua Sessão
-                        </span>
-                      )}
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-xs font-mono font-bold text-[#172033]">{adm.email}</span>
+                      {isCurrentUser && <AdminStatusBadge variant="info" label="Sua sessão" />}
                     </div>
-                    <span className="text-[10px] text-slate-500 block">
-                      Autorizado em {new Date(adm.added_at).toLocaleDateString('pt-BR')} {adm.added_by ? `• Por ${adm.added_by}` : ''}
+                    <span className="text-[11px] text-slate-500 block">
+                      Autorizado em {new Date(adm.added_at).toLocaleDateString('pt-BR')} {adm.added_by ? `· Por ${adm.added_by}` : ''}
                     </span>
                   </div>
                 </div>
 
-                <div>
-                  <button
-                    type="button"
-                    onClick={() => handleRemoveAuthorizedAdmin(adm.email)}
-                    disabled={adminActionLoading || isOnlyAdmin}
-                    title={isOnlyAdmin ? 'Não é possível remover o único administrador restante' : 'Remover autorização'}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-950/30 hover:bg-rose-900/50 border border-rose-800/40 disabled:opacity-30 disabled:cursor-not-allowed text-rose-300 text-[11px] font-medium transition-all"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                    <span>Remover</span>
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => handleRemoveAuthorizedAdmin(adm.email)}
+                  disabled={adminActionLoading || isOnlyAdmin}
+                  title={isOnlyAdmin ? 'Não é possível remover o único administrador restante' : 'Remover autorização'}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-rose-50 border border-rose-200 disabled:opacity-35 disabled:cursor-not-allowed text-rose-700 text-xs font-medium transition-colors cursor-pointer"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                  <span>Remover</span>
+                </button>
               </div>
             );
           })}
@@ -1147,6 +1147,21 @@ export const AdminProfilePage: React.FC = () => {
           setAvatarUrl(asset.public_url);
           setIsMediaPickerOpen(false);
         }}
+      />
+
+      {/* Confirm Admin Removal Dialog */}
+      <AdminConfirmDialog
+        open={Boolean(adminToRemoveEmail)}
+        title="Remover administrador autorizado?"
+        description={
+          <>
+            A conta <strong className="text-[#172033]">{adminToRemoveEmail}</strong> perderá permissão de acesso e edição no painel administrativo.
+          </>
+        }
+        confirmLabel="Remover acesso"
+        loading={adminActionLoading}
+        onConfirm={confirmRemoveAuthorizedAdmin}
+        onCancel={() => setAdminToRemoveEmail(null)}
       />
     </form>
   );

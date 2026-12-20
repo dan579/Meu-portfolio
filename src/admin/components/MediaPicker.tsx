@@ -15,6 +15,7 @@ import {
   Eye,
   Info,
 } from 'lucide-react';
+import { AdminConfirmDialog } from './AdminConfirmDialog.tsx';
 
 interface MediaPickerProps {
   isOpen?: boolean;
@@ -264,15 +265,15 @@ export const MediaPicker: React.FC<MediaPickerProps> = ({
   if (isModal && !isOpen) return null;
 
   const content = (
-    <div className="flex flex-col h-full space-y-4">
+    <div className="flex flex-col h-full space-y-5">
       {/* Messages */}
       {errorMessage && (
-        <div className="bg-red-500/10 border border-red-500/20 text-red-400 p-3.5 rounded-xl text-xs flex items-start gap-2.5">
-          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+        <div className="bg-rose-50 border border-rose-200 text-rose-800 p-3.5 rounded-xl text-xs flex items-start gap-2.5">
+          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-600" />
           <div className="flex-1 font-medium">{errorMessage}</div>
           <button
             onClick={() => setErrorMessage(null)}
-            className="text-red-400/80 hover:text-red-300"
+            className="text-rose-500 hover:text-rose-800 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -280,14 +281,14 @@ export const MediaPicker: React.FC<MediaPickerProps> = ({
       )}
 
       {successMessage && (
-        <div className="bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 p-3 rounded-xl text-xs flex items-center justify-between">
+        <div className="bg-emerald-50 border border-emerald-200 text-emerald-800 p-3 rounded-xl text-xs flex items-center justify-between">
           <div className="flex items-center gap-2 font-medium">
-            <Check className="w-4 h-4" />
+            <Check className="w-4 h-4 text-emerald-600" />
             <span>{successMessage}</span>
           </div>
           <button
             onClick={() => setSuccessMessage(null)}
-            className="text-emerald-400/80 hover:text-emerald-300"
+            className="text-emerald-600 hover:text-emerald-900 cursor-pointer"
           >
             <X className="w-3.5 h-3.5" />
           </button>
@@ -295,16 +296,16 @@ export const MediaPicker: React.FC<MediaPickerProps> = ({
       )}
 
       {/* Upload Zone & Metadata */}
-      <div className="bg-[#141418] border border-slate-800 rounded-xl p-4 space-y-3">
-        <div className="flex items-center justify-between">
-          <span className="text-xs font-bold text-slate-200 uppercase tracking-wider flex items-center gap-1.5">
-            <UploadCloud className="w-4 h-4 text-blue-400" />
-            Enviar Nova Imagem (Máx. 5MB • JPEG, PNG, WEBP)
+      <div className="bg-slate-50/80 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3.5">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-xs font-semibold text-[#172033] flex items-center gap-2">
+            <UploadCloud className="w-4 h-4 text-[#2563EB]" />
+            Enviar nova imagem (máx. 5 MB · JPEG, PNG, WEBP, GIF, SVG)
           </span>
           <button
             type="button"
             onClick={fetchAssets}
-            className="text-xs text-slate-400 hover:text-white flex items-center gap-1 transition-colors"
+            className="text-xs font-medium text-slate-600 hover:text-[#2563EB] flex items-center gap-1.5 transition-colors cursor-pointer"
             title="Recarregar galeria"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
@@ -323,8 +324,8 @@ export const MediaPicker: React.FC<MediaPickerProps> = ({
           onClick={() => fileInputRef.current?.click()}
           className={`border-2 border-dashed rounded-xl p-6 flex flex-col items-center justify-center text-center cursor-pointer transition-all ${
             isDragging
-              ? 'border-blue-500 bg-blue-500/10'
-              : 'border-slate-800 hover:border-slate-700 bg-[#0D0D10]'
+              ? 'border-[#2563EB] bg-blue-50/70'
+              : 'border-slate-300 hover:border-[#2563EB]/60 bg-white'
           }`}
         >
           <input
@@ -338,14 +339,14 @@ export const MediaPicker: React.FC<MediaPickerProps> = ({
 
           {uploading ? (
             <div className="space-y-3 w-full max-w-xs">
-              <Loader2 className="w-8 h-8 text-blue-400 animate-spin mx-auto" />
-              <div className="space-y-1">
-                <span className="text-xs text-white font-medium block">
+              <Loader2 className="w-7 h-7 text-[#2563EB] animate-spin mx-auto" />
+              <div className="space-y-1.5">
+                <span className="text-xs text-[#172033] font-medium block">
                   Enviando arquivo para o Supabase Storage...
                 </span>
-                <div className="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
                   <div
-                    className="bg-blue-500 h-full transition-all duration-300"
+                    className="bg-[#2563EB] h-full transition-all duration-300"
                     style={{ width: `${uploadProgress}%` }}
                   />
                 </div>
@@ -353,28 +354,28 @@ export const MediaPicker: React.FC<MediaPickerProps> = ({
             </div>
           ) : (
             <div className="space-y-1.5">
-              <div className="w-10 h-10 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center mx-auto">
+              <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 text-[#2563EB] flex items-center justify-center mx-auto">
                 <FileImage className="w-5 h-5" />
               </div>
-              <p className="text-xs font-semibold text-slate-200">
+              <p className="text-xs font-semibold text-[#172033]">
                 Arraste uma imagem aqui ou clique para selecionar
               </p>
-              <p className="text-[11px] text-slate-500 font-mono">
-                Formatos aceitos: JPG, PNG, WEBP, GIF (Limite: 5MB)
+              <p className="text-[11px] text-slate-500">
+                Formatos aceitos: JPG, PNG, WEBP, GIF ou SVG (limite de 5 MB)
               </p>
             </div>
           )}
         </div>
 
         {/* Optional Alt Texts */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-0.5">
           <input
             type="text"
             placeholder="Texto alternativo acessível (PT)..."
             value={altPt}
             onChange={(e) => setAltPt(e.target.value)}
             disabled={uploading}
-            className="bg-[#0D0D10] border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-blue-500"
+            className="bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15"
           />
           <input
             type="text"
@@ -382,63 +383,63 @@ export const MediaPicker: React.FC<MediaPickerProps> = ({
             value={altEn}
             onChange={(e) => setAltEn(e.target.value)}
             disabled={uploading}
-            className="bg-[#0D0D10] border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-blue-500"
+            className="bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15"
           />
         </div>
       </div>
 
       {/* Library Filter & Count */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
-        <div className="relative w-full sm:w-72">
-          <Search className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div className="relative w-full sm:w-80">
+          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             placeholder="Buscar por nome ou descrição..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-[#141418] border border-slate-800 rounded-lg pl-9 pr-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500"
+            className="w-full bg-white border border-slate-200 rounded-xl pl-9 pr-3 py-2 text-xs text-[#172033] placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15"
           />
         </div>
 
-        <div className="text-xs text-slate-400 font-mono self-end sm:self-center">
-          {filteredAssets.length} {filteredAssets.length === 1 ? 'asset disponível' : 'assets disponíveis'}
+        <div className="text-xs font-medium text-slate-500 self-end sm:self-center">
+          {filteredAssets.length} {filteredAssets.length === 1 ? 'arquivo disponível' : 'arquivos disponíveis'}
         </div>
       </div>
 
       {/* Assets Grid */}
-      <div className="flex-1 overflow-y-auto min-h-[260px] max-h-[420px] pr-1">
+      <div className={`flex-1 overflow-y-auto min-h-[260px] ${isModal ? 'max-h-[420px]' : ''} pr-1`}>
         {loading ? (
           <div className="h-48 flex flex-col items-center justify-center text-slate-500 space-y-2">
-            <Loader2 className="w-6 h-6 animate-spin text-blue-400" />
-            <span className="text-xs font-mono">Carregando catálogo de mídia...</span>
+            <Loader2 className="w-6 h-6 animate-spin text-[#2563EB]" />
+            <span className="text-xs font-medium">Carregando biblioteca de mídia...</span>
           </div>
         ) : filteredAssets.length === 0 ? (
-          <div className="h-48 border border-slate-800/80 rounded-xl bg-[#0F0F12] flex flex-col items-center justify-center text-slate-500 text-center p-6 space-y-2">
-            <ImageIcon className="w-8 h-8 text-slate-600" />
-            <span className="text-xs font-medium text-slate-300">
-              {searchQuery ? 'Nenhum asset encontrado para a busca' : 'Nenhuma imagem enviada ainda'}
+          <div className="h-48 border border-dashed border-slate-300 rounded-2xl bg-slate-50/70 flex flex-col items-center justify-center text-slate-500 text-center p-6 space-y-1.5">
+            <ImageIcon className="w-8 h-8 text-slate-400" />
+            <span className="text-xs font-semibold text-[#172033]">
+              {searchQuery ? 'Nenhum arquivo encontrado para a busca' : 'Nenhuma imagem enviada ainda'}
             </span>
             <p className="text-[11px] text-slate-500 max-w-xs">
-              Faça upload de screenshots de projetos, diagramas de arquitetura ou assets para compor as galerias.
+              Faça upload de capturas de tela, diagramas de arquitetura ou imagens de projetos.
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5">
             {filteredAssets.map((asset) => {
               const isSelected = selectedAssetId === asset.id;
 
               return (
                 <div
                   key={asset.id}
-                  className={`group relative bg-[#111113] border rounded-xl overflow-hidden flex flex-col justify-between transition-all ${
+                  className={`group relative bg-white border rounded-xl overflow-hidden flex flex-col justify-between transition-all ${
                     isSelected
-                      ? 'border-blue-500 ring-2 ring-blue-500/20 bg-blue-950/10'
-                      : 'border-slate-800 hover:border-slate-700'
+                      ? 'border-[#2563EB] ring-2 ring-[#2563EB]/20'
+                      : 'border-slate-200 hover:border-slate-300 hover:shadow-sm'
                   }`}
                 >
                   {/* Thumbnail */}
                   <div
-                    className="relative aspect-video bg-[#0A0A0C] overflow-hidden cursor-pointer flex items-center justify-center"
+                    className="relative aspect-video bg-slate-100 overflow-hidden cursor-pointer flex items-center justify-center"
                     onClick={() => onSelect && onSelect(asset)}
                   >
                     <img
@@ -450,20 +451,20 @@ export const MediaPicker: React.FC<MediaPickerProps> = ({
                     />
 
                     {isSelected && (
-                      <div className="absolute top-2 right-2 bg-blue-500 text-white p-1 rounded-full shadow-lg">
+                      <div className="absolute top-2 right-2 bg-[#2563EB] text-white p-1 rounded-full shadow-md">
                         <Check className="w-3.5 h-3.5" />
                       </div>
                     )}
 
-                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-1.5">
+                    <div className="absolute inset-0 bg-[#0F172A]/45 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-1.5">
                       <button
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation();
                           setPreviewAsset(asset);
                         }}
-                        className="bg-black/70 hover:bg-slate-800 text-white p-1.5 rounded-lg text-xs"
-                        title="Visualizar Detalhes"
+                        className="bg-white hover:bg-slate-100 text-[#172033] p-1.5 rounded-lg shadow-sm cursor-pointer"
+                        title="Visualizar detalhes"
                       >
                         <Eye className="w-3.5 h-3.5" />
                       </button>
@@ -473,8 +474,8 @@ export const MediaPicker: React.FC<MediaPickerProps> = ({
                           e.stopPropagation();
                           setAssetToDelete(asset);
                         }}
-                        className="bg-red-950/80 hover:bg-red-900 border border-red-800/40 text-red-300 p-1.5 rounded-lg text-xs"
-                        title="Excluir Asset"
+                        className="bg-rose-600 hover:bg-rose-700 text-white p-1.5 rounded-lg shadow-sm cursor-pointer"
+                        title="Excluir arquivo"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -482,8 +483,8 @@ export const MediaPicker: React.FC<MediaPickerProps> = ({
                   </div>
 
                   {/* Info Footer */}
-                  <div className="p-2.5 space-y-1 bg-[#141418] border-t border-slate-800/80">
-                    <p className="text-[11px] font-semibold text-slate-200 truncate" title={asset.file_name}>
+                  <div className="p-2.5 space-y-1 bg-white border-t border-slate-100">
+                    <p className="text-[11px] font-semibold text-[#172033] truncate" title={asset.file_name}>
                       {asset.file_name}
                     </p>
                     <div className="flex items-center justify-between text-[10px] text-slate-500 font-mono">
@@ -495,10 +496,10 @@ export const MediaPicker: React.FC<MediaPickerProps> = ({
                       <button
                         type="button"
                         onClick={() => onSelect(asset)}
-                        className={`w-full mt-1.5 text-[10px] font-bold py-1 px-2 rounded flex items-center justify-center gap-1 transition-colors ${
+                        className={`w-full mt-1.5 text-[11px] font-semibold py-1.5 px-2 rounded-lg flex items-center justify-center gap-1 transition-colors cursor-pointer ${
                           isSelected
-                            ? 'bg-blue-600 text-white'
-                            : 'bg-slate-800/80 hover:bg-slate-700 text-slate-300'
+                            ? 'bg-[#2563EB] text-white'
+                            : 'bg-slate-100 hover:bg-blue-50 text-[#172033] hover:text-[#2563EB]'
                         }`}
                       >
                         {isSelected ? (
@@ -507,7 +508,7 @@ export const MediaPicker: React.FC<MediaPickerProps> = ({
                             <span>Selecionado</span>
                           </>
                         ) : (
-                          <span>Escolher Imagem</span>
+                          <span>Escolher imagem</span>
                         )}
                       </button>
                     )}
@@ -520,90 +521,69 @@ export const MediaPicker: React.FC<MediaPickerProps> = ({
       </div>
 
       {/* Delete Confirmation Modal */}
-      {assetToDelete && (
-        <div className="fixed inset-0 z-60 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#141418] border border-slate-800 rounded-xl p-5 max-w-sm w-full space-y-4 shadow-2xl">
-            <div className="flex items-center gap-3 text-red-400">
-              <div className="w-10 h-10 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center shrink-0">
-                <Trash2 className="w-5 h-5" />
+      <AdminConfirmDialog
+        open={Boolean(assetToDelete)}
+        title="Excluir arquivo de mídia?"
+        description={
+          assetToDelete ? (
+            <div className="space-y-2">
+              <p>Esta ação removerá o arquivo do Storage e do banco de dados.</p>
+              <div className="p-2.5 bg-slate-50 rounded-xl border border-slate-200 text-xs">
+                <span className="font-semibold text-[#172033] block truncate">{assetToDelete.file_name}</span>
+                <span className="text-slate-500 font-mono text-[11px] block truncate">{assetToDelete.storage_path}</span>
               </div>
-              <div>
-                <h4 className="text-sm font-bold text-white">Excluir Asset de Mídia?</h4>
-                <p className="text-xs text-slate-400">Esta ação removerá o arquivo do Storage e do banco de dados.</p>
-              </div>
             </div>
-
-            <div className="p-3 bg-[#0D0D10] rounded-lg border border-slate-800 space-y-1 text-xs">
-              <span className="font-semibold text-slate-200 block truncate">{assetToDelete.file_name}</span>
-              <span className="text-slate-500 font-mono text-[11px] block">{assetToDelete.storage_path}</span>
-            </div>
-
-            <div className="flex items-center justify-end gap-2 pt-2">
-              <button
-                type="button"
-                disabled={isDeleting}
-                onClick={() => setAssetToDelete(null)}
-                className="px-3 py-1.5 text-xs text-slate-400 hover:text-white rounded-lg"
-              >
-                Cancelar
-              </button>
-              <button
-                type="button"
-                disabled={isDeleting}
-                onClick={handleDeleteAsset}
-                className="px-4 py-1.5 text-xs bg-red-600 hover:bg-red-500 text-white font-bold rounded-lg flex items-center gap-1.5"
-              >
-                {isDeleting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : null}
-                <span>Confirmar Exclusão</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+          ) : null
+        }
+        confirmLabel="Confirmar exclusão"
+        loading={isDeleting}
+        onConfirm={handleDeleteAsset}
+        onCancel={() => setAssetToDelete(null)}
+      />
 
       {/* Asset Preview Modal */}
       {previewAsset && (
         <div
-          className="fixed inset-0 z-60 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-[70] bg-[#0F172A]/65 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6"
           onClick={() => setPreviewAsset(null)}
         >
           <div
-            className="bg-[#121215] border border-slate-800 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden flex flex-col shadow-2xl"
+            className="bg-white border border-slate-200 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden flex flex-col shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-800 bg-[#17171C]">
+            <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-200 bg-slate-50">
               <div className="truncate pr-4">
-                <h3 className="text-sm font-bold text-white truncate">{previewAsset.file_name}</h3>
-                <span className="text-[11px] text-slate-400 font-mono">{formatBytes(previewAsset.size_bytes)} • {previewAsset.mime_type}</span>
+                <h3 className="text-sm font-bold text-[#172033] truncate">{previewAsset.file_name}</h3>
+                <span className="text-[11px] text-slate-500 font-mono">{formatBytes(previewAsset.size_bytes)} · {previewAsset.mime_type}</span>
               </div>
               <button
                 type="button"
                 onClick={() => setPreviewAsset(null)}
-                className="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-slate-800 transition-colors"
+                className="text-slate-500 hover:text-[#172033] p-1.5 rounded-lg hover:bg-slate-200/70 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="p-4 bg-black/70 flex items-center justify-center overflow-auto max-h-[60vh]">
+            <div className="p-4 bg-slate-100 flex items-center justify-center overflow-auto max-h-[60vh]">
               <img
                 src={previewAsset.public_url}
                 alt={previewAsset.alt_text_pt || previewAsset.file_name}
                 referrerPolicy="no-referrer"
-                className="max-h-[55vh] max-w-full object-contain rounded-lg border border-slate-800"
+                className="max-h-[55vh] max-w-full object-contain rounded-lg border border-slate-200 bg-white shadow-sm"
               />
             </div>
 
-            <div className="p-4 bg-[#141418] border-t border-slate-800 space-y-2 text-xs">
-              <div className="flex items-center gap-1.5 text-blue-400 font-mono text-[11px]">
+            <div className="p-4 bg-white border-t border-slate-200 space-y-2 text-xs">
+              <div className="flex items-center gap-1.5 text-[#2563EB] font-semibold text-[11px]">
                 <Info className="w-3.5 h-3.5" />
-                <span>URL Pública:</span>
+                <span>URL Pública</span>
               </div>
               <input
                 type="text"
                 readOnly
                 value={previewAsset.public_url}
-                className="w-full bg-[#0D0D10] border border-slate-800 rounded px-3 py-1.5 font-mono text-[11px] text-slate-300 select-all"
+                className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 font-mono text-[11px] text-slate-700 select-all"
               />
             </div>
           </div>
@@ -618,28 +598,28 @@ export const MediaPicker: React.FC<MediaPickerProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
+      className="fixed inset-0 z-50 bg-[#0F172A]/60 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6"
       onClick={onClose}
     >
       <div
-        className="bg-[#0F0F12] border border-slate-800 rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden"
+        className="bg-white border border-slate-200 rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-[#141418]">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-blue-600/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+            <div className="w-9 h-9 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#2563EB]">
               <ImageIcon className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-white">Biblioteca de Mídia & Assets</h3>
-              <p className="text-[11px] text-slate-400">Selecione uma imagem existente ou faça upload direto</p>
+              <h3 className="font-display text-sm font-bold text-[#172033]">Biblioteca de Mídia</h3>
+              <p className="text-[11px] text-slate-500">Selecione uma imagem existente ou faça upload direto</p>
             </div>
           </div>
           {onClose && (
             <button
               type="button"
               onClick={onClose}
-              className="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-slate-800 transition-colors"
+              className="text-slate-500 hover:text-[#172033] p-1.5 rounded-lg hover:bg-slate-200/70 transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>

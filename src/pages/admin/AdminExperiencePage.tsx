@@ -22,6 +22,14 @@ import {
   MapPin,
   Calendar
 } from 'lucide-react';
+import {
+  AdminConfirmDialog,
+  AdminEmptyState,
+  AdminErrorState,
+  AdminLoadingState,
+  AdminPageHeader,
+  AdminStatusBadge,
+} from '../../admin/components';
 
 interface ExperienceRecord {
   id: string;
@@ -346,60 +354,60 @@ export const AdminExperiencePage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-8" id="admin-experiences-container">
-      {/* Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800/80">
-        <div>
-          <div className="flex items-center gap-2 text-blue-400 text-xs font-semibold uppercase tracking-wider mb-1">
-            <Briefcase className="w-4 h-4" />
-            <span>Administração • Experiência</span>
-          </div>
-          <h1 className="text-2xl font-extrabold text-white tracking-tight">
-            Experiência Profissional (CRUD)
-          </h1>
-          <p className="text-xs text-slate-400 mt-1">
-            Adicione, edite, reordene e alterne o status de publicação (publicado / rascunho).
-          </p>
-        </div>
-
-        <button
-          onClick={handleAddNew}
-          id="admin-add-experience-btn"
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs transition-all shadow-lg shadow-blue-600/20 cursor-pointer"
-        >
-          <Plus className="w-4 h-4" />
-          <span>Nova Experiência</span>
-        </button>
-      </div>
+    <div className="space-y-6" id="admin-experiences-container">
+      <AdminPageHeader
+        eyebrow="Meu Currículo"
+        title="Experiência profissional"
+        description="Adicione, edite, reordene e controle a publicação das suas experiências em português e inglês."
+        icon={<Briefcase className="w-5 h-5" />}
+        actions={
+          <button
+            onClick={handleAddNew}
+            id="admin-add-experience-btn"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-xs transition-colors shadow-xs cursor-pointer"
+          >
+            <Plus className="w-4 h-4" />
+            <span>Nova experiência</span>
+          </button>
+        }
+      />
 
       {/* Notifications */}
       {successMessage && (
-        <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-4 text-xs font-semibold text-emerald-300 flex items-center gap-2">
-          <Check className="w-4 h-4 text-emerald-400" />
+        <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 text-xs font-semibold text-emerald-800 flex items-center gap-2">
+          <Check className="w-4 h-4 text-emerald-600 shrink-0" />
           <span>{successMessage}</span>
         </div>
       )}
 
       {errorMessage && (
-        <div className="bg-rose-500/10 border border-rose-500/30 rounded-xl p-4 text-xs font-semibold text-rose-300 flex items-center gap-2">
-          <AlertCircle className="w-4 h-4 text-rose-400" />
-          <span>{errorMessage}</span>
-        </div>
+        <AdminErrorState
+          message={errorMessage}
+          onDismiss={() => setErrorMessage(null)}
+        />
       )}
 
-      {/* Experiences List Table / Cards */}
-      <div className="space-y-4">
+      {/* Experiences List */}
+      <div className="space-y-3.5">
+        {loading && experiences.length === 0 && (
+          <AdminLoadingState compact label="Carregando experiências..." />
+        )}
+
         {experiences.length === 0 && !loading && (
-          <div className="bg-[#111113] border border-slate-800 rounded-xl p-8 text-center space-y-3">
-            <p className="text-xs text-slate-400">Nenhuma experiência cadastrada.</p>
-            <button
-              onClick={handleAddNew}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-bold"
-            >
-              <Plus className="w-3.5 h-3.5" />
-              <span>Criar Primeira Experiência</span>
-            </button>
-          </div>
+          <AdminEmptyState
+            icon={<Briefcase className="w-5 h-5" />}
+            title="Nenhuma experiência cadastrada"
+            description="Adicione seu histórico profissional para exibir na linha do tempo pública e no currículo em PDF."
+            action={
+              <button
+                onClick={handleAddNew}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold cursor-pointer"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                <span>Criar primeira experiência</span>
+              </button>
+            }
+          />
         )}
 
         {experiences.map((exp, index) => {
@@ -407,148 +415,116 @@ export const AdminExperiencePage: React.FC = () => {
           return (
             <div
               key={exp.id}
-              className={`bg-[#111113] border rounded-xl p-5 transition-all space-y-4 ${
+              className={`bg-white border rounded-2xl p-5 transition-all space-y-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] ${
                 isPublished
-                  ? 'border-slate-800 hover:border-slate-700'
-                  : 'border-amber-500/30 bg-[#14120D]/60'
+                  ? 'border-slate-200/90 hover:border-slate-300'
+                  : 'border-amber-200 bg-amber-50/30'
               }`}
             >
               {/* Row Header */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div className="flex items-start sm:items-center gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-[#18181D] border border-slate-800 flex items-center justify-center text-blue-400 shrink-0">
+                <div className="flex items-start sm:items-center gap-3.5 min-w-0">
+                  <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#2563EB] shrink-0">
                     <Building className="w-4 h-4" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <h3 className="text-sm font-bold text-white tracking-tight">
+                      <h3 className="font-display text-sm font-bold text-[#172033] tracking-tight">
                         {exp.role_pt}
                       </h3>
                       {exp.is_current && (
-                        <span className="text-[10px] font-mono text-blue-400 bg-blue-500/10 border border-blue-500/20 px-1.5 py-0.2 rounded">
-                          Atual
-                        </span>
+                        <AdminStatusBadge variant="info" label="Atual" />
                       )}
-                      <span
-                        className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded border ${
-                          isPublished
-                            ? 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20'
-                            : 'text-amber-400 bg-amber-500/10 border-amber-500/20'
-                        }`}
-                      >
-                        {isPublished ? 'PUBLICADO' : 'RASCUNHO (Oculto)'}
-                      </span>
+                      <AdminStatusBadge
+                        variant={isPublished ? 'published' : 'draft'}
+                        label={isPublished ? 'Publicado' : 'Rascunho'}
+                        dot
+                      />
                     </div>
 
-                    <div className="flex items-center gap-3 text-xs text-slate-400 mt-1 flex-wrap">
-                      <span className="text-slate-300 font-semibold">{exp.company}</span>
-                      <span>•</span>
+                    <div className="flex items-center gap-2.5 text-xs text-slate-500 mt-1 flex-wrap">
+                      <span className="text-slate-700 font-semibold">{exp.company}</span>
+                      <span>·</span>
                       <span>{exp.location}</span>
-                      <span>•</span>
-                      <span className="font-mono text-[11px] text-slate-400">{exp.period_pt}</span>
+                      <span>·</span>
+                      <span className="font-mono text-[11px] text-slate-500">{exp.period_pt}</span>
                     </div>
                   </div>
                 </div>
 
                 {/* Actions Toolbar */}
                 <div className="flex items-center gap-1.5 self-end sm:self-center shrink-0">
-                  {/* Status Toggle Button */}
                   <button
                     onClick={() => handleToggleStatus(exp)}
                     id={`toggle-status-${exp.id}`}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
                       isPublished
-                        ? 'bg-[#18181D] hover:bg-slate-800 text-slate-300 border-slate-700'
-                        : 'bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border-emerald-500/30'
+                        ? 'bg-white hover:bg-slate-50 text-slate-700 border-slate-200'
+                        : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border-emerald-200'
                     }`}
-                    title={isPublished ? 'Mudar para Rascunho (Ocultar do site público)' : 'Publicar no site'}
+                    title={isPublished ? 'Mudar para rascunho' : 'Publicar no site'}
                   >
                     {isPublished ? (
                       <>
-                        <EyeOff className="w-3.5 h-3.5 text-amber-400" />
+                        <EyeOff className="w-3.5 h-3.5 text-amber-600" />
                         <span>Rascunho</span>
                       </>
                     ) : (
                       <>
-                        <Eye className="w-3.5 h-3.5 text-emerald-400" />
+                        <Eye className="w-3.5 h-3.5 text-emerald-600" />
                         <span>Publicar</span>
                       </>
                     )}
                   </button>
 
-                  {/* Move Up */}
                   <button
                     onClick={() => handleMoveOrder(index, 'up')}
                     disabled={index === 0}
-                    className="p-2 rounded-lg bg-[#16161B] hover:bg-slate-800 border border-slate-800 text-slate-400 hover:text-white disabled:opacity-30 cursor-pointer"
-                    title="Mover para Cima (Ordem)"
+                    className="p-2 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-600 hover:text-[#172033] disabled:opacity-30 cursor-pointer"
+                    title="Mover para cima"
                   >
                     <MoveUp className="w-3.5 h-3.5" />
                   </button>
 
-                  {/* Move Down */}
                   <button
                     onClick={() => handleMoveOrder(index, 'down')}
                     disabled={index === experiences.length - 1}
-                    className="p-2 rounded-lg bg-[#16161B] hover:bg-slate-800 border border-slate-800 text-slate-400 hover:text-white disabled:opacity-30 cursor-pointer"
-                    title="Mover para Baixo (Ordem)"
+                    className="p-2 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-600 hover:text-[#172033] disabled:opacity-30 cursor-pointer"
+                    title="Mover para baixo"
                   >
                     <MoveDown className="w-3.5 h-3.5" />
                   </button>
 
-                  {/* Edit */}
                   <button
                     onClick={() => handleEdit(exp)}
                     id={`edit-exp-${exp.id}`}
-                    className="p-2 rounded-lg bg-blue-600/10 hover:bg-blue-600/20 border border-blue-500/30 text-blue-400 hover:text-blue-300 cursor-pointer"
-                    title="Editar Experiência"
+                    className="p-2 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200 text-[#2563EB] cursor-pointer"
+                    title="Editar experiência"
                   >
                     <Edit2 className="w-3.5 h-3.5" />
                   </button>
 
-                  {/* Delete */}
                   <button
                     onClick={() => setDeleteConfirmId(exp.id)}
-                    className="p-2 rounded-lg bg-rose-600/10 hover:bg-rose-600/20 border border-rose-500/30 text-rose-400 hover:text-rose-300 cursor-pointer"
-                    title="Excluir Experiência"
+                    className="p-2 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-600 cursor-pointer"
+                    title="Excluir experiência"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
                 </div>
               </div>
 
-              {/* Technologies summary pills */}
+              {/* Technologies summary */}
               {exp.technologies && exp.technologies.length > 0 && (
-                <div className="flex flex-wrap gap-1.5 pt-2 border-t border-slate-800/60">
+                <div className="flex flex-wrap gap-1.5 pt-3 border-t border-slate-100">
                   {exp.technologies.map((t) => (
                     <span
                       key={t}
-                      className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#16161B] border border-slate-800 text-slate-400"
+                      className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-slate-700"
                     >
                       {t}
                     </span>
                   ))}
-                </div>
-              )}
-
-              {/* Delete confirmation prompt */}
-              {deleteConfirmId === exp.id && (
-                <div className="bg-rose-500/10 border border-rose-500/30 rounded-lg p-3 flex items-center justify-between gap-2 text-xs text-rose-300">
-                  <span>Tem certeza que deseja excluir esta experiência?</span>
-                  <div className="flex items-center gap-2">
-                    <button
-                      onClick={() => handleDelete(exp.id)}
-                      className="px-3 py-1 bg-rose-600 hover:bg-rose-500 text-white rounded font-bold text-xs cursor-pointer"
-                    >
-                      Confirmar
-                    </button>
-                    <button
-                      onClick={() => setDeleteConfirmId(null)}
-                      className="px-3 py-1 bg-[#16161B] hover:bg-slate-800 text-slate-300 rounded font-semibold text-xs cursor-pointer"
-                    >
-                      Cancelar
-                    </button>
-                  </div>
                 </div>
               )}
             </div>
@@ -556,27 +532,41 @@ export const AdminExperiencePage: React.FC = () => {
         })}
       </div>
 
+      {/* Delete Confirmation Dialog */}
+      <AdminConfirmDialog
+        open={Boolean(deleteConfirmId)}
+        title="Excluir experiência?"
+        description="Esta ação removerá a experiência do banco de dados e do currículo público."
+        confirmLabel="Confirmar exclusão"
+        onConfirm={() => {
+          if (deleteConfirmId) handleDelete(deleteConfirmId);
+        }}
+        onCancel={() => setDeleteConfirmId(null)}
+      />
+
       {/* CREATE / EDIT MODAL */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-[#111113] border border-slate-800 rounded-2xl w-full max-w-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+        <div className="fixed inset-0 z-50 bg-[#0F172A]/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
             {/* Modal Header */}
-            <div className="flex items-center justify-between p-5 border-b border-slate-800 bg-[#0E0E11]">
-              <div className="flex items-center gap-2">
-                <Briefcase className="w-5 h-5 text-blue-400" />
-                <h2 className="text-base font-bold text-white">
-                  {editingItem ? 'Editar Experiência' : 'Nova Experiência Profissional'}
+            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-[#2563EB]">
+                  <Briefcase className="w-4 h-4" />
+                </div>
+                <h2 className="font-display text-base font-bold text-[#172033]">
+                  {editingItem ? 'Editar experiência' : 'Nova experiência profissional'}
                 </h2>
               </div>
 
               <div className="flex items-center gap-3">
                 {/* Modal Language Switcher */}
-                <div className="flex items-center gap-1 bg-[#16161B] p-1 rounded-lg border border-slate-800">
+                <div className="flex items-center gap-1 bg-slate-200/70 p-1 rounded-lg">
                   <button
                     type="button"
                     onClick={() => setModalLangTab('pt')}
-                    className={`px-2.5 py-1 rounded text-xs font-bold ${
-                      modalLangTab === 'pt' ? 'bg-blue-600 text-white' : 'text-slate-400'
+                    className={`px-2.5 py-1 rounded text-xs font-semibold cursor-pointer ${
+                      modalLangTab === 'pt' ? 'bg-[#2563EB] text-white' : 'text-slate-600'
                     }`}
                   >
                     PT
@@ -584,8 +574,8 @@ export const AdminExperiencePage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setModalLangTab('en')}
-                    className={`px-2.5 py-1 rounded text-xs font-bold ${
-                      modalLangTab === 'en' ? 'bg-blue-600 text-white' : 'text-slate-400'
+                    className={`px-2.5 py-1 rounded text-xs font-semibold cursor-pointer ${
+                      modalLangTab === 'en' ? 'bg-[#2563EB] text-white' : 'text-slate-600'
                     }`}
                   >
                     EN
@@ -594,7 +584,7 @@ export const AdminExperiencePage: React.FC = () => {
 
                 <button
                   onClick={() => setIsModalOpen(false)}
-                  className="p-1 rounded-lg text-slate-400 hover:text-white"
+                  className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200/70 hover:text-[#172033] cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -605,7 +595,7 @@ export const AdminExperiencePage: React.FC = () => {
             <form onSubmit={handleSaveModal} className="p-6 space-y-5 overflow-y-auto flex-1">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">
+                  <label className="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
                     Cargo / Função ({modalLangTab.toUpperCase()})
                   </label>
                   <input
@@ -615,13 +605,13 @@ export const AdminExperiencePage: React.FC = () => {
                       modalLangTab === 'pt' ? setFormRolePt(e.target.value) : setFormRoleEn(e.target.value)
                     }
                     placeholder="Ex: Técnico de Suporte de TI (N1)"
-                    className="w-full bg-[#16161B] border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:border-blue-500 focus:outline-none"
+                    className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
                     required
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">
+                  <label className="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
                     Empresa / Instituição
                   </label>
                   <input
@@ -629,7 +619,7 @@ export const AdminExperiencePage: React.FC = () => {
                     value={formCompany}
                     onChange={(e) => setFormCompany(e.target.value)}
                     placeholder="Ex: UNIFENAS"
-                    className="w-full bg-[#16161B] border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:border-blue-500 focus:outline-none"
+                    className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
                     required
                   />
                 </div>
@@ -637,7 +627,7 @@ export const AdminExperiencePage: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">
+                  <label className="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
                     Localização
                   </label>
                   <input
@@ -645,13 +635,13 @@ export const AdminExperiencePage: React.FC = () => {
                     value={formLocation}
                     onChange={(e) => setFormLocation(e.target.value)}
                     placeholder="Belo Horizonte, MG"
-                    className="w-full bg-[#16161B] border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:border-blue-500 focus:outline-none"
+                    className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
                     required
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">
+                  <label className="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
                     Período ({modalLangTab.toUpperCase()})
                   </label>
                   <input
@@ -661,14 +651,14 @@ export const AdminExperiencePage: React.FC = () => {
                       modalLangTab === 'pt' ? setFormPeriodPt(e.target.value) : setFormPeriodEn(e.target.value)
                     }
                     placeholder="Ex: 2023 — Presente"
-                    className="w-full bg-[#16161B] border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:border-blue-500 focus:outline-none"
+                    className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
                     required
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">
-                    Tipo de Atuação ({modalLangTab.toUpperCase()})
+                  <label className="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
+                    Tipo de atuação ({modalLangTab.toUpperCase()})
                   </label>
                   <input
                     type="text"
@@ -676,41 +666,41 @@ export const AdminExperiencePage: React.FC = () => {
                     onChange={(e) =>
                       modalLangTab === 'pt' ? setFormTypePt(e.target.value) : setFormTypeEn(e.target.value)
                     }
-                    placeholder="Ex: Presencial • Universitária"
-                    className="w-full bg-[#16161B] border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:border-blue-500 focus:outline-none"
+                    placeholder="Ex: Presencial · Universitária"
+                    className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
                     required
                   />
                 </div>
               </div>
 
               {/* Status and Current flags */}
-              <div className="flex items-center gap-6 p-3 bg-[#16161B] border border-slate-800 rounded-xl">
-                <label className="flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+              <div className="flex flex-wrap items-center gap-4 p-3.5 bg-slate-50 border border-slate-200 rounded-xl">
+                <label className="flex items-center gap-2 text-xs font-medium text-[#172033] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={formIsCurrent}
                     onChange={(e) => setFormIsCurrent(e.target.checked)}
-                    className="rounded accent-blue-500"
+                    className="rounded accent-[#2563EB]"
                   />
-                  <span>Posição Atual (Em atividade)</span>
+                  <span>Posição atual (em atividade)</span>
                 </label>
 
-                <div className="flex items-center gap-2 ml-auto">
-                  <span className="text-xs text-slate-400">Status:</span>
+                <div className="flex items-center gap-2 sm:ml-auto">
+                  <span className="text-xs font-medium text-slate-600">Status:</span>
                   <select
                     value={formStatus}
                     onChange={(e) => setFormStatus(e.target.value as any)}
-                    className="bg-[#101013] border border-slate-800 rounded px-2.5 py-1 text-xs text-white focus:outline-none"
+                    className="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-[#172033] focus:outline-none focus:border-[#2563EB]"
                   >
-                    <option value="published">Publicado (Visível no site)</option>
-                    <option value="draft">Rascunho (Oculto)</option>
+                    <option value="published">Publicado (visível no site)</option>
+                    <option value="draft">Rascunho (oculto)</option>
                   </select>
                 </div>
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">
-                  Resumo Geral da Atuação ({modalLangTab.toUpperCase()})
+                <label className="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
+                  Resumo geral da atuação ({modalLangTab.toUpperCase()})
                 </label>
                 <textarea
                   rows={2}
@@ -718,14 +708,14 @@ export const AdminExperiencePage: React.FC = () => {
                   onChange={(e) =>
                     modalLangTab === 'pt' ? setFormSummaryPt(e.target.value) : setFormSummaryEn(e.target.value)
                   }
-                  className="w-full bg-[#16161B] border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:border-blue-500 focus:outline-none leading-relaxed"
+                  className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none leading-relaxed"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">
-                  Responsabilidades & Rotinas (Uma por linha - {modalLangTab.toUpperCase()})
+                <label className="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
+                  Responsabilidades e rotinas (uma por linha · {modalLangTab.toUpperCase()})
                 </label>
                 <textarea
                   rows={4}
@@ -736,27 +726,27 @@ export const AdminExperiencePage: React.FC = () => {
                       : setFormResponsibilitiesEn(e.target.value)
                   }
                   placeholder="Atendimento N1/N2 via GLPI...&#10;Gerenciamento de identidades no Active Directory..."
-                  className="w-full bg-[#16161B] border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:border-blue-500 focus:outline-none font-mono text-[11px] leading-relaxed"
+                  className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none leading-relaxed"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">
-                  Tecnologias & Ferramentas Utilizadas (Separadas por vírgula)
+                <label className="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
+                  Tecnologias e ferramentas (separadas por vírgula)
                 </label>
                 <input
                   type="text"
                   value={formTechnologies}
                   onChange={(e) => setFormTechnologies(e.target.value)}
                   placeholder="Active Directory, Windows Server, Proxmox VE, GLPI, Zabbix, pfSense, MikroTik"
-                  className="w-full bg-[#16161B] border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:border-blue-500 focus:outline-none"
+                  className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">
-                  Conquistas & Resultados Chave (Opcional - Uma por linha - {modalLangTab.toUpperCase()})
+                <label className="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
+                  Conquistas e resultados-chave (opcional · uma por linha · {modalLangTab.toUpperCase()})
                 </label>
                 <textarea
                   rows={2}
@@ -767,16 +757,16 @@ export const AdminExperiencePage: React.FC = () => {
                       : setFormAchievementsEn(e.target.value)
                   }
                   placeholder="Redução do tempo médio de resolução de chamados em 30%..."
-                  className="w-full bg-[#16161B] border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:border-blue-500 focus:outline-none font-mono text-[11px] leading-relaxed"
+                  className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none leading-relaxed"
                 />
               </div>
 
               {/* Modal Footer */}
-              <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-800">
+              <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-slate-200">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 rounded-lg bg-[#16161B] hover:bg-slate-800 text-slate-300 text-xs font-semibold"
+                  className="px-4 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold cursor-pointer"
                 >
                   Cancelar
                 </button>
@@ -784,10 +774,10 @@ export const AdminExperiencePage: React.FC = () => {
                 <button
                   type="submit"
                   id="save-experience-modal-btn"
-                  className="inline-flex items-center gap-2 px-5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-md shadow-blue-600/20 cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold shadow-xs cursor-pointer"
                 >
                   <Save className="w-4 h-4" />
-                  <span>Salvar Experiência</span>
+                  <span>Salvar experiência</span>
                 </button>
               </div>
             </form>

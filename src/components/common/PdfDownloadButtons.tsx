@@ -45,19 +45,19 @@ export const PdfDownloadButtons: React.FC<PdfDownloadButtonsProps> = ({
 
   if (variant === 'admin') {
     return (
-      <div className={`bg-[#111115]/90 border border-slate-800/80 rounded-2xl p-5 space-y-4 shadow-lg ${className}`}>
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800/60 pb-3">
+      <div className={`bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 space-y-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] ${className}`}>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3.5">
           <div>
-            <div className="flex items-center gap-2 text-xs font-bold text-blue-400 uppercase tracking-wider">
-              <Download className="w-4 h-4" />
-              <span>Geração de PDF em Tempo Real (Fase 7)</span>
+            <div className="flex items-center gap-2 text-xs font-bold text-[#172033]">
+              <Download className="w-4 h-4 text-[#2563EB]" />
+              <span>Exportação de Currículo e Portfólio em PDF</span>
             </div>
-            <p className="text-xs text-slate-400 mt-0.5">
-              Documentos compilados dinamicamente com os dados mais recentes do Supabase.
+            <p className="text-xs text-slate-500 mt-0.5">
+              Documentos gerados no navegador no idioma ativo ({content.language.toUpperCase()}) com os dados atuais do portfólio.
             </p>
           </div>
-          <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-0.5 rounded-md shrink-0 self-start sm:self-auto">
-            Client-Side • @react-pdf/renderer
+          <span className="inline-flex items-center rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-600 shrink-0 self-start sm:self-auto">
+            Geração local
           </span>
         </div>
 
@@ -67,28 +67,28 @@ export const PdfDownloadButtons: React.FC<PdfDownloadButtonsProps> = ({
             onClick={handleDownloadResume}
             disabled={loadingResume || loadingPortfolio}
             id="admin-download-resume-btn"
-            className="flex items-center justify-between p-3.5 rounded-xl bg-[#16161c] hover:bg-[#1b1b24] border border-slate-800/80 hover:border-blue-500/40 transition-all duration-200 text-left group cursor-pointer disabled:opacity-50 hover:-translate-y-0.5 shadow-sm"
+            className="flex items-center justify-between p-4 rounded-xl bg-slate-50/70 hover:bg-blue-50/50 border border-slate-200 hover:border-[#2563EB]/40 transition-all duration-200 text-left group cursor-pointer disabled:opacity-50"
           >
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 group-hover:scale-105 transition-transform shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#2563EB] shrink-0">
                 {loadingResume ? (
-                  <Loader2 className="w-4 h-4 animate-spin text-blue-400" />
+                  <Loader2 className="w-4 h-4 animate-spin text-[#2563EB]" />
                 ) : downloadSuccess === 'resume' ? (
-                  <Check className="w-4 h-4 text-emerald-400" />
+                  <Check className="w-4 h-4 text-emerald-600" />
                 ) : (
                   <FileText className="w-4 h-4" />
                 )}
               </div>
               <div>
-                <h4 className="text-xs font-bold text-white group-hover:text-blue-400 transition-colors">
+                <h4 className="text-xs font-bold text-[#172033] group-hover:text-[#2563EB] transition-colors">
                   Baixar Currículo (PDF)
                 </h4>
-                <p className="text-[11px] text-slate-400 mt-0.5">
+                <p className="text-[11px] text-slate-500 mt-0.5">
                   Formato ATS • Enxuto (até 2 págs)
                 </p>
               </div>
             </div>
-            <Download className="w-4 h-4 text-slate-500 group-hover:text-blue-400 group-hover:translate-y-0.5 transition-all shrink-0 ml-2" />
+            <Download className="w-4 h-4 text-slate-400 group-hover:text-[#2563EB] transition-colors shrink-0 ml-2" />
           </button>
 
           {/* Botão Portfólio */}
@@ -96,28 +96,28 @@ export const PdfDownloadButtons: React.FC<PdfDownloadButtonsProps> = ({
             onClick={handleDownloadPortfolio}
             disabled={loadingResume || loadingPortfolio}
             id="admin-download-portfolio-btn"
-            className="flex items-center justify-between p-3.5 rounded-xl bg-[#16161c] hover:bg-[#1b1b24] border border-slate-800/80 hover:border-emerald-500/40 transition-all duration-200 text-left group cursor-pointer disabled:opacity-50 hover:-translate-y-0.5 shadow-sm"
+            className="flex items-center justify-between p-4 rounded-xl bg-slate-50/70 hover:bg-cyan-50/50 border border-slate-200 hover:border-[#06B6D4]/50 transition-all duration-200 text-left group cursor-pointer disabled:opacity-50"
           >
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 group-hover:scale-105 transition-transform shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-cyan-50 border border-cyan-100 flex items-center justify-center text-[#0891B2] shrink-0">
                 {loadingPortfolio ? (
-                  <Loader2 className="w-4 h-4 animate-spin text-emerald-400" />
+                  <Loader2 className="w-4 h-4 animate-spin text-[#0891B2]" />
                 ) : downloadSuccess === 'portfolio' ? (
-                  <Check className="w-4 h-4 text-emerald-400" />
+                  <Check className="w-4 h-4 text-emerald-600" />
                 ) : (
                   <BookOpen className="w-4 h-4" />
                 )}
               </div>
               <div>
-                <h4 className="text-xs font-bold text-white group-hover:text-emerald-400 transition-colors">
+                <h4 className="text-xs font-bold text-[#172033] group-hover:text-[#0891B2] transition-colors">
                   Baixar Portfólio (PDF)
                 </h4>
-                <p className="text-[11px] text-slate-400 mt-0.5">
-                  Visual completo • Cases & QR Code (até 4 págs)
+                <p className="text-[11px] text-slate-500 mt-0.5">
+                  Visual completo • Cases e QR Code
                 </p>
               </div>
             </div>
-            <Download className="w-4 h-4 text-slate-500 group-hover:text-emerald-400 group-hover:translate-y-0.5 transition-all shrink-0 ml-2" />
+            <Download className="w-4 h-4 text-slate-400 group-hover:text-[#0891B2] transition-colors shrink-0 ml-2" />
           </button>
         </div>
       </div>

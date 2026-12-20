@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAdminAuth } from '../../admin/AdminAuthContext.tsx';
 import {
-  ShieldCheck,
   Lock,
   ArrowLeft,
   AlertCircle,
@@ -10,7 +9,8 @@ import {
   KeyRound,
   LogIn,
   Eye,
-  EyeOff
+  EyeOff,
+  Database,
 } from 'lucide-react';
 import { BrandLogo } from '../../components/common/BrandLogo.tsx';
 
@@ -64,122 +64,151 @@ export const AdminLoginPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#09090B] text-slate-100 flex items-center justify-center p-4">
-      <div className="w-full max-w-md bg-[#111113] border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-6 shadow-2xl shadow-black/60 relative overflow-hidden">
-        {/* Subtle accent glow */}
-        <div className="absolute top-0 right-0 w-48 h-48 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
-
-        {/* Header */}
-        <div className="space-y-3 text-center">
-          <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mx-auto shadow-inner">
-            <BrandLogo surface="dark" className="w-10 h-10 object-contain" />
-          </div>
-          <h1 className="text-2xl font-extrabold text-white tracking-tight font-heading">
-            Painel de Administração
-          </h1>
-          <p className="text-xs text-slate-400">
-            DS Sistemas & Soluções • Gestão de Conteúdo Relacional
-          </p>
-        </div>
-
-        {/* Security Rule Notice */}
-        <div className="bg-[#16161B] border border-slate-800 rounded-xl p-3.5 space-y-2 text-xs">
-          <div className="flex items-center gap-2 text-blue-400 font-bold">
-            <Lock className="w-3.5 h-3.5" />
-            <span>Regra de Conta Única & RLS</span>
-          </div>
-          <p className="text-slate-300 text-[11px] leading-relaxed">
-            O acesso a este painel e todas as operações de mutação no banco PostgreSQL são protegidos por Row Level Security (RLS) e restritos exclusivamente à conta autenticada do administrador.
-          </p>
-        </div>
-
-        {errorMsg && (
-          <div className="bg-rose-500/10 border border-rose-500/30 rounded-xl p-3 text-xs text-rose-300 flex items-start gap-2">
-            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-            <span>{errorMsg}</span>
-          </div>
-        )}
-
-        {/* Password Login Form */}
-        <form onSubmit={handlePasswordLogin} className="space-y-4 pt-1">
-          <div className="space-y-1.5">
-            <label className="text-[11px] font-bold text-slate-300 uppercase tracking-wider block">
-              E-mail do Administrador
-            </label>
-            <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
-                <Mail className="w-4 h-4" />
+    <div className="min-h-screen bg-[#F3F5F8] text-[#172033] flex items-center justify-center p-4 sm:p-6">
+      <div className="w-full max-w-4xl overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-900/5 grid lg:grid-cols-12">
+        {/* Left Navy Brand Column */}
+        <div className="lg:col-span-5 bg-[#172033] text-white p-8 sm:p-10 flex flex-col justify-between gap-8">
+          <div className="space-y-6">
+            <div className="flex items-center gap-3">
+              <div className="w-11 h-11 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0">
+                <BrandLogo surface="dark" className="w-7 h-7 object-contain" />
               </div>
-              <input
-                type="email"
-                name="email"
-                autoComplete="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="seu.email@exemplo.com"
-                required
-                className="w-full pl-9 pr-3 py-2.5 bg-[#16161B] border border-slate-700 focus:border-blue-500 rounded-xl text-xs text-slate-200 focus:outline-none transition-colors"
-              />
+              <div>
+                <p className="font-display text-sm font-bold tracking-tight text-white">
+                  Interactive CV
+                </p>
+                <p className="text-[11px] font-medium text-[#06B6D4]">
+                  DS Sistemas & Soluções
+                </p>
+              </div>
+            </div>
+
+            <div className="space-y-2.5">
+              <h1 className="font-display text-2xl font-bold tracking-tight text-white leading-snug">
+                Painel de gestão do currículo e portfólio
+              </h1>
+              <p className="text-xs leading-relaxed text-slate-300">
+                Gerencie perfil, trajetória profissional, projetos, infraestrutura, competências bilíngues e biblioteca de mídia em um ambiente centralizado.
+              </p>
             </div>
           </div>
 
-          <div className="space-y-1.5">
-            <label className="text-[11px] font-bold text-slate-300 uppercase tracking-wider block">
-              Senha de Acesso
-            </label>
-            <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
-                <KeyRound className="w-4 h-4" />
-              </div>
-              <input
-                type={showPassword ? 'text' : 'password'}
-                name="password"
-                autoComplete="current-password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••••••"
-                required
-                className="w-full pl-9 pr-10 py-2.5 bg-[#16161B] border border-slate-700 focus:border-blue-500 rounded-xl text-xs text-slate-200 focus:outline-none transition-colors"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-200 transition-colors"
-                tabIndex={-1}
+          <div className="space-y-3 border-t border-white/10 pt-5 text-xs">
+            <div className="flex items-start gap-2.5 text-slate-300">
+              <Lock className="w-4 h-4 shrink-0 text-[#06B6D4] mt-0.5" />
+              <p className="text-[11px] leading-relaxed">
+                Acesso autenticado protegido por Row Level Security (RLS) no Supabase para contas autorizadas.
+              </p>
+            </div>
+            <div className="flex items-center gap-2 text-[11px] text-slate-400">
+              <Database className="w-3.5 h-3.5 text-[#06B6D4]" />
+              <span>{isConfigured ? 'Supabase conectado' : 'Configuração do Supabase pendente'}</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Sign-in Form Column */}
+        <div className="lg:col-span-7 p-8 sm:p-10 flex flex-col justify-between gap-8">
+          <div className="space-y-6">
+            <div className="space-y-1">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#2563EB]">
+                Área restrita
+              </p>
+              <h2 className="font-display text-xl font-bold text-[#172033]">
+                Entrar no painel administrativo
+              </h2>
+              <p className="text-xs text-slate-500">
+                Informe suas credenciais de administrador para continuar.
+              </p>
+            </div>
+
+            {errorMsg && (
+              <div
+                role="alert"
+                className="bg-rose-50 border border-rose-200 rounded-xl p-3 text-xs text-rose-800 flex items-start gap-2"
               >
-                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-600" />
+                <span>{errorMsg}</span>
+              </div>
+            )}
+
+            <form onSubmit={handlePasswordLogin} className="space-y-4">
+              <div className="space-y-1.5">
+                <label className="text-xs font-semibold text-[#172033] block">
+                  E-mail do administrador
+                </label>
+                <div className="relative">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                    <Mail className="w-4 h-4" />
+                  </div>
+                  <input
+                    type="email"
+                    name="email"
+                    autoComplete="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="seu.email@exemplo.com"
+                    required
+                    className="w-full pl-10 pr-3.5 py-2.5 bg-white border border-slate-300 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 rounded-xl text-sm text-[#172033] placeholder:text-slate-400 focus:outline-none transition-colors"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="text-xs font-semibold text-[#172033] block">
+                  Senha de acesso
+                </label>
+                <div className="relative">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                    <KeyRound className="w-4 h-4" />
+                  </div>
+                  <input
+                    type={showPassword ? 'text' : 'password'}
+                    name="password"
+                    autoComplete="current-password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="••••••••••••"
+                    required
+                    className="w-full pl-10 pr-10 py-2.5 bg-white border border-slate-300 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 rounded-xl text-sm text-[#172033] placeholder:text-slate-400 focus:outline-none transition-colors"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-[#172033] transition-colors cursor-pointer"
+                    tabIndex={-1}
+                    aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
+                  >
+                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                disabled={loading}
+                id="login-submit-btn"
+                className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-sm transition-colors shadow-sm cursor-pointer disabled:opacity-50 mt-2"
+              >
+                {loading ? (
+                  <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                ) : (
+                  <LogIn className="w-4 h-4" />
+                )}
+                <span>{loading ? 'Autenticando...' : 'Entrar no painel'}</span>
               </button>
-            </div>
+            </form>
           </div>
 
-          <button
-            type="submit"
-            disabled={loading}
-            id="login-submit-btn"
-            className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs transition-all shadow-lg hover:shadow-blue-500/20 cursor-pointer disabled:opacity-50 mt-2"
-          >
-            {loading ? (
-              <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-            ) : (
-              <LogIn className="w-4 h-4" />
-            )}
-            <span>{loading ? 'Autenticando...' : 'Entrar'}</span>
-          </button>
-        </form>
-
-        {/* Footer */}
-        <div className="pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
-          <a
-            href="/"
-            className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Voltar ao site público</span>
-          </a>
-
-          <span className="font-mono text-[10px] text-slate-400">
-            {isConfigured ? 'Supabase Conectado' : 'Configuração Pendente'}
-          </span>
+          <div className="pt-4 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
+            <a
+              href="/"
+              className="inline-flex items-center gap-1.5 font-medium text-slate-600 hover:text-[#2563EB] transition-colors"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Voltar ao site público</span>
+            </a>
+          </div>
         </div>
       </div>
     </div>
