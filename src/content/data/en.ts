@@ -15,10 +15,10 @@ export const enData: ContentData = {
     ],
     location: 'Belo Horizonte, MG • Brazil',
     email: '',
-    linkedin: 'https://linkedin.com/in/daniel-santos-silva',
-    linkedinDisplay: 'linkedin.com/in/daniel-santos-silva',
-    github: 'https://github.com/danielsantos-dev',
-    githubDisplay: 'github.com/danielsantos-dev',
+    linkedin: 'https://linkedin.com/in/santossilvadaniel',
+    linkedinDisplay: 'linkedin.com/in/santossilvadaniel',
+    github: 'https://github.com/dan579',
+    githubDisplay: 'github.com/dan579',
     availability: 'Available for new opportunities in Support, Infrastructure and Systems',
     workFocus: {
       infraLabel: 'Infrastructure & Networking',
@@ -31,15 +31,15 @@ export const enData: ContentData = {
     education: [
       {
         id: 'edu-1',
-        institution: 'Universidade José do Rosário Vellano (UNIFENAS)',
-        degree: 'Bachelor of Science (B.S.)',
-        field: 'Information Systems / Computer Science',
-        period: '2022 — Present',
-        status: 'In progress',
-        description: 'Focus on Software Engineering, Data Structures, Computer Networks, Relational Databases, and Information Security.',
+        institution: 'Faculdade Estácio',
+        degree: 'Technologist Degree',
+        field: 'Systems Analysis and Development',
+        period: '2023 — 2025',
+        status: 'Completed',
+        description: 'Education in systems development, databases, networks and software engineering.',
         highlights: [
-          'Practical development of campus automated scheduling systems',
-          'In-depth study of TCP/IP stack, network topologies, and routing protocols'
+          'Practical development of automation and web system projects',
+          'Study of TCP/IP networks, relational databases and information security'
         ]
       }
     ],
@@ -288,6 +288,177 @@ export const enData: ContentData = {
 
   projects: [
     {
+      slug: 'organiza',
+      title: 'Organiza',
+      subtitle: 'Personal Organization with Kanban',
+      shortSummary: 'Personal organization web app with a Kanban board (To do, In progress, In review, Done), tasks with priority, deadlines, checklists, comments, tags, filters, history and notifications. Open-source portfolio project, published as a demo.',
+      category: 'Web Product / Open-Source Portfolio',
+      status: 'in-development',
+      statusLabel: 'In Development • Public Demo',
+      featured: true,
+      badge: 'Live Demo',
+      problem: 'Organizing personal tasks with enough context (priority, deadline, checklist and history) without corporate-tool complexity.',
+      solution: 'Kanban board with full task cards, filters and notifications, published as an open demo anyone can try.',
+      architecture: {
+        overview: 'Web app with a Supabase (PostgreSQL) database, following the same pipeline as the other projects: AI Studio prototyping, GitHub versioning and web publishing.',
+        highlights: [
+          'Kanban board with four workflow columns',
+          'Tasks with priority, deadlines, checklists, comments and tags',
+          'Change history and notifications'
+        ],
+        diagramDescription: ''
+      },
+      features: [
+        'Kanban task management',
+        'Tag filters and search',
+        'Per-task checklists and comments'
+      ],
+      technologies: [
+        { name: 'React', role: 'Application interface' },
+        { name: 'TypeScript', role: 'Typing and domain logic' },
+        { name: 'Supabase / PostgreSQL', role: 'Database' },
+        { name: 'Tailwind CSS', role: 'Design system and responsiveness' }
+      ],
+      danielRole: {
+        title: 'Creator and Developer',
+        contributions: [
+          'Product conception and full application development',
+          'Published the public demo'
+        ]
+      },
+      gallery: [],
+      links: [
+        { label: 'Public demo', url: 'https://organiza-1721.ai.studio', type: 'demo' }
+      ]
+    },
+    {
+      slug: 'biblioteca-unifenas',
+      title: 'UNIFENAS Library — Print Submission',
+      subtitle: 'Print File Submission System',
+      shortSummary: 'Institutional system in production, in real use by the library, for students to submit files for printing and staff to manage orders.',
+      category: 'Corporate Systems / Internal Solution',
+      status: 'completed',
+      statusLabel: 'In Production • Real Use',
+      featured: true,
+      badge: 'In Production',
+      problem: 'Print file submission relied on manual processes, with no organized queue or order tracking.',
+      solution: 'Web app where students submit files for printing and library staff manage orders in their own panel.',
+      architecture: {
+        overview: 'Full pipeline: AI Studio prototyping, GitHub versioning, Vercel publishing and a Supabase (PostgreSQL) database.',
+        highlights: [
+          'Student print file submission',
+          'Order management for library staff'
+        ],
+        diagramDescription: ''
+      },
+      features: [
+        'Online print requests',
+        'Order management panel'
+      ],
+      technologies: [
+        { name: 'React', role: 'Application interface' },
+        { name: 'TypeScript', role: 'Typing and domain logic' },
+        { name: 'Supabase / PostgreSQL', role: 'Database' },
+        { name: 'Vercel', role: 'Application publishing' }
+      ],
+      danielRole: {
+        title: 'Developer',
+        contributions: [
+          'Full system development, from prototype to publishing',
+          'System in real use by the library, with improvements planned'
+        ]
+      },
+      gallery: [],
+      links: [
+        
+      ]
+    },
+    {
+      slug: 'techreports',
+      title: 'TechReports',
+      subtitle: 'Technical Records and IT Reports',
+      shortSummary: 'Technical records platform with infrastructure organized by unit and report generation, built for UNIFENAS IT operations.',
+      category: 'Corporate Systems / Internal Solution',
+      status: 'in-development',
+      statusLabel: 'Active Development • Internal Use',
+      featured: true,
+      badge: 'Current Focus',
+      problem: 'Scattered technical records and infrastructure information, making consistent per-unit reports hard.',
+      solution: 'Centralized technical records platform, organized by unit, with report generation for IT operations.',
+      architecture: {
+        overview: 'Full pipeline: AI Studio prototyping, GitHub versioning, Vercel publishing and a Supabase (PostgreSQL) database, with authentication and access rules.',
+        highlights: [
+          'Infrastructure organized by unit',
+          'Technical report generation',
+          'Authentication and access rules in Supabase'
+        ],
+        diagramDescription: ''
+      },
+      features: [
+        'Centralized technical records',
+        'Per-unit reports'
+      ],
+      technologies: [
+        { name: 'React', role: 'Application interface' },
+        { name: 'TypeScript', role: 'Typing and domain logic' },
+        { name: 'Supabase / PostgreSQL', role: 'Database, authentication and access rules' },
+        { name: 'Vercel', role: 'Application publishing' }
+      ],
+      danielRole: {
+        title: 'Developer',
+        contributions: [
+          'Active system development, from prototype to publishing'
+        ]
+      },
+      gallery: [],
+      links: [
+        
+      ]
+    },
+    {
+      slug: 'hub-ti-jaragua',
+      title: 'Hub TI Jaraguá',
+      subtitle: 'Infrastructure Automation and Network Monitoring',
+      shortSummary: 'Campus network inventory, monitoring and automation system, with a custom agent and applied-AI integration for inconsistency analysis.',
+      category: 'Automation / Infrastructure & Applied AI',
+      status: 'in-development',
+      statusLabel: 'Evolving • Internal Use',
+      featured: true,
+      badge: 'Automation + AI',
+      problem: 'Manual network inventory and monitoring, with inconsistencies hard to spot in daily operations.',
+      solution: 'Node.js/TypeScript agent on Linux integrated with the Zabbix API, controlled DHCP changes (validation and backup) and inconsistency analysis with the Google Gemini API, with no autonomous decisions.',
+      architecture: {
+        overview: 'Local agent on Debian, JSON-RPC integration with Zabbix and an applied-AI analysis layer; system moved to the cloud.',
+        highlights: [
+          'Zabbix JSON-RPC API integration',
+          'Controlled DHCP changes with validation and backup',
+          'Inconsistency analysis with Google Gemini, no autonomous decisions'
+        ],
+        diagramDescription: ''
+      },
+      features: [
+        'Network inventory and monitoring',
+        'Infrastructure task automation'
+      ],
+      technologies: [
+        { name: 'Node.js / TypeScript', role: 'Automation agent' },
+        { name: 'Linux / Debian', role: 'Agent runtime' },
+        { name: 'Zabbix API', role: 'Monitoring via JSON-RPC' },
+        { name: 'Google Gemini API', role: 'Inconsistency analysis' }
+      ],
+      danielRole: {
+        title: 'Creator and Developer',
+        contributions: [
+          'Agent and integration development',
+          'Moved the system to the cloud'
+        ]
+      },
+      gallery: [],
+      links: [
+        
+      ]
+    },
+    {
       slug: 'operis',
       title: 'Operis',
       subtitle: 'Multi-tenant Enterprise SaaS for Operations & Service Level Management',
@@ -355,7 +526,7 @@ export const enData: ContentData = {
       links: [
         {
           label: 'GitHub Repository (Staging / Private)',
-          url: 'https://github.com/danielsantos-dev/operis',
+          url: 'https://github.com/dan579/operis',
           type: 'github'
         }
       ]
@@ -367,8 +538,8 @@ export const enData: ContentData = {
       shortSummary: 'Corporate academic application developed to eliminate manual spreadsheets and scheduling collisions across UNIFENAS campus learning spaces.',
       category: 'Enterprise Systems / Internal Solution',
       status: 'completed',
-      statusLabel: 'Completed & Validated',
-      featured: true,
+      statusLabel: 'Closed Project',
+      featured: false,
       badge: 'Academic Solution',
       problem: 'The campus relied on disconnected spreadsheets and manual verbal coordination, resulting in frequent double-bookings of IT labs, specialized lecture halls, and audiovisual equipment during peak academic periods.',
       solution: 'Developed a centralized web scheduling portal where department coordinators and professors can inspect live availability grids, filter spaces by technical specs, and reserve slots with instant collision detection.',
@@ -421,7 +592,7 @@ export const enData: ContentData = {
       links: [
         {
           label: 'Source Code on GitHub',
-          url: 'https://github.com/danielsantos-dev/agendamento-academico',
+          url: 'https://github.com/dan579/agendamento-academico',
           type: 'github'
         }
       ]
@@ -488,7 +659,7 @@ export const enData: ContentData = {
       links: [
         {
           label: 'GitHub Repository',
-          url: 'https://github.com/danielsantos-dev/interactive-cv',
+          url: 'https://github.com/dan579/interactive-cv',
           type: 'github'
         }
       ]
@@ -500,9 +671,9 @@ export const enData: ContentData = {
   contact: {
     email: '',
     linkedin: 'Daniel Santos',
-    linkedinUrl: 'https://linkedin.com/in/daniel-santos-silva',
-    github: 'danielsantos-dev',
-    githubUrl: 'https://github.com/danielsantos-dev',
+    linkedinUrl: 'https://linkedin.com/in/santossilvadaniel',
+    github: 'dan579',
+    githubUrl: 'https://github.com/dan579',
     location: 'Belo Horizonte, MG • Brazil',
     cityStateCountry: 'Belo Horizonte, Minas Gerais, Brazil',
     availabilityStatus: 'Open to conversations regarding Systems Analyst, Tier 2 Support/Infrastructure, and Junior/Mid Fullstack Developer positions.',

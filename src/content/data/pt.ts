@@ -15,10 +15,10 @@ export const ptData: ContentData = {
     ],
     location: 'Belo Horizonte, MG • Brasil',
     email: '',
-    linkedin: 'https://linkedin.com/in/daniel-santos-silva',
-    linkedinDisplay: 'linkedin.com/in/daniel-santos-silva',
-    github: 'https://github.com/danielsantos-dev',
-    githubDisplay: 'github.com/danielsantos-dev',
+    linkedin: 'https://linkedin.com/in/santossilvadaniel',
+    linkedinDisplay: 'linkedin.com/in/santossilvadaniel',
+    github: 'https://github.com/dan579',
+    githubDisplay: 'github.com/dan579',
     availability: 'Disponível para novas oportunidades em Suporte, Infraestrutura e Sistemas',
     workFocus: {
       infraLabel: 'Infraestrutura & Redes',
@@ -31,15 +31,15 @@ export const ptData: ContentData = {
     education: [
       {
         id: 'edu-1',
-        institution: 'Universidade José do Rosário Vellano (UNIFENAS)',
-        degree: 'Bacharelado / Graduação',
-        field: 'Sistemas de Informação / Ciência da Computação',
-        period: '2022 — Atual',
-        status: 'Em andamento',
-        description: 'Foco em Engenharia de Software, Estrutura de Dados, Redes de Computadores, Bancos de Dados Relacionais e Segurança da Informação.',
+        institution: 'Faculdade Estácio',
+        degree: 'Tecnólogo',
+        field: 'Análise e Desenvolvimento de Sistemas',
+        period: '2023 — 2025',
+        status: 'Concluído',
+        description: 'Formação em desenvolvimento de sistemas, bancos de dados, redes e engenharia de software.',
         highlights: [
-          'Desenvolvimento de projetos práticos de automação e agendamento de recursos acadêmicos',
-          'Estudo aprofundado de redes TCP/IP, topologias e protocolos de roteamento'
+          'Desenvolvimento de projetos práticos de automação e sistemas web',
+          'Estudo de redes TCP/IP, bancos de dados relacionais e segurança da informação'
         ]
       }
     ],
@@ -288,6 +288,177 @@ export const ptData: ContentData = {
 
   projects: [
     {
+      slug: 'organiza',
+      title: 'Organiza',
+      subtitle: 'Organização Pessoal com Kanban',
+      shortSummary: 'Aplicação web de organização pessoal com quadro Kanban (A fazer, Em andamento, Em revisão, Concluído), tarefas com prioridade, prazos, checklists, comentários, tags, filtros, histórico e notificações. Projeto open source de portfólio, publicado para demonstração.',
+      category: 'Produto Web / Portfólio Open Source',
+      status: 'in-development',
+      statusLabel: 'Em Desenvolvimento • Demonstração Pública',
+      featured: true,
+      badge: 'Demonstração Navegável',
+      problem: 'Organizar tarefas pessoais com contexto suficiente (prioridade, prazo, checklist e histórico) sem a complexidade de ferramentas corporativas.',
+      solution: 'Quadro Kanban com cartões completos de tarefa, filtros e notificações, publicado como demonstração aberta para qualquer pessoa testar.',
+      architecture: {
+        overview: 'Aplicação web com banco de dados no Supabase (PostgreSQL), seguindo o mesmo pipeline dos demais projetos: prototipação no AI Studio, versionamento no GitHub e publicação web.',
+        highlights: [
+          'Quadro Kanban com quatro colunas de fluxo',
+          'Tarefas com prioridade, prazos, checklists, comentários e tags',
+          'Histórico de alterações e notificações'
+        ],
+        diagramDescription: ''
+      },
+      features: [
+        'Gestão de tarefas em Kanban',
+        'Filtros e busca por tags',
+        'Checklists e comentários por tarefa'
+      ],
+      technologies: [
+        { name: 'React', role: 'Interface da aplicação' },
+        { name: 'TypeScript', role: 'Tipagem e lógica de domínio' },
+        { name: 'Supabase / PostgreSQL', role: 'Banco de dados' },
+        { name: 'Tailwind CSS', role: 'Design system e responsividade' }
+      ],
+      danielRole: {
+        title: 'Idealizador e Desenvolvedor',
+        contributions: [
+          'Concepção do produto e desenvolvimento completo da aplicação',
+          'Publicação da demonstração pública'
+        ]
+      },
+      gallery: [],
+      links: [
+        { label: 'Demonstração pública', url: 'https://organiza-1721.ai.studio', type: 'demo' }
+      ]
+    },
+    {
+      slug: 'biblioteca-unifenas',
+      title: 'Biblioteca UNIFENAS — Envio para Impressão',
+      subtitle: 'Sistema de Envio de Arquivos para Impressão',
+      shortSummary: 'Sistema institucional em produção, em uso real pela biblioteca, para envio de arquivos para impressão por alunos e gerenciamento dos pedidos pela equipe.',
+      category: 'Sistemas Corporativos / Solução Interna',
+      status: 'completed',
+      statusLabel: 'Em Produção • Uso Real',
+      featured: true,
+      badge: 'Em Produção',
+      problem: 'O envio de arquivos para impressão dependia de processos manuais, sem fila organizada nem acompanhamento dos pedidos.',
+      solution: 'Aplicação web onde alunos enviam arquivos para impressão e a equipe da biblioteca gerencia os pedidos em um painel próprio.',
+      architecture: {
+        overview: 'Pipeline completo: prototipação no AI Studio, versionamento no GitHub, publicação na Vercel e banco de dados no Supabase (PostgreSQL).',
+        highlights: [
+          'Envio de arquivos para impressão por alunos',
+          'Gerenciamento de pedidos pela equipe da biblioteca'
+        ],
+        diagramDescription: ''
+      },
+      features: [
+        'Solicitação de impressão online',
+        'Painel de gerenciamento de pedidos'
+      ],
+      technologies: [
+        { name: 'React', role: 'Interface da aplicação' },
+        { name: 'TypeScript', role: 'Tipagem e lógica de domínio' },
+        { name: 'Supabase / PostgreSQL', role: 'Banco de dados' },
+        { name: 'Vercel', role: 'Publicação da aplicação' }
+      ],
+      danielRole: {
+        title: 'Desenvolvedor',
+        contributions: [
+          'Desenvolvimento completo do sistema, do protótipo à publicação',
+          'Sistema em uso real pela biblioteca, com aprimoramentos planejados'
+        ]
+      },
+      gallery: [],
+      links: [
+        
+      ]
+    },
+    {
+      slug: 'techreports',
+      title: 'TechReports',
+      subtitle: 'Registros Técnicos e Relatórios de TI',
+      shortSummary: 'Plataforma de registros técnicos com organização da infraestrutura por unidades e geração de relatórios, desenvolvida para a operação de TI da UNIFENAS.',
+      category: 'Sistemas Corporativos / Solução Interna',
+      status: 'in-development',
+      statusLabel: 'Em Desenvolvimento Ativo • Uso Interno',
+      featured: true,
+      badge: 'Foco Atual',
+      problem: 'Registros técnicos e informações de infraestrutura espalhados, dificultando relatórios consistentes por unidade.',
+      solution: 'Plataforma centralizada de registros técnicos, organizada por unidades, com geração de relatórios para a operação de TI.',
+      architecture: {
+        overview: 'Pipeline completo: prototipação no AI Studio, versionamento no GitHub, publicação na Vercel e banco de dados no Supabase (PostgreSQL), com autenticação e regras de acesso.',
+        highlights: [
+          'Organização da infraestrutura por unidades',
+          'Geração de relatórios técnicos',
+          'Autenticação e regras de acesso no Supabase'
+        ],
+        diagramDescription: ''
+      },
+      features: [
+        'Registros técnicos centralizados',
+        'Relatórios por unidade'
+      ],
+      technologies: [
+        { name: 'React', role: 'Interface da aplicação' },
+        { name: 'TypeScript', role: 'Tipagem e lógica de domínio' },
+        { name: 'Supabase / PostgreSQL', role: 'Banco de dados, autenticação e regras de acesso' },
+        { name: 'Vercel', role: 'Publicação da aplicação' }
+      ],
+      danielRole: {
+        title: 'Desenvolvedor',
+        contributions: [
+          'Desenvolvimento ativo do sistema, do protótipo à publicação'
+        ]
+      },
+      gallery: [],
+      links: [
+        
+      ]
+    },
+    {
+      slug: 'hub-ti-jaragua',
+      title: 'Hub TI Jaraguá',
+      subtitle: 'Automação de Infraestrutura e Monitoramento de Rede',
+      shortSummary: 'Sistema de inventário, monitoramento e automação de rede do campus, com agente próprio e integração de IA aplicada para análise de inconsistências.',
+      category: 'Automação / Infraestrutura & IA Aplicada',
+      status: 'in-development',
+      statusLabel: 'Em Evolução • Uso Interno',
+      featured: true,
+      badge: 'Automação + IA',
+      problem: 'Inventário e monitoramento de rede manuais, com inconsistências difíceis de detectar na operação diária.',
+      solution: 'Agente em Node.js/TypeScript no Linux integrado à API do Zabbix, com alterações controladas de DHCP (validação e backup) e análise de inconsistências com a API do Google Gemini, sem decisões autônomas.',
+      architecture: {
+        overview: 'Agente local em Debian, integração via JSON-RPC com o Zabbix e camada de análise com IA aplicada; sistema migrado para a nuvem.',
+        highlights: [
+          'Integração com a API JSON-RPC do Zabbix',
+          'Alterações de DHCP controladas, com validação e backup',
+          'Análise de inconsistências com Google Gemini, sem decisões autônomas'
+        ],
+        diagramDescription: ''
+      },
+      features: [
+        'Inventário e monitoramento de rede',
+        'Automação de tarefas de infraestrutura'
+      ],
+      technologies: [
+        { name: 'Node.js / TypeScript', role: 'Agente de automação' },
+        { name: 'Linux / Debian', role: 'Execução do agente' },
+        { name: 'Zabbix API', role: 'Monitoramento via JSON-RPC' },
+        { name: 'Google Gemini API', role: 'Análise de inconsistências' }
+      ],
+      danielRole: {
+        title: 'Idealizador e Desenvolvedor',
+        contributions: [
+          'Desenvolvimento do agente e das integrações',
+          'Migração do sistema para a nuvem'
+        ]
+      },
+      gallery: [],
+      links: [
+        
+      ]
+    },
+    {
       slug: 'operis',
       title: 'Operis',
       subtitle: 'SaaS Corporativo Multi-tenant para Gestão Operacional e Atendimento',
@@ -355,7 +526,7 @@ export const ptData: ContentData = {
       links: [
         {
           label: 'Repositório GitHub (Privado/Em homologação)',
-          url: 'https://github.com/danielsantos-dev/operis',
+          url: 'https://github.com/dan579/operis',
           type: 'github'
         }
       ]
@@ -367,8 +538,8 @@ export const ptData: ContentData = {
       shortSummary: 'Sistema desenvolvido para resolver conflitos de horários e eliminar planilhas manuais no agendamento de espaços didáticos e recursos audiovisuais da instituição.',
       category: 'Sistemas Corporativos / Solução Interna',
       status: 'completed',
-      statusLabel: 'Concluído & Validado',
-      featured: true,
+      statusLabel: 'Projeto Encerrado',
+      featured: false,
       badge: 'Solução Acadêmica',
       problem: 'O campus dependia de reservas em planilhas e comunicação verbal descentralizada, gerando constantes duplicidades de agendamento de laboratórios, salas de aula especiais e projetores durante períodos de alta demanda.',
       solution: 'Desenvolvimento de uma aplicação web centralizada de agendamento, onde coordenadores e professores visualizam a grade em tempo real, filtram recursos disponíveis por especificações técnicas e reservam horários com validação instantânea contra sobreposições.',
@@ -421,7 +592,7 @@ export const ptData: ContentData = {
       links: [
         {
           label: 'Código-Fonte no GitHub',
-          url: 'https://github.com/danielsantos-dev/agendamento-academico',
+          url: 'https://github.com/dan579/agendamento-academico',
           type: 'github'
         }
       ]
@@ -488,7 +659,7 @@ export const ptData: ContentData = {
       links: [
         {
           label: 'Repositório no GitHub',
-          url: 'https://github.com/danielsantos-dev/interactive-cv',
+          url: 'https://github.com/dan579/interactive-cv',
           type: 'github'
         }
       ]
@@ -500,9 +671,9 @@ export const ptData: ContentData = {
   contact: {
     email: '',
     linkedin: 'Daniel Santos',
-    linkedinUrl: 'https://linkedin.com/in/daniel-santos-silva',
-    github: 'danielsantos-dev',
-    githubUrl: 'https://github.com/danielsantos-dev',
+    linkedinUrl: 'https://linkedin.com/in/santossilvadaniel',
+    github: 'dan579',
+    githubUrl: 'https://github.com/dan579',
     location: 'Belo Horizonte, MG • Brasil',
     cityStateCountry: 'Belo Horizonte, Minas Gerais, Brasil',
     availabilityStatus: 'Aberto a conversas para vagas de Analista de Sistemas, Analista de Suporte/Infraestrutura N2 e Desenvolvedor Júnior/Pleno.',
