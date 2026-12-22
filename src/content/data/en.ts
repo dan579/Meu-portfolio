@@ -328,7 +328,8 @@ export const enData: ContentData = {
       },
       gallery: [],
       links: [
-        { label: 'Public demo', url: 'https://organiza-1721.ai.studio', type: 'demo' }
+        { label: 'Public demo', url: 'https://organiza-1721.ai.studio', type: 'demo' },
+        { label: 'GitHub Repository', url: 'https://github.com/dan579/organiza', type: 'github' }
       ]
     },
     {
