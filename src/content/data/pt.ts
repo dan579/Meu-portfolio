@@ -328,7 +328,8 @@ export const ptData: ContentData = {
       },
       gallery: [],
       links: [
-        { label: 'Demonstração pública', url: 'https://organiza-1721.ai.studio', type: 'demo' }
+        { label: 'Demonstração pública', url: 'https://organiza-1721.ai.studio', type: 'demo' },
+        { label: 'Repositório no GitHub', url: 'https://github.com/dan579/organiza', type: 'github' }
       ]
     },
     {
