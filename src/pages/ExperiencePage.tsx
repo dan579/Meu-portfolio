@@ -42,13 +42,13 @@ export const ExperiencePage: React.FC = () => {
             <div
               key={exp.id || index}
               id={`exp-card-${exp.id}`}
-              className="bg-[#F3F6FA] rounded-2xl p-7 sm:p-9 border border-slate-200/90 shadow-xs space-y-6 transition-all hover:shadow-md hover:border-[#0877E8]/40"
+              className="bg-[#F3F6FA] rounded-2xl p-5 sm:p-9 border border-slate-200/90 shadow-xs space-y-6 transition-all hover:shadow-md hover:border-[#0877E8]/40"
             >
               {/* Top Row: Role, Company, Period */}
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b border-slate-200/80">
-                <div className="space-y-2">
+                <div className="space-y-2 min-w-0">
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <h2 className="font-heading font-extrabold text-xl text-[#061B3A] tracking-tight">
+                    <h2 className="font-heading font-extrabold text-lg sm:text-xl text-[#061B3A] tracking-tight break-words">
                       {exp.role}
                     </h2>
                     {exp.current && (
@@ -58,9 +58,9 @@ export const ExperiencePage: React.FC = () => {
                     )}
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-3 text-xs text-[#64748B] font-medium">
+                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs text-[#64748B] font-medium">
                     <span className="flex items-center gap-1.5 text-[#061B3A] font-bold">
-                      <Building2 className="w-4 h-4 text-[#0877E8]" />
+                      <Building2 className="w-4 h-4 text-[#0877E8] shrink-0" />
                       {exp.company}
                     </span>
                     <span className="text-slate-300">•</span>
@@ -78,7 +78,7 @@ export const ExperiencePage: React.FC = () => {
                 </div>
 
                 {/* Period Badge */}
-                <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] bg-white border border-slate-200 text-xs font-mono font-bold text-[#0877E8] shrink-0 shadow-xs">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] bg-white border border-slate-200 text-xs font-mono font-bold text-[#0877E8] shrink-0 self-start max-w-full shadow-xs">
                   <Calendar className="w-3.5 h-3.5" />
                   <span>{exp.period}</span>
                 </div>
@@ -106,7 +106,7 @@ export const ExperiencePage: React.FC = () => {
                         className="bg-white p-3.5 rounded-xl border border-slate-200/80 flex items-start gap-2.5 text-xs text-[#253247] leading-relaxed shadow-xs"
                       >
                         <CheckCircle2 className="w-4 h-4 text-[#0877E8] shrink-0 mt-0.5" />
-                        <span>{resp}</span>
+                        <span className="min-w-0 break-words">{resp}</span>
                       </div>
                     ))}
                   </div>

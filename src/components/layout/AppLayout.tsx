@@ -10,7 +10,7 @@ export const AppLayout: React.FC = () => {
       <Header />
 
       {/* Main Content Area */}
-      <main className="flex-1 w-full">
+      <main className="flex-1 w-full min-w-0">
         <Outlet />
       </main>
 

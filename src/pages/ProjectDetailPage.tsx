@@ -27,7 +27,7 @@ export const ProjectDetailPage: React.FC = () => {
 
   if (!project) {
     return (
-      <div className="py-24 text-center space-y-4">
+      <div className="px-4 py-16 sm:py-24 text-center space-y-4">
         <h2 className="font-heading font-bold text-2xl text-[#061B3A]">
           {language === 'pt' ? 'Projeto não encontrado' : 'Project not found'}
         </h2>
@@ -53,14 +53,14 @@ export const ProjectDetailPage: React.FC = () => {
           <Link
             to="/projetos"
             id="back-to-projects-btn"
-            className="inline-flex items-center gap-2 text-xs font-bold text-[#0877E8] hover:text-[#061B3A] transition-colors"
+            className="inline-flex min-h-[40px] sm:min-h-0 items-center gap-2 text-xs font-bold text-[#0877E8] hover:text-[#061B3A] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>{labels.common.backToProjects}</span>
           </Link>
 
           {/* Project Title Block */}
-          <div className="bg-white rounded-2xl p-7 sm:p-9 border border-slate-200/90 shadow-xs space-y-4">
+          <div className="bg-white rounded-2xl p-5 sm:p-9 border border-slate-200/90 shadow-xs space-y-4">
             <div className="flex flex-wrap items-center gap-2.5">
               <span className="text-xs font-mono font-bold text-[#0877E8] bg-[#0877E8]/10 px-2.5 py-1 rounded">
                 {project.category}
@@ -82,11 +82,11 @@ export const ProjectDetailPage: React.FC = () => {
               )}
             </div>
 
-            <h1 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#061B3A] tracking-tight">
+            <h1 className="font-heading font-extrabold text-2xl sm:text-4xl text-[#061B3A] tracking-tight break-words">
               {project.title}
             </h1>
 
-            <p className="text-base sm:text-lg text-[#253247] leading-relaxed font-normal">
+            <p className="text-base sm:text-lg text-[#253247] leading-relaxed font-normal break-words">
               {project.subtitle}
             </p>
 
@@ -112,7 +112,7 @@ export const ProjectDetailPage: React.FC = () => {
                       href={link.url}
                       target="_blank"
                       rel="noreferrer"
-                      className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-[10px] text-xs font-bold transition-colors shadow-xs ${
+                      className={`inline-flex min-h-[40px] sm:min-h-0 items-center gap-1.5 px-4 py-2 rounded-[10px] text-xs font-bold transition-colors shadow-xs ${
                         link.type === 'github'
                           ? 'bg-slate-100 hover:bg-slate-200 text-[#061B3A] border border-slate-200'
                           : 'bg-[#0877E8] text-white hover:bg-[#0766c6]'
@@ -131,23 +131,23 @@ export const ProjectDetailPage: React.FC = () => {
         {/* Problema & Solução (2 Cards) */}
         <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* O Problema */}
-          <div className="bg-white rounded-2xl p-7 border border-slate-200/90 shadow-xs space-y-3">
+          <div className="bg-white rounded-2xl p-5 sm:p-7 border border-slate-200/90 shadow-xs space-y-3">
             <div className="flex items-center gap-2 text-rose-700 font-heading font-bold text-xs uppercase tracking-wider">
-              <AlertCircle className="w-4 h-4 text-rose-600" />
+              <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
               <span>{labels.common.problem}</span>
             </div>
-            <p className="text-sm text-[#253247] leading-relaxed font-normal">
+            <p className="text-sm text-[#253247] leading-relaxed font-normal break-words">
               {project.problem}
             </p>
           </div>
 
           {/* A Solução */}
-          <div className="bg-white rounded-2xl p-7 border border-slate-200/90 shadow-xs space-y-3">
+          <div className="bg-white rounded-2xl p-5 sm:p-7 border border-slate-200/90 shadow-xs space-y-3">
             <div className="flex items-center gap-2 text-[#0877E8] font-heading font-bold text-xs uppercase tracking-wider">
-              <Lightbulb className="w-4 h-4 text-[#0877E8]" />
+              <Lightbulb className="w-4 h-4 text-[#0877E8] shrink-0" />
               <span>{labels.common.solution}</span>
             </div>
-            <p className="text-sm text-[#253247] leading-relaxed font-normal">
+            <p className="text-sm text-[#253247] leading-relaxed font-normal break-words">
               {project.solution}
             </p>
           </div>
@@ -155,9 +155,9 @@ export const ProjectDetailPage: React.FC = () => {
 
         {/* Arquitetura & Engenharia */}
         {project.architecture && (
-          <section className="bg-white rounded-2xl p-7 sm:p-9 border border-slate-200/90 shadow-xs space-y-5">
+          <section className="bg-white rounded-2xl p-5 sm:p-9 border border-slate-200/90 shadow-xs space-y-5">
             <div className="flex items-center gap-2.5 pb-3 border-b border-slate-100">
-              <div className="w-8 h-8 rounded-lg bg-[#0877E8]/10 flex items-center justify-center text-[#0877E8]">
+              <div className="w-8 h-8 rounded-lg bg-[#0877E8]/10 flex items-center justify-center text-[#0877E8] shrink-0">
                 <Network className="w-4 h-4" />
               </div>
               <h2 className="font-heading font-bold text-lg text-[#061B3A]">
@@ -184,7 +184,7 @@ export const ProjectDetailPage: React.FC = () => {
                       className="bg-[#F3F6FA] p-3.5 rounded-xl border border-slate-200/80 flex items-start gap-2.5 text-xs text-[#253247] leading-relaxed"
                     >
                       <CheckCircle2 className="w-4 h-4 text-[#0877E8] shrink-0 mt-0.5" />
-                      <span>{h}</span>
+                      <span className="min-w-0 break-words">{h}</span>
                     </div>
                   ))}
                 </div>
@@ -195,9 +195,9 @@ export const ProjectDetailPage: React.FC = () => {
 
         {/* Funcionalidades Principais */}
         {project.features && project.features.length > 0 && (
-          <section className="bg-white rounded-2xl p-7 sm:p-9 border border-slate-200/90 shadow-xs space-y-4">
+          <section className="bg-white rounded-2xl p-5 sm:p-9 border border-slate-200/90 shadow-xs space-y-4">
             <div className="flex items-center gap-2.5 pb-3 border-b border-slate-100">
-              <div className="w-8 h-8 rounded-lg bg-[#0877E8]/10 flex items-center justify-center text-[#0877E8]">
+              <div className="w-8 h-8 rounded-lg bg-[#0877E8]/10 flex items-center justify-center text-[#0877E8] shrink-0">
                 <Cpu className="w-4 h-4" />
               </div>
               <h2 className="font-heading font-bold text-lg text-[#061B3A]">
@@ -212,7 +212,7 @@ export const ProjectDetailPage: React.FC = () => {
                   className="bg-[#F3F6FA] p-3.5 rounded-xl border border-slate-200/80 flex items-start gap-2 text-xs text-[#253247]"
                 >
                   <CheckCircle2 className="w-4 h-4 text-[#0877E8] shrink-0 mt-0.5" />
-                  <span>{feat}</span>
+                  <span className="min-w-0 break-words">{feat}</span>
                 </div>
               ))}
             </div>
@@ -221,9 +221,9 @@ export const ProjectDetailPage: React.FC = () => {
 
         {/* Papel e Participação de Daniel */}
         {project.danielRole && (
-          <section className="bg-white rounded-2xl p-7 sm:p-9 border border-slate-200/90 shadow-xs space-y-4">
+          <section className="bg-white rounded-2xl p-5 sm:p-9 border border-slate-200/90 shadow-xs space-y-4">
             <div className="flex items-center gap-2.5 pb-3 border-b border-slate-100">
-              <div className="w-8 h-8 rounded-lg bg-[#0877E8]/10 flex items-center justify-center text-[#0877E8]">
+              <div className="w-8 h-8 rounded-lg bg-[#0877E8]/10 flex items-center justify-center text-[#0877E8] shrink-0">
                 <UserCheck className="w-4 h-4" />
               </div>
               <h2 className="font-heading font-bold text-lg text-[#061B3A]">
@@ -239,7 +239,7 @@ export const ProjectDetailPage: React.FC = () => {
                   {project.danielRole.contributions.map((c: string, idx: number) => (
                     <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#253247]">
                       <CheckCircle2 className="w-4 h-4 text-[#0877E8] shrink-0 mt-0.5" />
-                      <span>{c}</span>
+                      <span className="min-w-0 break-words">{c}</span>
                     </li>
                   ))}
                 </ul>
@@ -252,7 +252,7 @@ export const ProjectDetailPage: React.FC = () => {
         {project.gallery && project.gallery.length > 0 && (
           <section className="space-y-6">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-[#0877E8]/10 flex items-center justify-center text-[#0877E8]">
+              <div className="w-8 h-8 rounded-lg bg-[#0877E8]/10 flex items-center justify-center text-[#0877E8] shrink-0">
                 <Image className="w-4 h-4" />
               </div>
               <h2 className="font-heading font-bold text-xl text-[#061B3A]">

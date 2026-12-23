@@ -27,7 +27,7 @@ export const AboutPage: React.FC = () => {
             <User className="w-4 h-4" />
             <span>{language === 'pt' ? 'Perfil Profissional' : 'Professional Profile'}</span>
           </div>
-          <h1 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#061B3A] tracking-tight">
+          <h1 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#061B3A] tracking-tight break-words">
             {language === 'pt' ? `Sobre ${profile.name}` : `About ${profile.name}`}
           </h1>
           <p className="text-sm text-[#64748B] max-w-2xl leading-relaxed">
@@ -38,9 +38,9 @@ export const AboutPage: React.FC = () => {
         </div>
 
         {/* Trajetória Completa (Bio) - Card Branco Elegante */}
-        <section className="bg-white rounded-2xl p-7 sm:p-9 border border-slate-200/90 shadow-xs space-y-5">
+        <section className="bg-white rounded-2xl p-5 sm:p-9 border border-slate-200/90 shadow-xs space-y-5">
           <div className="flex items-center gap-2.5 pb-3 border-b border-slate-100">
-            <div className="w-8 h-8 rounded-lg bg-[#0877E8]/10 flex items-center justify-center text-[#0877E8]">
+            <div className="w-8 h-8 rounded-lg bg-[#0877E8]/10 flex items-center justify-center text-[#0877E8] shrink-0">
               <Compass className="w-4 h-4" />
             </div>
             <h2 className="font-heading font-bold text-base sm:text-lg text-[#061B3A]">
@@ -50,7 +50,7 @@ export const AboutPage: React.FC = () => {
 
           <div className="space-y-4 text-sm sm:text-base text-[#253247] leading-relaxed">
             {profile.fullBio.map((paragraph, index) => (
-              <p key={index} className="leading-relaxed font-normal">
+              <p key={index} className="leading-relaxed font-normal break-words">
                 {paragraph}
               </p>
             ))}
@@ -60,9 +60,9 @@ export const AboutPage: React.FC = () => {
         {/* Formação Acadêmica & Certificações em Grid */}
         <section className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* Educação */}
-          <div className="bg-white rounded-2xl p-7 border border-slate-200/90 shadow-xs space-y-5">
+          <div className="bg-white rounded-2xl p-5 sm:p-7 border border-slate-200/90 shadow-xs space-y-5">
             <div className="flex items-center gap-2.5 pb-3 border-b border-slate-100">
-              <div className="w-8 h-8 rounded-lg bg-[#0877E8]/10 flex items-center justify-center text-[#0877E8]">
+              <div className="w-8 h-8 rounded-lg bg-[#0877E8]/10 flex items-center justify-center text-[#0877E8] shrink-0">
                 <GraduationCap className="w-4 h-4" />
               </div>
               <h3 className="font-heading font-bold text-base text-[#061B3A]">
@@ -107,9 +107,9 @@ export const AboutPage: React.FC = () => {
           </div>
 
           {/* Certificações & Cursos Técnicos */}
-          <div className="bg-white rounded-2xl p-7 border border-slate-200/90 shadow-xs space-y-5">
+          <div className="bg-white rounded-2xl p-5 sm:p-7 border border-slate-200/90 shadow-xs space-y-5">
             <div className="flex items-center gap-2.5 pb-3 border-b border-slate-100">
-              <div className="w-8 h-8 rounded-lg bg-[#00D4E8]/20 flex items-center justify-center text-[#0877E8]">
+              <div className="w-8 h-8 rounded-lg bg-[#00D4E8]/20 flex items-center justify-center text-[#0877E8] shrink-0">
                 <Award className="w-4 h-4" />
               </div>
               <h3 className="font-heading font-bold text-base text-[#061B3A]">
@@ -121,9 +121,9 @@ export const AboutPage: React.FC = () => {
               {profile.certifications.map((cert) => (
                 <div
                   key={cert.id}
-                  className="p-3.5 rounded-xl bg-[#F3F6FA] border border-slate-200/80 hover:border-[#0877E8]/40 transition-colors flex items-start justify-between gap-3"
+                  className="p-3.5 rounded-xl bg-[#F3F6FA] border border-slate-200/80 hover:border-[#0877E8]/40 transition-colors flex flex-col sm:flex-row sm:items-start justify-between gap-2.5 sm:gap-3"
                 >
-                  <div className="space-y-0.5">
+                  <div className="space-y-0.5 min-w-0 break-words">
                     <h4 className="font-heading font-bold text-xs text-[#061B3A]">
                       {cert.name}
                     </h4>
@@ -136,7 +136,7 @@ export const AboutPage: React.FC = () => {
                       </span>
                     )}
                   </div>
-                  <div className="flex items-center gap-2 shrink-0">
+                  <div className="flex items-center gap-2 shrink-0 self-start">
                     <span className="text-[11px] font-mono text-[#64748B] bg-white border border-slate-200 px-2 py-0.5 rounded">
                       {cert.year}
                     </span>
@@ -145,7 +145,8 @@ export const AboutPage: React.FC = () => {
                         href={cert.credentialUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="text-[#0877E8] hover:text-[#061B3A] p-1"
+                        aria-label={language === 'pt' ? `Ver credencial: ${cert.name}` : `View credential: ${cert.name}`}
+                        className="text-[#0877E8] hover:text-[#061B3A] p-1 min-h-[36px] min-w-[36px] sm:min-h-0 sm:min-w-0 inline-flex items-center justify-center rounded-md hover:bg-white transition-colors"
                         title="Ver credencial"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />

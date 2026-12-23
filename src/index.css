@@ -23,6 +23,7 @@
     font-family: var(--font-body);
     color: var(--ds-graphite);
     background-color: var(--ds-gray-light);
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -30,6 +31,11 @@
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
     letter-spacing: -0.02em;
+  }
+
+  :where(a, button, input, textarea, select, [tabindex]):focus-visible {
+    outline: 2px solid var(--ds-blue);
+    outline-offset: 2px;
   }
 
   ::selection {

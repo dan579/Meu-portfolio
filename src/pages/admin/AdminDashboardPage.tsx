@@ -81,8 +81,15 @@ interface DashboardData {
   recentUpdates: RecentUpdateItem[];
 }
 
-const isFilled = (value: unknown): boolean =>
-  typeof value === 'string' && value.trim().length > 0;
+const isFilled = (value: unknown): boolean => {
+  if (typeof value === 'string') {
+    return value.trim().length > 0;
+  }
+  if (Array.isArray(value)) {
+    return value.some((item) => typeof item === 'string' && item.trim().length > 0);
+  }
+  return false;
+};
 
 function formatRelativeDate(iso: string): string {
   const date = new Date(iso);
