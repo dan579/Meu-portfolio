@@ -580,7 +580,7 @@ export const AdminInfrastructurePage: React.FC = () => {
           <button
             onClick={handleOpenNewAreaModal}
             id="admin-add-area-btn"
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-xs transition-colors shadow-xs cursor-pointer"
+            className="inline-flex w-full sm:w-auto min-h-[44px] sm:min-h-0 items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-xs transition-colors shadow-xs cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Nova área</span>
@@ -643,13 +643,13 @@ export const AdminInfrastructurePage: React.FC = () => {
               }`}
             >
               {/* Area Header Row */}
-              <div className={`p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b ${
+              <div className={`p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b ${
                 isAreaPublished ? 'border-slate-100 bg-slate-50/60' : 'border-amber-200/80 bg-amber-50/40'
               }`}>
                 <div className="flex items-start sm:items-center gap-3 min-w-0">
                   <button
                     onClick={() => toggleAreaExpand(area.id)}
-                    className="p-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 cursor-pointer mt-0.5 sm:mt-0 shrink-0"
+                    className="p-2 sm:p-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 cursor-pointer mt-0.5 sm:mt-0 shrink-0"
                     title={isExpanded ? 'Colapsar área' : 'Expandir área'}
                   >
                     {isExpanded ? (
@@ -665,10 +665,10 @@ export const AdminInfrastructurePage: React.FC = () => {
 
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <h3 className="font-display text-sm sm:text-base font-bold text-[#172033] tracking-tight">
+                      <h3 className="font-display text-sm sm:text-base font-bold text-[#172033] tracking-tight break-words">
                         {area.area_name_pt}
                       </h3>
-                      <span className="text-xs text-slate-500 font-normal">
+                      <span className="text-xs text-slate-500 font-normal break-words">
                         ({area.area_name_en})
                       </span>
                       <AdminStatusBadge
@@ -677,14 +677,14 @@ export const AdminInfrastructurePage: React.FC = () => {
                         dot
                       />
                     </div>
-                    <p className="text-xs text-slate-600 mt-0.5 line-clamp-1">
+                    <p className="text-xs text-slate-600 mt-0.5 line-clamp-2 sm:line-clamp-1">
                       {area.description_pt}
                     </p>
                   </div>
                 </div>
 
                 {/* Area Actions Toolbar */}
-                <div className="flex flex-wrap items-center gap-1.5 self-end md:self-center shrink-0">
+                <div className="flex flex-wrap items-center justify-end gap-1.5 w-full md:w-auto self-start md:self-center shrink-0">
                   <button
                     onClick={() => handleToggleAreaStatus(area)}
                     id={`toggle-area-status-${area.id}`}
@@ -763,8 +763,8 @@ export const AdminInfrastructurePage: React.FC = () => {
 
               {/* Technologies List (Accordion Content) */}
               {isExpanded && (
-                <div className="p-5 space-y-3.5 bg-white">
-                  <div className="flex items-center justify-between">
+                <div className="p-3.5 sm:p-5 space-y-3.5 bg-white">
+                  <div className="flex flex-wrap items-center justify-between gap-1.5">
                     <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
                       Tecnologias catalogadas ({areaItems.length})
                     </span>
@@ -781,7 +781,7 @@ export const AdminInfrastructurePage: React.FC = () => {
                       return (
                         <div
                           key={item.id}
-                          className={`border rounded-xl p-4 space-y-3 transition-colors ${
+                          className={`border rounded-xl p-3.5 sm:p-4 space-y-3 transition-colors ${
                             isTechPublished
                               ? 'bg-slate-50/70 border-slate-200 hover:border-slate-300'
                               : 'bg-amber-50/35 border-amber-200'
@@ -789,9 +789,9 @@ export const AdminInfrastructurePage: React.FC = () => {
                         >
                           {/* Tech Item Header */}
                           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                            <div className="flex items-center gap-2 flex-wrap">
-                              <span className="w-2 h-2 rounded-full bg-[#2563EB]" />
-                              <h4 className="font-display text-sm font-bold text-[#172033] tracking-tight">
+                            <div className="flex min-w-0 items-center gap-2 flex-wrap">
+                              <span className="w-2 h-2 shrink-0 rounded-full bg-[#2563EB]" />
+                              <h4 className="break-words font-display text-sm font-bold text-[#172033] tracking-tight">
                                 {item.technology}
                               </h4>
                               <AdminStatusBadge
@@ -800,7 +800,7 @@ export const AdminInfrastructurePage: React.FC = () => {
                               />
 
                               {item.tags && item.tags.length > 0 && (
-                                <div className="flex flex-wrap gap-1 ml-1">
+                                <div className="flex flex-wrap gap-1 ml-0 sm:ml-1">
                                   {item.tags.map((t) => (
                                     <span
                                       key={t}
@@ -814,7 +814,7 @@ export const AdminInfrastructurePage: React.FC = () => {
                             </div>
 
                             {/* Tech Item Actions */}
-                            <div className="flex items-center gap-1 self-end sm:self-center shrink-0">
+                            <div className="flex flex-wrap items-center justify-end gap-1 w-full sm:w-auto sm:self-center shrink-0">
                               <button
                                 onClick={() => handleToggleTechStatus(item)}
                                 className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-colors cursor-pointer ${
@@ -943,25 +943,25 @@ export const AdminInfrastructurePage: React.FC = () => {
 
       {/* AREA MODAL (CREATE / EDIT) */}
       {isAreaModalOpen && (
-        <div className="fixed inset-0 z-50 bg-[#0F172A]/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+        <div className="fixed inset-0 z-50 bg-[#0F172A]/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+          <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-2xl max-h-[90dvh] sm:max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
             {/* Modal Header */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-[#2563EB]">
+            <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 px-4 py-3 sm:px-6 sm:py-4 border-b border-slate-200 bg-slate-50 shrink-0">
+              <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                <div className="w-8 h-8 shrink-0 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-[#2563EB]">
                   <Server className="w-4 h-4" />
                 </div>
-                <h2 className="font-display text-base font-bold text-[#172033]">
+                <h2 className="min-w-0 break-words font-display text-base font-bold leading-snug text-[#172033]">
                   {editingArea ? 'Editar área operacional' : 'Nova área de infraestrutura'}
                 </h2>
               </div>
 
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2 sm:gap-3 shrink-0 ml-auto">
                 <div className="flex items-center gap-1 bg-slate-200/70 p-1 rounded-lg">
                   <button
                     type="button"
                     onClick={() => setAreaModalLang('pt')}
-                    className={`px-2.5 py-1 rounded text-xs font-semibold cursor-pointer ${
+                    className={`min-h-[34px] sm:min-h-0 px-2.5 py-1 rounded text-xs font-semibold cursor-pointer ${
                       areaModalLang === 'pt' ? 'bg-[#2563EB] text-white' : 'text-slate-600'
                     }`}
                   >
@@ -970,7 +970,7 @@ export const AdminInfrastructurePage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setAreaModalLang('en')}
-                    className={`px-2.5 py-1 rounded text-xs font-semibold cursor-pointer ${
+                    className={`min-h-[34px] sm:min-h-0 px-2.5 py-1 rounded text-xs font-semibold cursor-pointer ${
                       areaModalLang === 'en' ? 'bg-[#2563EB] text-white' : 'text-slate-600'
                     }`}
                   >
@@ -979,8 +979,10 @@ export const AdminInfrastructurePage: React.FC = () => {
                 </div>
 
                 <button
+                  type="button"
                   onClick={() => setIsAreaModalOpen(false)}
-                  className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200/70 hover:text-[#172033] cursor-pointer"
+                  aria-label="Fechar modal"
+                  className="inline-flex min-h-[40px] min-w-[40px] sm:min-h-0 sm:min-w-0 items-center justify-center p-1.5 rounded-lg text-slate-500 hover:bg-slate-200/70 hover:text-[#172033] cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -988,7 +990,7 @@ export const AdminInfrastructurePage: React.FC = () => {
             </div>
 
             {/* Modal Form */}
-            <form onSubmit={handleSaveAreaModal} className="p-6 space-y-5 overflow-y-auto flex-1">
+            <form onSubmit={handleSaveAreaModal} className="p-4 sm:p-6 space-y-5 overflow-y-auto flex-1 min-h-0">
               <div>
                 <label className="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
                   Nome da área ({areaModalLang.toUpperCase()})
@@ -1000,7 +1002,7 @@ export const AdminInfrastructurePage: React.FC = () => {
                     areaModalLang === 'pt' ? setAreaNamePt(e.target.value) : setAreaNameEn(e.target.value)
                   }
                   placeholder="Ex: Servidores & Virtualização"
-                  className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
+                  className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-base sm:text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
                   required
                 />
               </div>
@@ -1044,35 +1046,35 @@ export const AdminInfrastructurePage: React.FC = () => {
                     areaModalLang === 'pt' ? setAreaDescPt(e.target.value) : setAreaDescEn(e.target.value)
                   }
                   placeholder="Ex: Administração de hipervisores, provisionamento de máquinas virtuais e containers..."
-                  className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none leading-relaxed"
+                  className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-base sm:text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none leading-relaxed"
                   required
                 />
               </div>
 
-              <div className="flex items-center justify-between p-3.5 bg-slate-50 border border-slate-200 rounded-xl">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 bg-slate-50 border border-slate-200 rounded-xl">
                 <span className="text-xs text-[#172033] font-semibold">Status de publicação da área</span>
                 <select
                   value={areaStatus}
                   onChange={(e) => setAreaStatus(e.target.value as any)}
-                  className="bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-[#172033] focus:outline-none focus:border-[#2563EB]"
+                  className="w-full sm:w-auto bg-white border border-slate-200 rounded-lg px-3 py-2 sm:py-1.5 text-base sm:text-xs text-[#172033] focus:outline-none focus:border-[#2563EB]"
                 >
                   <option value="published">Publicado (visível no site)</option>
                   <option value="draft">Rascunho (oculto)</option>
                 </select>
               </div>
 
-              <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-slate-200">
+              <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2 sm:gap-2.5 pt-4 border-t border-slate-200">
                 <button
                   type="button"
                   onClick={() => setIsAreaModalOpen(false)}
-                  className="px-4 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold cursor-pointer"
+                  className="w-full sm:w-auto min-h-[44px] sm:min-h-0 px-4 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold cursor-pointer"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
                   id="save-area-modal-btn"
-                  className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold shadow-xs cursor-pointer"
+                  className="w-full sm:w-auto min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-2 px-5 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold shadow-xs cursor-pointer"
                 >
                   <Save className="w-4 h-4" />
                   <span>Salvar área</span>
@@ -1085,25 +1087,25 @@ export const AdminInfrastructurePage: React.FC = () => {
 
       {/* TECH ITEM MODAL (CREATE / EDIT) */}
       {isTechModalOpen && (
-        <div className="fixed inset-0 z-50 bg-[#0F172A]/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+        <div className="fixed inset-0 z-50 bg-[#0F172A]/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+          <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-3xl max-h-[90dvh] sm:max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
             {/* Modal Header */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-[#2563EB]">
+            <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 px-4 py-3 sm:px-6 sm:py-4 border-b border-slate-200 bg-slate-50 shrink-0">
+              <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                <div className="w-8 h-8 shrink-0 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-[#2563EB]">
                   <Cpu className="w-4 h-4" />
                 </div>
-                <h2 className="font-display text-base font-bold text-[#172033]">
+                <h2 className="min-w-0 break-words font-display text-base font-bold leading-snug text-[#172033]">
                   {editingTech ? 'Editar tecnologia' : 'Nova tecnologia de infraestrutura'}
                 </h2>
               </div>
 
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2 sm:gap-3 shrink-0 ml-auto">
                 <div className="flex items-center gap-1 bg-slate-200/70 p-1 rounded-lg">
                   <button
                     type="button"
                     onClick={() => setTechModalLang('pt')}
-                    className={`px-2.5 py-1 rounded text-xs font-semibold cursor-pointer ${
+                    className={`min-h-[34px] sm:min-h-0 px-2.5 py-1 rounded text-xs font-semibold cursor-pointer ${
                       techModalLang === 'pt' ? 'bg-[#2563EB] text-white' : 'text-slate-600'
                     }`}
                   >
@@ -1112,7 +1114,7 @@ export const AdminInfrastructurePage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setTechModalLang('en')}
-                    className={`px-2.5 py-1 rounded text-xs font-semibold cursor-pointer ${
+                    className={`min-h-[34px] sm:min-h-0 px-2.5 py-1 rounded text-xs font-semibold cursor-pointer ${
                       techModalLang === 'en' ? 'bg-[#2563EB] text-white' : 'text-slate-600'
                     }`}
                   >
@@ -1121,8 +1123,10 @@ export const AdminInfrastructurePage: React.FC = () => {
                 </div>
 
                 <button
+                  type="button"
                   onClick={() => setIsTechModalOpen(false)}
-                  className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200/70 hover:text-[#172033] cursor-pointer"
+                  aria-label="Fechar modal"
+                  className="inline-flex min-h-[40px] min-w-[40px] sm:min-h-0 sm:min-w-0 items-center justify-center p-1.5 rounded-lg text-slate-500 hover:bg-slate-200/70 hover:text-[#172033] cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -1130,7 +1134,7 @@ export const AdminInfrastructurePage: React.FC = () => {
             </div>
 
             {/* Modal Form */}
-            <form onSubmit={handleSaveTechModal} className="p-6 space-y-5 overflow-y-auto flex-1">
+            <form onSubmit={handleSaveTechModal} className="p-4 sm:p-6 space-y-5 overflow-y-auto flex-1 min-h-0">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
@@ -1141,7 +1145,7 @@ export const AdminInfrastructurePage: React.FC = () => {
                     value={techName}
                     onChange={(e) => setTechName(e.target.value)}
                     placeholder="Ex: pfSense, Zabbix, Proxmox VE"
-                    className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none font-semibold"
+                    className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-base sm:text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none font-semibold"
                     required
                   />
                 </div>
@@ -1155,7 +1159,7 @@ export const AdminInfrastructurePage: React.FC = () => {
                     value={techTags}
                     onChange={(e) => setTechTags(e.target.value)}
                     placeholder="Firewall, Failover Multi-WAN, NAT, OpenVPN"
-                    className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
+                    className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-base sm:text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
                   />
                 </div>
               </div>
@@ -1177,7 +1181,7 @@ export const AdminInfrastructurePage: React.FC = () => {
                     techModalLang === 'pt' ? setTechPurposePt(e.target.value) : setTechPurposeEn(e.target.value)
                   }
                   placeholder="Ex: Firewall de borda, controle de regras de entrada/saída, NAT e VPN para acesso remoto seguro."
-                  className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none leading-relaxed"
+                  className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-base sm:text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none leading-relaxed"
                   required
                 />
               </div>
@@ -1201,35 +1205,35 @@ export const AdminInfrastructurePage: React.FC = () => {
                       : setTechAppliedContextEn(e.target.value)
                   }
                   placeholder="Ex: Criação de regras de firewall por interface, limitação de banda, balanceamento de links redundantes (Multi-WAN failover) e túneis OpenVPN."
-                  className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none leading-relaxed"
+                  className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-base sm:text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none leading-relaxed"
                   required
                 />
               </div>
 
-              <div className="flex items-center justify-between p-3.5 bg-slate-50 border border-slate-200 rounded-xl">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 bg-slate-50 border border-slate-200 rounded-xl">
                 <span className="text-xs text-[#172033] font-semibold">Status de publicação da tecnologia</span>
                 <select
                   value={techStatus}
                   onChange={(e) => setTechStatus(e.target.value as any)}
-                  className="bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-[#172033] focus:outline-none focus:border-[#2563EB]"
+                  className="w-full sm:w-auto bg-white border border-slate-200 rounded-lg px-3 py-2 sm:py-1.5 text-base sm:text-xs text-[#172033] focus:outline-none focus:border-[#2563EB]"
                 >
                   <option value="published">Publicado (visível no site)</option>
                   <option value="draft">Rascunho (oculto)</option>
                 </select>
               </div>
 
-              <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-slate-200">
+              <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2 sm:gap-2.5 pt-4 border-t border-slate-200">
                 <button
                   type="button"
                   onClick={() => setIsTechModalOpen(false)}
-                  className="px-4 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold cursor-pointer"
+                  className="w-full sm:w-auto min-h-[44px] sm:min-h-0 px-4 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold cursor-pointer"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
                   id="save-tech-modal-btn"
-                  className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold shadow-xs cursor-pointer"
+                  className="w-full sm:w-auto min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-2 px-5 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold shadow-xs cursor-pointer"
                 >
                   <Save className="w-4 h-4" />
                   <span>Salvar tecnologia</span>

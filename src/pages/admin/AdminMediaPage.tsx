@@ -25,22 +25,22 @@ export const AdminMediaPage: React.FC = () => {
       />
 
       <AdminContentCard padding="sm" className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div className="flex items-start gap-3">
+        <div className="flex min-w-0 items-start gap-3">
           <div className="w-9 h-9 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#2563EB] shrink-0">
             <HardDrive className="w-4 h-4" />
           </div>
-          <div className="space-y-0.5">
-            <p className="text-xs font-semibold text-[#172033]">
+          <div className="min-w-0 space-y-0.5">
+            <p className="break-words text-xs font-semibold text-[#172033]">
               Armazenamento em nuvem com leitura pública
             </p>
-            <p className="text-xs text-slate-500 leading-relaxed">
+            <p className="break-words text-xs text-slate-500 leading-relaxed">
               Arquivos enviados ficam disponíveis no bucket <span className="font-mono text-slate-700">media</span> do Supabase e podem ser vinculados diretamente ao perfil e aos projetos.
             </p>
           </div>
         </div>
 
-        <div className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-[11px] font-medium text-slate-600 shrink-0">
-          <Info className="w-3.5 h-3.5 text-[#2563EB]" />
+        <div className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-[11px] font-medium text-slate-600 shrink-0 whitespace-nowrap">
+          <Info className="w-3.5 h-3.5 shrink-0 text-[#2563EB]" />
           <span>Limite: 5 MB por arquivo</span>
         </div>
       </AdminContentCard>

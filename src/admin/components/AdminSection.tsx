@@ -21,19 +21,19 @@ export const AdminSection: React.FC<AdminSectionProps> = ({
     <section id={id} className={`space-y-4 ${className}`}>
       {(title || description || actions) && (
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-          <div className="space-y-0.5">
+          <div className="min-w-0 space-y-0.5">
             {title && (
-              <h2 className="font-display text-base font-semibold tracking-tight text-[#172033]">
+              <h2 className="break-words font-display text-base font-semibold tracking-tight text-[#172033]">
                 {title}
               </h2>
             )}
             {description && (
-              <p className="text-xs leading-relaxed text-slate-500">
+              <p className="break-words text-xs leading-relaxed text-slate-500">
                 {description}
               </p>
             )}
           </div>
-          {actions && <div className="flex flex-wrap items-center gap-2 shrink-0">{actions}</div>}
+          {actions && <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:shrink-0">{actions}</div>}
         </div>
       )}
       {children}

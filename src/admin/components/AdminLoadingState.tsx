@@ -14,7 +14,7 @@ export const AdminLoadingState: React.FC<AdminLoadingStateProps> = ({
 }) => {
   return (
     <div
-      className={`flex flex-col items-center justify-center gap-3 text-slate-500 ${
+      className={`flex flex-col items-center justify-center gap-3 px-4 text-center text-slate-500 ${
         compact ? 'py-10' : 'min-h-[320px] py-16'
       } ${className}`}
       role="status"

@@ -364,7 +364,7 @@ export const AdminExperiencePage: React.FC = () => {
           <button
             onClick={handleAddNew}
             id="admin-add-experience-btn"
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-xs transition-colors shadow-xs cursor-pointer"
+            className="inline-flex w-full sm:w-auto min-h-[44px] sm:min-h-0 items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-xs transition-colors shadow-xs cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Nova experiência</span>
@@ -415,7 +415,7 @@ export const AdminExperiencePage: React.FC = () => {
           return (
             <div
               key={exp.id}
-              className={`bg-white border rounded-2xl p-5 transition-all space-y-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] ${
+              className={`bg-white border rounded-2xl p-4 sm:p-5 transition-all space-y-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] ${
                 isPublished
                   ? 'border-slate-200/90 hover:border-slate-300'
                   : 'border-amber-200 bg-amber-50/30'
@@ -453,11 +453,11 @@ export const AdminExperiencePage: React.FC = () => {
                 </div>
 
                 {/* Actions Toolbar */}
-                <div className="flex items-center gap-1.5 self-end sm:self-center shrink-0">
+                <div className="flex flex-wrap items-center justify-end gap-1.5 w-full sm:w-auto sm:self-center shrink-0">
                   <button
                     onClick={() => handleToggleStatus(exp)}
                     id={`toggle-status-${exp.id}`}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
+                    className={`inline-flex min-h-[38px] sm:min-h-0 items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
                       isPublished
                         ? 'bg-white hover:bg-slate-50 text-slate-700 border-slate-200'
                         : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border-emerald-200'
@@ -480,7 +480,7 @@ export const AdminExperiencePage: React.FC = () => {
                   <button
                     onClick={() => handleMoveOrder(index, 'up')}
                     disabled={index === 0}
-                    className="p-2 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-600 hover:text-[#172033] disabled:opacity-30 cursor-pointer"
+                    className="p-2.5 sm:p-2 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-600 hover:text-[#172033] disabled:opacity-30 cursor-pointer"
                     title="Mover para cima"
                   >
                     <MoveUp className="w-3.5 h-3.5" />
@@ -489,7 +489,7 @@ export const AdminExperiencePage: React.FC = () => {
                   <button
                     onClick={() => handleMoveOrder(index, 'down')}
                     disabled={index === experiences.length - 1}
-                    className="p-2 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-600 hover:text-[#172033] disabled:opacity-30 cursor-pointer"
+                    className="p-2.5 sm:p-2 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-600 hover:text-[#172033] disabled:opacity-30 cursor-pointer"
                     title="Mover para baixo"
                   >
                     <MoveDown className="w-3.5 h-3.5" />
@@ -498,7 +498,7 @@ export const AdminExperiencePage: React.FC = () => {
                   <button
                     onClick={() => handleEdit(exp)}
                     id={`edit-exp-${exp.id}`}
-                    className="p-2 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200 text-[#2563EB] cursor-pointer"
+                    className="p-2.5 sm:p-2 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200 text-[#2563EB] cursor-pointer"
                     title="Editar experiência"
                   >
                     <Edit2 className="w-3.5 h-3.5" />
@@ -506,7 +506,7 @@ export const AdminExperiencePage: React.FC = () => {
 
                   <button
                     onClick={() => setDeleteConfirmId(exp.id)}
-                    className="p-2 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-600 cursor-pointer"
+                    className="p-2.5 sm:p-2 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-600 cursor-pointer"
                     title="Excluir experiência"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
@@ -546,26 +546,26 @@ export const AdminExperiencePage: React.FC = () => {
 
       {/* CREATE / EDIT MODAL */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 bg-[#0F172A]/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+        <div className="fixed inset-0 z-50 bg-[#0F172A]/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+          <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-3xl max-h-[90dvh] sm:max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
             {/* Modal Header */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-[#2563EB]">
+            <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 px-4 py-3 sm:px-6 sm:py-4 border-b border-slate-200 bg-slate-50 shrink-0">
+              <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                <div className="w-8 h-8 shrink-0 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-[#2563EB]">
                   <Briefcase className="w-4 h-4" />
                 </div>
-                <h2 className="font-display text-base font-bold text-[#172033]">
+                <h2 className="min-w-0 break-words font-display text-base font-bold leading-snug text-[#172033]">
                   {editingItem ? 'Editar experiência' : 'Nova experiência profissional'}
                 </h2>
               </div>
 
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2 sm:gap-3 shrink-0 ml-auto">
                 {/* Modal Language Switcher */}
                 <div className="flex items-center gap-1 bg-slate-200/70 p-1 rounded-lg">
                   <button
                     type="button"
                     onClick={() => setModalLangTab('pt')}
-                    className={`px-2.5 py-1 rounded text-xs font-semibold cursor-pointer ${
+                    className={`min-h-[34px] sm:min-h-0 px-2.5 py-1 rounded text-xs font-semibold cursor-pointer ${
                       modalLangTab === 'pt' ? 'bg-[#2563EB] text-white' : 'text-slate-600'
                     }`}
                   >
@@ -574,7 +574,7 @@ export const AdminExperiencePage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setModalLangTab('en')}
-                    className={`px-2.5 py-1 rounded text-xs font-semibold cursor-pointer ${
+                    className={`min-h-[34px] sm:min-h-0 px-2.5 py-1 rounded text-xs font-semibold cursor-pointer ${
                       modalLangTab === 'en' ? 'bg-[#2563EB] text-white' : 'text-slate-600'
                     }`}
                   >
@@ -583,8 +583,10 @@ export const AdminExperiencePage: React.FC = () => {
                 </div>
 
                 <button
+                  type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200/70 hover:text-[#172033] cursor-pointer"
+                  aria-label="Fechar modal"
+                  className="inline-flex min-h-[40px] min-w-[40px] sm:min-h-0 sm:min-w-0 items-center justify-center p-1.5 rounded-lg text-slate-500 hover:bg-slate-200/70 hover:text-[#172033] cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -592,7 +594,7 @@ export const AdminExperiencePage: React.FC = () => {
             </div>
 
             {/* Modal Body Form */}
-            <form onSubmit={handleSaveModal} className="p-6 space-y-5 overflow-y-auto flex-1">
+            <form onSubmit={handleSaveModal} className="p-4 sm:p-6 space-y-5 overflow-y-auto flex-1 min-h-0">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
@@ -605,7 +607,7 @@ export const AdminExperiencePage: React.FC = () => {
                       modalLangTab === 'pt' ? setFormRolePt(e.target.value) : setFormRoleEn(e.target.value)
                     }
                     placeholder="Ex: Técnico de Suporte de TI (N1)"
-                    className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
+                    className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-base sm:text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
                     required
                   />
                 </div>
@@ -619,7 +621,7 @@ export const AdminExperiencePage: React.FC = () => {
                     value={formCompany}
                     onChange={(e) => setFormCompany(e.target.value)}
                     placeholder="Ex: UNIFENAS"
-                    className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
+                    className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-base sm:text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
                     required
                   />
                 </div>
@@ -635,7 +637,7 @@ export const AdminExperiencePage: React.FC = () => {
                     value={formLocation}
                     onChange={(e) => setFormLocation(e.target.value)}
                     placeholder="Belo Horizonte, MG"
-                    className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
+                    className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-base sm:text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
                     required
                   />
                 </div>
@@ -651,7 +653,7 @@ export const AdminExperiencePage: React.FC = () => {
                       modalLangTab === 'pt' ? setFormPeriodPt(e.target.value) : setFormPeriodEn(e.target.value)
                     }
                     placeholder="Ex: 2023 — Presente"
-                    className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
+                    className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-base sm:text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
                     required
                   />
                 </div>
@@ -667,14 +669,14 @@ export const AdminExperiencePage: React.FC = () => {
                       modalLangTab === 'pt' ? setFormTypePt(e.target.value) : setFormTypeEn(e.target.value)
                     }
                     placeholder="Ex: Presencial · Universitária"
-                    className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
+                    className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-base sm:text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
                     required
                   />
                 </div>
               </div>
 
               {/* Status and Current flags */}
-              <div className="flex flex-wrap items-center gap-4 p-3.5 bg-slate-50 border border-slate-200 rounded-xl">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4 p-3.5 bg-slate-50 border border-slate-200 rounded-xl">
                 <label className="flex items-center gap-2 text-xs font-medium text-[#172033] cursor-pointer">
                   <input
                     type="checkbox"
@@ -685,12 +687,12 @@ export const AdminExperiencePage: React.FC = () => {
                   <span>Posição atual (em atividade)</span>
                 </label>
 
-                <div className="flex items-center gap-2 sm:ml-auto">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 sm:ml-auto w-full sm:w-auto">
                   <span className="text-xs font-medium text-slate-600">Status:</span>
                   <select
                     value={formStatus}
                     onChange={(e) => setFormStatus(e.target.value as any)}
-                    className="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-[#172033] focus:outline-none focus:border-[#2563EB]"
+                    className="w-full sm:w-auto bg-white border border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 text-base sm:text-xs text-[#172033] focus:outline-none focus:border-[#2563EB]"
                   >
                     <option value="published">Publicado (visível no site)</option>
                     <option value="draft">Rascunho (oculto)</option>
@@ -708,7 +710,7 @@ export const AdminExperiencePage: React.FC = () => {
                   onChange={(e) =>
                     modalLangTab === 'pt' ? setFormSummaryPt(e.target.value) : setFormSummaryEn(e.target.value)
                   }
-                  className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none leading-relaxed"
+                  className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-base sm:text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none leading-relaxed"
                   required
                 />
               </div>
@@ -726,7 +728,7 @@ export const AdminExperiencePage: React.FC = () => {
                       : setFormResponsibilitiesEn(e.target.value)
                   }
                   placeholder="Atendimento N1/N2 via GLPI...&#10;Gerenciamento de identidades no Active Directory..."
-                  className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none leading-relaxed"
+                  className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-base sm:text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none leading-relaxed"
                   required
                 />
               </div>
@@ -740,7 +742,7 @@ export const AdminExperiencePage: React.FC = () => {
                   value={formTechnologies}
                   onChange={(e) => setFormTechnologies(e.target.value)}
                   placeholder="Active Directory, Windows Server, Proxmox VE, GLPI, Zabbix, pfSense, MikroTik"
-                  className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
+                  className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-base sm:text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
                 />
               </div>
 
@@ -757,16 +759,16 @@ export const AdminExperiencePage: React.FC = () => {
                       : setFormAchievementsEn(e.target.value)
                   }
                   placeholder="Redução do tempo médio de resolução de chamados em 30%..."
-                  className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none leading-relaxed"
+                  className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-base sm:text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none leading-relaxed"
                 />
               </div>
 
               {/* Modal Footer */}
-              <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-slate-200">
+              <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2 sm:gap-2.5 pt-4 border-t border-slate-200">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold cursor-pointer"
+                  className="w-full sm:w-auto min-h-[44px] sm:min-h-0 px-4 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold cursor-pointer"
                 >
                   Cancelar
                 </button>
@@ -774,7 +776,7 @@ export const AdminExperiencePage: React.FC = () => {
                 <button
                   type="submit"
                   id="save-experience-modal-btn"
-                  className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold shadow-xs cursor-pointer"
+                  className="w-full sm:w-auto min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-2 px-5 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold shadow-xs cursor-pointer"
                 >
                   <Save className="w-4 h-4" />
                   <span>Salvar experiência</span>

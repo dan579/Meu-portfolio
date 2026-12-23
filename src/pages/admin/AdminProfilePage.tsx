@@ -473,7 +473,7 @@ export const AdminProfilePage: React.FC = () => {
             type="submit"
             disabled={saving}
             id="profile-save-btn"
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-xs transition-colors shadow-xs disabled:opacity-50 cursor-pointer"
+            className="inline-flex w-full sm:w-auto min-h-[44px] sm:min-h-0 items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-xs transition-colors shadow-xs disabled:opacity-50 cursor-pointer"
           >
             {saving ? (
               <>
@@ -512,11 +512,11 @@ export const AdminProfilePage: React.FC = () => {
           <span>Idioma dos textos descritivos</span>
         </div>
 
-        <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200 self-start sm:self-auto">
+        <div className="flex w-full sm:w-auto items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
           <button
             type="button"
             onClick={() => setActiveLangTab('pt')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+            className={`flex-1 sm:flex-initial min-h-[40px] sm:min-h-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
               activeLangTab === 'pt'
                 ? 'bg-[#2563EB] text-white shadow-xs'
                 : 'text-slate-600 hover:text-[#172033]'
@@ -527,7 +527,7 @@ export const AdminProfilePage: React.FC = () => {
           <button
             type="button"
             onClick={() => setActiveLangTab('en')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+            className={`flex-1 sm:flex-initial min-h-[40px] sm:min-h-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
               activeLangTab === 'en'
                 ? 'bg-[#2563EB] text-white shadow-xs'
                 : 'text-slate-600 hover:text-[#172033]'
@@ -539,14 +539,14 @@ export const AdminProfilePage: React.FC = () => {
       </div>
 
       {/* 1. Identification & Contact */}
-      <section className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 space-y-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+      <section className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-6 space-y-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
         <h2 className="font-display text-sm font-bold text-[#172033] flex items-center gap-2 border-b border-slate-100 pb-3">
           <User className="w-4 h-4 text-[#2563EB]" />
           <span>1. Dados cadastrais, foto e contato</span>
         </h2>
 
         {/* Photo Avatar Management via Supabase Storage MediaPicker */}
-        <div className="bg-slate-50/80 border border-slate-200 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center gap-5">
+        <div className="bg-slate-50/80 border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-5">
           {/* Round Avatar Preview */}
           <div className="relative shrink-0">
             <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-tr from-[#2563EB] via-blue-500 to-[#06B6D4] p-[2px] shadow-md overflow-hidden flex items-center justify-center">
@@ -569,7 +569,7 @@ export const AdminProfilePage: React.FC = () => {
           </div>
 
           {/* Photo Controls & Recommendations */}
-          <div className="space-y-3 flex-1">
+          <div className="space-y-3 flex-1 min-w-0 w-full">
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <h3 className="text-sm font-bold text-[#172033]">Foto de perfil oficial</h3>
@@ -589,7 +589,7 @@ export const AdminProfilePage: React.FC = () => {
                 type="button"
                 id="btn-change-avatar"
                 onClick={() => setIsMediaPickerOpen(true)}
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold transition-colors cursor-pointer"
+                className="inline-flex min-h-[40px] sm:min-h-0 items-center gap-2 px-3.5 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold transition-colors cursor-pointer"
               >
                 <Camera className="w-3.5 h-3.5" />
                 <span>{avatarUrl ? 'Alterar foto' : 'Selecionar foto'}</span>
@@ -603,7 +603,7 @@ export const AdminProfilePage: React.FC = () => {
                     setAvatarMediaId(null);
                     setAvatarUrl(null);
                   }}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-rose-50 border border-slate-200 hover:border-rose-200 text-slate-700 hover:text-rose-700 text-xs font-semibold transition-colors cursor-pointer"
+                  className="inline-flex min-h-[40px] sm:min-h-0 items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-rose-50 border border-slate-200 hover:border-rose-200 text-slate-700 hover:text-rose-700 text-xs font-semibold transition-colors cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5 text-rose-500" />
                   <span>Remover foto</span>
@@ -622,7 +622,7 @@ export const AdminProfilePage: React.FC = () => {
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
+              className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-base sm:text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
               required
             />
           </div>
@@ -635,7 +635,7 @@ export const AdminProfilePage: React.FC = () => {
               type="text"
               value={shortName}
               onChange={(e) => setShortName(e.target.value)}
-              className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
+              className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-base sm:text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
               required
             />
           </div>
@@ -648,7 +648,7 @@ export const AdminProfilePage: React.FC = () => {
               type="text"
               value={initials}
               onChange={(e) => setInitials(e.target.value)}
-              className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
+              className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-base sm:text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
               maxLength={4}
               required
             />
@@ -664,7 +664,7 @@ export const AdminProfilePage: React.FC = () => {
               type="text"
               value={location}
               onChange={(e) => setLocation(e.target.value)}
-              className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
+              className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-base sm:text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
               required
             />
           </div>
@@ -677,7 +677,7 @@ export const AdminProfilePage: React.FC = () => {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
+              className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-base sm:text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
               required
             />
           </div>
@@ -691,7 +691,7 @@ export const AdminProfilePage: React.FC = () => {
                 type="text"
                 value={availabilityPt}
                 onChange={(e) => setAvailabilityPt(e.target.value)}
-                className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
+                className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-base sm:text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
                 required
               />
             ) : (
@@ -699,7 +699,7 @@ export const AdminProfilePage: React.FC = () => {
                 type="text"
                 value={availabilityEn}
                 onChange={(e) => setAvailabilityEn(e.target.value)}
-                className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
+                className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-base sm:text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
                 required
               />
             )}
@@ -715,7 +715,7 @@ export const AdminProfilePage: React.FC = () => {
               type="text"
               value={linkedin}
               onChange={(e) => setLinkedin(e.target.value)}
-              className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
+              className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-base sm:text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
             />
           </div>
           <div>
@@ -726,7 +726,7 @@ export const AdminProfilePage: React.FC = () => {
               type="text"
               value={github}
               onChange={(e) => setGithub(e.target.value)}
-              className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
+              className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-base sm:text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
             />
           </div>
         </div>
@@ -756,7 +756,7 @@ export const AdminProfilePage: React.FC = () => {
               onChange={(e) =>
                 activeLangTab === 'pt' ? setCurrentRolePt(e.target.value) : setCurrentRoleEn(e.target.value)
               }
-              className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
+              className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-base sm:text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
               required
             />
           </div>
@@ -771,7 +771,7 @@ export const AdminProfilePage: React.FC = () => {
               onChange={(e) =>
                 activeLangTab === 'pt' ? setTargetRolePt(e.target.value) : setTargetRoleEn(e.target.value)
               }
-              className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
+              className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-base sm:text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
               required
             />
           </div>
@@ -787,7 +787,7 @@ export const AdminProfilePage: React.FC = () => {
             onChange={(e) =>
               activeLangTab === 'pt' ? setHeadlinePt(e.target.value) : setHeadlineEn(e.target.value)
             }
-            className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
+            className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-base sm:text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
             required
           />
         </div>
@@ -802,7 +802,7 @@ export const AdminProfilePage: React.FC = () => {
             onChange={(e) =>
               activeLangTab === 'pt' ? setShortSummaryPt(e.target.value) : setShortSummaryEn(e.target.value)
             }
-            className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none leading-relaxed"
+            className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-base sm:text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none leading-relaxed"
             required
           />
         </div>
@@ -817,7 +817,7 @@ export const AdminProfilePage: React.FC = () => {
             onChange={(e) =>
               activeLangTab === 'pt' ? setFullBioPtText(e.target.value) : setFullBioEnText(e.target.value)
             }
-            className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none leading-relaxed"
+            className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-base sm:text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none leading-relaxed"
             required
           />
         </div>
@@ -848,14 +848,14 @@ export const AdminProfilePage: React.FC = () => {
               key={edu.id || index}
               className="bg-slate-50/70 border border-slate-200 rounded-xl p-4 space-y-3"
             >
-              <div className="flex items-center justify-between border-b border-slate-200/70 pb-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/70 pb-2">
                 <span className="text-xs font-bold text-[#172033]">Formação #{index + 1}</span>
                 <div className="flex items-center gap-1">
                   <button
                     type="button"
                     onClick={() => handleMoveEducation(index, 'up')}
                     disabled={index === 0}
-                    className="p-1.5 rounded-lg bg-white border border-slate-200 text-slate-600 hover:text-[#172033] disabled:opacity-30 cursor-pointer"
+                    className="p-2 sm:p-1.5 min-h-[38px] min-w-[38px] sm:min-h-0 sm:min-w-0 inline-flex items-center justify-center rounded-lg bg-white border border-slate-200 text-slate-600 hover:text-[#172033] disabled:opacity-30 cursor-pointer"
                     title="Mover para cima"
                   >
                     <MoveUp className="w-3.5 h-3.5" />
@@ -864,7 +864,7 @@ export const AdminProfilePage: React.FC = () => {
                     type="button"
                     onClick={() => handleMoveEducation(index, 'down')}
                     disabled={index === educationList.length - 1}
-                    className="p-1.5 rounded-lg bg-white border border-slate-200 text-slate-600 hover:text-[#172033] disabled:opacity-30 cursor-pointer"
+                    className="p-2 sm:p-1.5 min-h-[38px] min-w-[38px] sm:min-h-0 sm:min-w-0 inline-flex items-center justify-center rounded-lg bg-white border border-slate-200 text-slate-600 hover:text-[#172033] disabled:opacity-30 cursor-pointer"
                     title="Mover para baixo"
                   >
                     <MoveDown className="w-3.5 h-3.5" />
@@ -872,7 +872,7 @@ export const AdminProfilePage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => handleDeleteEducation(index)}
-                    className="p-1.5 rounded-lg bg-white border border-rose-200 text-rose-600 hover:bg-rose-50 cursor-pointer"
+                    className="p-2 sm:p-1.5 min-h-[38px] min-w-[38px] sm:min-h-0 sm:min-w-0 inline-flex items-center justify-center rounded-lg bg-white border border-rose-200 text-rose-600 hover:bg-rose-50 cursor-pointer"
                     title="Remover"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
@@ -887,7 +887,7 @@ export const AdminProfilePage: React.FC = () => {
                     type="text"
                     value={edu.institution}
                     onChange={(e) => handleUpdateEducation(index, { institution: e.target.value })}
-                    className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-[#172033] focus:border-[#2563EB] focus:outline-none"
+                    className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 text-base sm:text-xs text-[#172033] focus:border-[#2563EB] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -896,7 +896,7 @@ export const AdminProfilePage: React.FC = () => {
                     type="text"
                     value={edu.degree}
                     onChange={(e) => handleUpdateEducation(index, { degree: e.target.value })}
-                    className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-[#172033] focus:border-[#2563EB] focus:outline-none"
+                    className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 text-base sm:text-xs text-[#172033] focus:border-[#2563EB] focus:outline-none"
                   />
                 </div>
               </div>
@@ -908,7 +908,7 @@ export const AdminProfilePage: React.FC = () => {
                     type="text"
                     value={edu.field}
                     onChange={(e) => handleUpdateEducation(index, { field: e.target.value })}
-                    className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-[#172033] focus:border-[#2563EB] focus:outline-none"
+                    className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 text-base sm:text-xs text-[#172033] focus:border-[#2563EB] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -917,7 +917,7 @@ export const AdminProfilePage: React.FC = () => {
                     type="text"
                     value={edu.period}
                     onChange={(e) => handleUpdateEducation(index, { period: e.target.value })}
-                    className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-[#172033] focus:border-[#2563EB] focus:outline-none"
+                    className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 text-base sm:text-xs text-[#172033] focus:border-[#2563EB] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -926,7 +926,7 @@ export const AdminProfilePage: React.FC = () => {
                     type="text"
                     value={edu.status}
                     onChange={(e) => handleUpdateEducation(index, { status: e.target.value })}
-                    className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-[#172033] focus:border-[#2563EB] focus:outline-none"
+                    className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 text-base sm:text-xs text-[#172033] focus:border-[#2563EB] focus:outline-none"
                   />
                 </div>
               </div>
@@ -967,7 +967,7 @@ export const AdminProfilePage: React.FC = () => {
                     type="text"
                     value={c.name}
                     onChange={(e) => handleUpdateCertification(index, { name: e.target.value })}
-                    className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-[#172033] focus:border-[#2563EB] focus:outline-none"
+                    className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 text-base sm:text-xs text-[#172033] focus:border-[#2563EB] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -976,7 +976,7 @@ export const AdminProfilePage: React.FC = () => {
                     type="text"
                     value={c.issuer}
                     onChange={(e) => handleUpdateCertification(index, { issuer: e.target.value })}
-                    className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-[#172033] focus:border-[#2563EB] focus:outline-none"
+                    className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 text-base sm:text-xs text-[#172033] focus:border-[#2563EB] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -985,7 +985,7 @@ export const AdminProfilePage: React.FC = () => {
                     type="text"
                     value={c.year}
                     onChange={(e) => handleUpdateCertification(index, { year: e.target.value })}
-                    className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-[#172033] focus:border-[#2563EB] focus:outline-none"
+                    className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 text-base sm:text-xs text-[#172033] focus:border-[#2563EB] focus:outline-none"
                   />
                 </div>
               </div>
@@ -995,7 +995,7 @@ export const AdminProfilePage: React.FC = () => {
                   type="button"
                   onClick={() => handleMoveCertification(index, 'up')}
                   disabled={index === 0}
-                  className="p-1.5 rounded-lg bg-white border border-slate-200 text-slate-600 hover:text-[#172033] disabled:opacity-30 cursor-pointer"
+                  className="p-2 sm:p-1.5 min-h-[38px] min-w-[38px] sm:min-h-0 sm:min-w-0 inline-flex items-center justify-center rounded-lg bg-white border border-slate-200 text-slate-600 hover:text-[#172033] disabled:opacity-30 cursor-pointer"
                 >
                   <MoveUp className="w-3.5 h-3.5" />
                 </button>
@@ -1003,14 +1003,14 @@ export const AdminProfilePage: React.FC = () => {
                   type="button"
                   onClick={() => handleMoveCertification(index, 'down')}
                   disabled={index === certificationsList.length - 1}
-                  className="p-1.5 rounded-lg bg-white border border-slate-200 text-slate-600 hover:text-[#172033] disabled:opacity-30 cursor-pointer"
+                  className="p-2 sm:p-1.5 min-h-[38px] min-w-[38px] sm:min-h-0 sm:min-w-0 inline-flex items-center justify-center rounded-lg bg-white border border-slate-200 text-slate-600 hover:text-[#172033] disabled:opacity-30 cursor-pointer"
                 >
                   <MoveDown className="w-3.5 h-3.5" />
                 </button>
                 <button
                   type="button"
                   onClick={() => handleDeleteCertification(index)}
-                  className="p-1.5 rounded-lg bg-white border border-rose-200 text-rose-600 hover:bg-rose-50 cursor-pointer"
+                  className="p-2 sm:p-1.5 min-h-[38px] min-w-[38px] sm:min-h-0 sm:min-w-0 inline-flex items-center justify-center rounded-lg bg-white border border-rose-200 text-rose-600 hover:bg-rose-50 cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
@@ -1075,13 +1075,13 @@ export const AdminProfilePage: React.FC = () => {
               value={newAdminEmail}
               onChange={(e) => setNewAdminEmail(e.target.value)}
               placeholder="novo.admin@exemplo.com"
-              className="flex-1 bg-white border border-slate-200 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 rounded-xl px-3 py-2 text-xs text-[#172033] placeholder:text-slate-400 focus:outline-none transition-colors"
+              className="flex-1 bg-white border border-slate-200 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 rounded-xl px-3 py-2 text-base sm:text-xs text-[#172033] placeholder:text-slate-400 focus:outline-none transition-colors"
             />
             <button
               type="button"
               onClick={handleAddAuthorizedAdmin}
               disabled={adminActionLoading || !newAdminEmail.trim()}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-50 text-xs font-semibold text-white transition-colors cursor-pointer"
+              className="inline-flex w-full sm:w-auto min-h-[44px] sm:min-h-0 items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-50 text-xs font-semibold text-white transition-colors cursor-pointer"
             >
               <UserPlus className="w-3.5 h-3.5" />
               <span>{adminActionLoading ? 'Processando...' : 'Adicionar'}</span>
@@ -1106,16 +1106,16 @@ export const AdminProfilePage: React.FC = () => {
                 key={adm.email}
                 className="bg-slate-50/60 border border-slate-200 rounded-xl p-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3"
               >
-                <div className="flex items-center gap-3">
+                <div className="flex min-w-0 flex-1 items-start sm:items-center gap-3 w-full">
                   <div className="w-8 h-8 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 shrink-0">
                     <ShieldCheck className="w-4 h-4" />
                   </div>
-                  <div>
+                  <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-xs font-mono font-bold text-[#172033]">{adm.email}</span>
+                      <span className="text-xs font-mono font-bold text-[#172033] break-all">{adm.email}</span>
                       {isCurrentUser && <AdminStatusBadge variant="info" label="Sua sessão" />}
                     </div>
-                    <span className="text-[11px] text-slate-500 block">
+                    <span className="text-[11px] text-slate-500 block break-words">
                       Autorizado em {new Date(adm.added_at).toLocaleDateString('pt-BR')} {adm.added_by ? `· Por ${adm.added_by}` : ''}
                     </span>
                   </div>
@@ -1126,7 +1126,7 @@ export const AdminProfilePage: React.FC = () => {
                   onClick={() => handleRemoveAuthorizedAdmin(adm.email)}
                   disabled={adminActionLoading || isOnlyAdmin}
                   title={isOnlyAdmin ? 'Não é possível remover o único administrador restante' : 'Remover autorização'}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-rose-50 border border-rose-200 disabled:opacity-35 disabled:cursor-not-allowed text-rose-700 text-xs font-medium transition-colors cursor-pointer"
+                  className="inline-flex w-full sm:w-auto min-h-[40px] sm:min-h-0 items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-rose-50 border border-rose-200 disabled:opacity-35 disabled:cursor-not-allowed text-rose-700 text-xs font-medium transition-colors cursor-pointer shrink-0"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                   <span>Remover</span>

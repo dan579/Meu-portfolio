@@ -67,7 +67,7 @@ export const AdminLoginPage: React.FC = () => {
     <div className="min-h-screen bg-[#F3F5F8] text-[#172033] flex items-center justify-center p-4 sm:p-6">
       <div className="w-full max-w-4xl overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-900/5 grid lg:grid-cols-12">
         {/* Left Navy Brand Column */}
-        <div className="lg:col-span-5 bg-[#172033] text-white p-8 sm:p-10 flex flex-col justify-between gap-8">
+        <div className="lg:col-span-5 bg-[#172033] text-white p-6 sm:p-10 flex flex-col justify-between gap-6 sm:gap-8">
           <div className="space-y-6">
             <div className="flex items-center gap-3">
               <div className="w-11 h-11 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0">
@@ -108,7 +108,7 @@ export const AdminLoginPage: React.FC = () => {
         </div>
 
         {/* Right Sign-in Form Column */}
-        <div className="lg:col-span-7 p-8 sm:p-10 flex flex-col justify-between gap-8">
+        <div className="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between gap-6 sm:gap-8">
           <div className="space-y-6">
             <div className="space-y-1">
               <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#2563EB]">
@@ -149,7 +149,7 @@ export const AdminLoginPage: React.FC = () => {
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="seu.email@exemplo.com"
                     required
-                    className="w-full pl-10 pr-3.5 py-2.5 bg-white border border-slate-300 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 rounded-xl text-sm text-[#172033] placeholder:text-slate-400 focus:outline-none transition-colors"
+                    className="w-full pl-10 pr-3.5 py-2.5 bg-white border border-slate-300 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 rounded-xl text-base sm:text-sm text-[#172033] placeholder:text-slate-400 focus:outline-none transition-colors"
                   />
                 </div>
               </div>
@@ -170,12 +170,12 @@ export const AdminLoginPage: React.FC = () => {
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••••••"
                     required
-                    className="w-full pl-10 pr-10 py-2.5 bg-white border border-slate-300 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 rounded-xl text-sm text-[#172033] placeholder:text-slate-400 focus:outline-none transition-colors"
+                    className="w-full pl-10 pr-12 py-2.5 bg-white border border-slate-300 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 rounded-xl text-base sm:text-sm text-[#172033] placeholder:text-slate-400 focus:outline-none transition-colors"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-[#172033] transition-colors cursor-pointer"
+                    className="absolute inset-y-0 right-0 min-w-[44px] flex items-center justify-center text-slate-400 hover:text-[#172033] transition-colors cursor-pointer"
                     tabIndex={-1}
                     aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
                   >

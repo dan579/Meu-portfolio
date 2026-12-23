@@ -66,11 +66,11 @@ export const AdminPageHeader: React.FC<AdminPageHeaderProps> = ({
                 {eyebrow}
               </p>
             )}
-            <h1 className="font-display text-2xl font-bold tracking-tight text-[#172033] sm:text-[26px] leading-tight">
+            <h1 className="break-words font-display text-2xl font-bold leading-tight tracking-tight text-[#172033] sm:text-[26px]">
               {title}
             </h1>
             {description && (
-              <p className="max-w-3xl text-sm leading-relaxed text-slate-600">
+              <p className="max-w-3xl break-words text-sm leading-relaxed text-slate-600">
                 {description}
               </p>
             )}
@@ -78,7 +78,7 @@ export const AdminPageHeader: React.FC<AdminPageHeaderProps> = ({
         </div>
 
         {actions && (
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          <div className="flex w-full flex-wrap items-center gap-2.5 md:w-auto md:shrink-0">
             {actions}
           </div>
         )}

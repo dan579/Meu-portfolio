@@ -33,7 +33,7 @@ export const TechBadge: React.FC<TechBadgeProps> = ({
 
   return (
     <span
-      className={`inline-flex items-center font-mono font-medium rounded-md tracking-tight transition-all duration-150 whitespace-nowrap ${sizeClasses} ${variantClasses} ${className}`}
+      className={`inline-flex items-center max-w-full whitespace-normal break-words leading-snug font-mono font-medium rounded-md tracking-tight transition-all duration-150 ${sizeClasses} ${variantClasses} ${className}`}
     >
       {children}
     </span>

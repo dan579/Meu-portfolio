@@ -96,11 +96,11 @@ export const HomePage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-12">
             {/* Left Content */}
-            <div className="max-w-3xl space-y-6">
+            <div className="w-full max-w-3xl space-y-6 min-w-0">
               {/* Badge Identidade */}
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#0877E8]/10 border border-[#0877E8]/20 text-[#0877E8] text-xs font-semibold tracking-wide">
-                <span className="w-2 h-2 rounded-full bg-[#00D4E8]" />
-                <span>{profile.headline}</span>
+              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl sm:rounded-full bg-[#0877E8]/10 border border-[#0877E8]/20 text-[#0877E8] text-xs font-semibold tracking-wide max-w-full">
+                <span className="w-2 h-2 rounded-full bg-[#00D4E8] shrink-0" />
+                <span className="leading-snug">{profile.headline}</span>
               </div>
 
               {/* Main Heading H1 */}
@@ -134,26 +134,26 @@ export const HomePage: React.FC = () => {
               </div>
 
               {/* Action Buttons */}
-              <div className="flex flex-wrap items-center gap-3 pt-4">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 pt-4 w-full sm:w-auto">
                 {/* Conhecer Projetos */}
                 <Link
                   to="/projetos"
                   id="hero-projects-btn"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[10px] bg-[#0877E8] hover:bg-[#0766c6] text-white text-sm font-bold transition-all shadow-xs hover:shadow-md hover:-translate-y-0.5 cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[10px] bg-[#0877E8] hover:bg-[#0766c6] text-white text-sm font-bold transition-all shadow-xs hover:shadow-md hover:-translate-y-0.5 cursor-pointer"
                 >
-                  <Layers className="w-4 h-4" />
+                  <Layers className="w-4 h-4 shrink-0" />
                   <span>{language === 'pt' ? 'Conhecer Projetos' : 'Explore Projects'}</span>
                 </Link>
 
                 {/* Download CV Dropdown */}
-                <div className="relative" ref={downloadMenuRef}>
+                <div className="relative w-full sm:w-auto" ref={downloadMenuRef}>
                   <button
                     onClick={() => setIsDownloadMenuOpen((prev) => !prev)}
                     disabled={downloadingFormat !== null}
                     id="hero-download-cv-btn"
                     aria-expanded={isDownloadMenuOpen}
                     aria-haspopup="true"
-                    className="inline-flex items-center justify-between gap-2 px-5 py-3 rounded-[10px] bg-white hover:bg-slate-50 border border-slate-300 text-[#061B3A] text-sm font-semibold transition-all cursor-pointer disabled:opacity-50 hover:border-[#0877E8] shadow-xs"
+                    className="w-full sm:w-auto inline-flex items-center justify-between gap-2 px-5 py-3 rounded-[10px] bg-white hover:bg-slate-50 border border-slate-300 text-[#061B3A] text-sm font-semibold transition-all cursor-pointer disabled:opacity-50 hover:border-[#0877E8] shadow-xs"
                   >
                     <div className="flex items-center gap-2">
                       {downloadingFormat !== null ? (
@@ -184,24 +184,24 @@ export const HomePage: React.FC = () => {
                   {isDownloadMenuOpen && (
                     <div
                       id="hero-download-menu"
-                      className="absolute left-0 top-full mt-2 w-80 bg-white border border-slate-200 rounded-xl shadow-xl p-2 z-50 space-y-1.5 animate-in fade-in slide-in-from-top-1 duration-150"
+                      className="absolute left-0 top-full mt-2 w-full sm:w-80 max-w-[calc(100vw-2rem)] bg-white border border-slate-200 rounded-xl shadow-xl p-2 z-30 space-y-1.5 animate-in fade-in slide-in-from-top-1 duration-150"
                     >
                       {/* Option 1: Currículo ATS */}
                       <button
                         type="button"
                         onClick={handleDownloadResume}
                         id="hero-dropdown-resume-btn"
-                        className="w-full flex items-center justify-between p-3 rounded-lg hover:bg-[#F3F6FA] border border-transparent hover:border-slate-200 transition-all text-left group cursor-pointer"
+                        className="w-full flex items-center justify-between gap-2 p-3 rounded-lg hover:bg-[#F3F6FA] border border-transparent hover:border-slate-200 transition-all text-left group cursor-pointer"
                       >
-                        <div className="flex items-center gap-3">
+                        <div className="flex items-center gap-3 min-w-0">
                           <div className="w-8 h-8 rounded-lg bg-[#0877E8]/10 border border-[#0877E8]/20 flex items-center justify-center text-[#0877E8] shrink-0">
                             <FileText className="w-4 h-4" />
                           </div>
-                          <div>
-                            <div className="text-xs font-bold text-[#061B3A] group-hover:text-[#0877E8] transition-colors">
+                          <div className="min-w-0">
+                            <div className="text-xs font-bold text-[#061B3A] group-hover:text-[#0877E8] transition-colors leading-snug">
                               {language === 'pt' ? 'Currículo Tradicional (PDF)' : 'Traditional Resume (PDF)'}
                             </div>
-                            <div className="text-[11px] text-[#64748B]">
+                            <div className="text-[11px] text-[#64748B] leading-snug">
                               {language === 'pt' ? 'Formato ATS • Enxuto (até 2 págs)' : 'ATS Formatted • Compact'}
                             </div>
                           </div>
@@ -214,17 +214,17 @@ export const HomePage: React.FC = () => {
                         type="button"
                         onClick={handleDownloadPortfolio}
                         id="hero-dropdown-portfolio-btn"
-                        className="w-full flex items-center justify-between p-3 rounded-lg hover:bg-[#F3F6FA] border border-transparent hover:border-slate-200 transition-all text-left group cursor-pointer"
+                        className="w-full flex items-center justify-between gap-2 p-3 rounded-lg hover:bg-[#F3F6FA] border border-transparent hover:border-slate-200 transition-all text-left group cursor-pointer"
                       >
-                        <div className="flex items-center gap-3">
+                        <div className="flex items-center gap-3 min-w-0">
                           <div className="w-8 h-8 rounded-lg bg-[#00D4E8]/20 border border-[#00D4E8]/30 flex items-center justify-center text-[#0877E8] shrink-0">
                             <BookOpen className="w-4 h-4" />
                           </div>
-                          <div>
-                            <div className="text-xs font-bold text-[#061B3A] group-hover:text-[#0877E8] transition-colors">
+                          <div className="min-w-0">
+                            <div className="text-xs font-bold text-[#061B3A] group-hover:text-[#0877E8] transition-colors leading-snug">
                               {language === 'pt' ? 'Portfólio Completo (PDF)' : 'Full Portfolio (PDF)'}
                             </div>
-                            <div className="text-[11px] text-[#64748B]">
+                            <div className="text-[11px] text-[#64748B] leading-snug">
                               {language === 'pt' ? 'Com cases, infraestrutura e QR Code' : 'Full case studies & QR Code'}
                             </div>
                           </div>
@@ -475,12 +475,12 @@ export const HomePage: React.FC = () => {
                     )}
                   </div>
 
-                  <div className="flex items-center justify-between gap-2 mb-2">
-                    <h3 className="font-heading font-bold text-base text-[#061B3A] group-hover:text-[#0877E8] transition-colors line-clamp-1">
+                  <div className="flex flex-wrap items-start justify-between gap-x-2 gap-y-1.5 mb-2 min-w-0">
+                    <h3 className="font-heading font-bold text-base text-[#061B3A] group-hover:text-[#0877E8] transition-colors leading-snug min-w-[8.5rem] flex-1 break-words">
                       {proj.title}
                     </h3>
                     <span
-                      className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-md uppercase tracking-wider shrink-0 ${
+                      className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-md uppercase tracking-wider shrink-0 max-w-full whitespace-nowrap ${
                         proj.status === 'completed'
                           ? 'text-emerald-700 bg-emerald-50 border border-emerald-200'
                           : 'text-[#0877E8] bg-[#0877E8]/10 border border-[#0877E8]/20'

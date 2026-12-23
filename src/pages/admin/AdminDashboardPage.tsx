@@ -189,10 +189,10 @@ export const AdminDashboardPage: React.FC = () => {
           .select('id, role_pt, role_en, company, status, summary_pt, summary_en, updated_at'),
         supabase
           .from('infrastructure_areas')
-          .select('id, title_pt, title_en, status, updated_at'),
+          .select('id, area_name_pt, area_name_en, status, updated_at'),
         supabase
           .from('infrastructure_tech_items')
-          .select('id, name, status, updated_at'),
+          .select('id, technology, status, updated_at'),
         supabase
           .from('skill_categories')
           .select('id, title_pt, title_en, status, updated_at'),
@@ -290,7 +290,7 @@ export const AdminDashboardPage: React.FC = () => {
           updates.push({
             id: `infra-area-${item.id}`,
             module: 'Infraestrutura',
-            label: item.title_pt || 'Área de infraestrutura',
+            label: item.area_name_pt || 'Área de infraestrutura',
             to: '/admin/infraestrutura',
             timestamp: item.updated_at,
           });
@@ -354,8 +354,8 @@ export const AdminDashboardPage: React.FC = () => {
         infraItemsTotal: infraItems.length,
         infraItemsPublished: infraItems.filter((i) => i.status === 'published').length,
         infraItemsDraft: infraItems.filter((i) => i.status === 'draft').length,
-        infraIncompletePt: infraAreas.filter((a) => !isFilled(a.title_pt)).length,
-        infraIncompleteEn: infraAreas.filter((a) => !isFilled(a.title_en)).length,
+        infraIncompletePt: infraAreas.filter((a) => !isFilled(a.area_name_pt)).length,
+        infraIncompleteEn: infraAreas.filter((a) => !isFilled(a.area_name_en)).length,
         skillCategoriesTotal: skillCats.length,
         skillItemsTotal: skillItems.length,
         skillItemsPublished: skillItems.filter((i) => i.status === 'published').length,
@@ -524,16 +524,16 @@ export const AdminDashboardPage: React.FC = () => {
               type="button"
               onClick={fetchDashboardData}
               disabled={loading}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50 cursor-pointer disabled:opacity-60"
+              className="inline-flex w-full sm:w-auto min-h-[40px] sm:min-h-0 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50 cursor-pointer disabled:opacity-60"
             >
-              <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`h-3.5 w-3.5 shrink-0 ${loading ? 'animate-spin' : ''}`} />
               <span>Atualizar</span>
             </button>
             <Link
               to="/admin/perfil"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#2563EB] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#1D4ED8] shadow-xs"
+              className="inline-flex w-full sm:w-auto min-h-[40px] sm:min-h-0 items-center justify-center gap-1.5 rounded-xl bg-[#2563EB] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#1D4ED8] shadow-xs"
             >
-              <User className="h-3.5 w-3.5" />
+              <User className="h-3.5 w-3.5 shrink-0" />
               <span>Editar perfil</span>
             </Link>
           </>
@@ -558,95 +558,95 @@ export const AdminDashboardPage: React.FC = () => {
       {/* Real KPI Cards */}
       {data && (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          <Link to="/admin/projetos" className="group block">
+          <Link to="/admin/projetos" className="group block min-w-0">
             <AdminContentCard interactive padding="md" className="h-full">
               <div className="flex items-start justify-between gap-3">
-                <div className="space-y-1">
+                <div className="min-w-0 space-y-1">
                   <p className="text-xs font-medium text-slate-500">Projetos</p>
                   <p className="font-display text-3xl font-bold tracking-tight text-[#172033]">
                     {data.projectsTotal}
                   </p>
                 </div>
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-[#2563EB]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#2563EB]">
                   <Layers className="h-5 w-5" />
                 </div>
               </div>
-              <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-[11px] text-slate-500">
-                <span>
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3 text-[11px] text-slate-500">
+                <span className="min-w-0">
                   {data.projectsPublished} publicado{data.projectsPublished === 1 ? '' : 's'}
                   {data.projectsDraft > 0 ? ` · ${data.projectsDraft} rascunho` : ''}
                 </span>
-                <ArrowRight className="h-3.5 w-3.5 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-[#2563EB]" />
+                <ArrowRight className="h-3.5 w-3.5 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-[#2563EB]" />
               </div>
             </AdminContentCard>
           </Link>
 
-          <Link to="/admin/experiencia" className="group block">
+          <Link to="/admin/experiencia" className="group block min-w-0">
             <AdminContentCard interactive padding="md" className="h-full">
               <div className="flex items-start justify-between gap-3">
-                <div className="space-y-1">
+                <div className="min-w-0 space-y-1">
                   <p className="text-xs font-medium text-slate-500">Experiências</p>
                   <p className="font-display text-3xl font-bold tracking-tight text-[#172033]">
                     {data.experiencesTotal}
                   </p>
                 </div>
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-50 text-[#0891B2]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan-50 text-[#0891B2]">
                   <Briefcase className="h-5 w-5" />
                 </div>
               </div>
-              <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-[11px] text-slate-500">
-                <span>
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3 text-[11px] text-slate-500">
+                <span className="min-w-0">
                   {data.experiencesPublished} publicada{data.experiencesPublished === 1 ? '' : 's'}
                   {data.experiencesDraft > 0 ? ` · ${data.experiencesDraft} rascunho` : ''}
                 </span>
-                <ArrowRight className="h-3.5 w-3.5 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-[#2563EB]" />
+                <ArrowRight className="h-3.5 w-3.5 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-[#2563EB]" />
               </div>
             </AdminContentCard>
           </Link>
 
-          <Link to="/admin/competencias" className="group block">
+          <Link to="/admin/competencias" className="group block min-w-0">
             <AdminContentCard interactive padding="md" className="h-full">
               <div className="flex items-start justify-between gap-3">
-                <div className="space-y-1">
+                <div className="min-w-0 space-y-1">
                   <p className="text-xs font-medium text-slate-500">Competências</p>
                   <p className="font-display text-3xl font-bold tracking-tight text-[#172033]">
                     {data.skillItemsTotal}
                   </p>
                 </div>
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
                   <Sparkles className="h-5 w-5" />
                 </div>
               </div>
-              <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-[11px] text-slate-500">
-                <span>
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3 text-[11px] text-slate-500">
+                <span className="min-w-0">
                   {data.skillCategoriesTotal} categoria{data.skillCategoriesTotal === 1 ? '' : 's'}
                   {data.skillItemsDraft > 0 ? ` · ${data.skillItemsDraft} rascunho` : ''}
                 </span>
-                <ArrowRight className="h-3.5 w-3.5 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-[#2563EB]" />
+                <ArrowRight className="h-3.5 w-3.5 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-[#2563EB]" />
               </div>
             </AdminContentCard>
           </Link>
 
-          <Link to="/admin/media" className="group block">
+          <Link to="/admin/media" className="group block min-w-0">
             <AdminContentCard interactive padding="md" className="h-full">
               <div className="flex items-start justify-between gap-3">
-                <div className="space-y-1">
+                <div className="min-w-0 space-y-1">
                   <p className="text-xs font-medium text-slate-500">Biblioteca de mídia</p>
                   <p className="font-display text-3xl font-bold tracking-tight text-[#172033]">
                     {data.mediaTotal === null ? '—' : data.mediaTotal}
                   </p>
                 </div>
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-[#172033]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-[#172033]">
                   <ImageIcon className="h-5 w-5" />
                 </div>
               </div>
-              <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-[11px] text-slate-500">
-                <span>
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3 text-[11px] text-slate-500">
+                <span className="min-w-0">
                   {data.mediaTotal === null
                     ? 'Disponível com Supabase'
                     : `${data.mediaTotal} arquivo${data.mediaTotal === 1 ? '' : 's'} no Storage`}
                 </span>
-                <ArrowRight className="h-3.5 w-3.5 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-[#2563EB]" />
+                <ArrowRight className="h-3.5 w-3.5 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-[#2563EB]" />
               </div>
             </AdminContentCard>
           </Link>
@@ -674,7 +674,7 @@ export const AdminDashboardPage: React.FC = () => {
                       <Link
                         key={row.key}
                         to={row.to}
-                        className="flex flex-col gap-3 px-5 py-4 transition-colors hover:bg-slate-50/80 sm:flex-row sm:items-center sm:justify-between"
+                        className="flex flex-col gap-3 px-4 py-3.5 transition-colors hover:bg-slate-50/80 sm:flex-row sm:items-center sm:justify-between sm:px-5 sm:py-4"
                       >
                         <div className="flex items-center gap-3 min-w-0">
                           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-[#172033]">
@@ -824,8 +824,8 @@ export const AdminDashboardPage: React.FC = () => {
                             <p className="truncate text-xs font-semibold text-[#172033]">
                               {item.label}
                             </p>
-                            <p className="mt-0.5 flex items-center gap-1.5 text-[11px] text-slate-500">
-                              <Clock className="h-3 w-3 text-slate-400" />
+                            <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-slate-500">
+                              <Clock className="h-3 w-3 shrink-0 text-slate-400" />
                               <span>{item.module}</span>
                               <span>·</span>
                               <span>{formatRelativeDate(item.timestamp)}</span>

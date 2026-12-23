@@ -556,7 +556,7 @@ export const AdminSkillsPage: React.FC = () => {
           <button
             onClick={handleOpenNewCategoryModal}
             id="admin-add-skill-category-btn"
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-xs transition-colors shadow-xs cursor-pointer"
+            className="inline-flex w-full sm:w-auto min-h-[44px] sm:min-h-0 items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-xs transition-colors shadow-xs cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Nova categoria</span>
@@ -628,13 +628,13 @@ export const AdminSkillsPage: React.FC = () => {
               }`}
             >
               {/* Category Header Row */}
-              <div className={`p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b ${
+              <div className={`p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b ${
                 isCatPublished ? 'border-slate-100 bg-slate-50/60' : 'border-amber-200/80 bg-amber-50/40'
               }`}>
                 <div className="flex items-start sm:items-center gap-3 min-w-0">
                   <button
                     onClick={() => toggleCategoryExpand(category.id)}
-                    className="p-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 cursor-pointer mt-0.5 sm:mt-0 shrink-0"
+                    className="p-2 sm:p-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 cursor-pointer mt-0.5 sm:mt-0 shrink-0"
                     title={isExpanded ? 'Colapsar categoria' : 'Expandir categoria'}
                   >
                     {isExpanded ? (
@@ -650,10 +650,10 @@ export const AdminSkillsPage: React.FC = () => {
 
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <h3 className="font-display text-sm sm:text-base font-bold text-[#172033] tracking-tight">
+                      <h3 className="break-words font-display text-sm sm:text-base font-bold text-[#172033] tracking-tight">
                         {category.title_pt}
                       </h3>
-                      <span className="text-xs text-slate-500 font-normal">
+                      <span className="break-words text-xs text-slate-500 font-normal">
                         ({category.title_en})
                       </span>
                       <AdminStatusBadge
@@ -662,14 +662,14 @@ export const AdminSkillsPage: React.FC = () => {
                         dot
                       />
                     </div>
-                    <p className="text-xs text-slate-600 mt-0.5 line-clamp-1">
+                    <p className="text-xs text-slate-600 mt-0.5 line-clamp-2 sm:line-clamp-1">
                       {category.description_pt}
                     </p>
                   </div>
                 </div>
 
                 {/* Category Actions Toolbar */}
-                <div className="flex flex-wrap items-center gap-1.5 self-end md:self-center shrink-0">
+                <div className="flex flex-wrap items-center justify-end gap-1.5 w-full md:w-auto self-start md:self-center shrink-0">
                   <button
                     onClick={() => handleToggleCategoryStatus(category)}
                     id={`toggle-cat-status-${category.id}`}
@@ -748,8 +748,8 @@ export const AdminSkillsPage: React.FC = () => {
 
               {/* Skills List (Accordion Content) */}
               {isExpanded && (
-                <div className="p-5 space-y-3.5 bg-white">
-                  <div className="flex items-center justify-between">
+                <div className="p-3.5 sm:p-5 space-y-3.5 bg-white">
+                  <div className="flex flex-wrap items-center justify-between gap-1.5">
                     <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
                       Competências registradas ({catSkills.length})
                     </span>
@@ -768,7 +768,7 @@ export const AdminSkillsPage: React.FC = () => {
                       return (
                         <div
                           key={skill.id}
-                          className={`border rounded-xl p-4 space-y-2.5 flex flex-col justify-between transition-colors ${
+                          className={`border rounded-xl p-3.5 sm:p-4 space-y-2.5 flex flex-col justify-between transition-colors min-w-0 ${
                             isSkillPublished
                               ? 'bg-slate-50/70 border-slate-200 hover:border-slate-300'
                               : 'bg-amber-50/35 border-amber-200'
@@ -776,9 +776,9 @@ export const AdminSkillsPage: React.FC = () => {
                         >
                           <div className="space-y-2.5">
                             {/* Skill Header */}
-                            <div className="flex items-start justify-between gap-2">
-                              <div>
-                                <h4 className="font-display text-sm font-bold text-[#172033] tracking-tight">
+                            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5">
+                              <div className="min-w-0 flex-1">
+                                <h4 className="break-words font-display text-sm font-bold text-[#172033] tracking-tight">
                                   {skill.name}
                                 </h4>
                                 <div className="flex items-center gap-1.5 mt-1 flex-wrap">
@@ -795,10 +795,10 @@ export const AdminSkillsPage: React.FC = () => {
                               </div>
 
                               {/* Action buttons */}
-                              <div className="flex items-center gap-1 shrink-0">
+                              <div className="flex flex-wrap items-center gap-1 self-end sm:self-start shrink-0">
                                 <button
                                   onClick={() => handleToggleSkillStatus(skill)}
-                                  className={`p-1.5 rounded-lg border cursor-pointer ${
+                                  className={`p-2 sm:p-1.5 rounded-lg border cursor-pointer ${
                                     isSkillPublished
                                       ? 'text-slate-600 hover:text-amber-700 border-slate-200 bg-white'
                                       : 'text-emerald-700 border-emerald-200 bg-emerald-50'
@@ -815,7 +815,7 @@ export const AdminSkillsPage: React.FC = () => {
                                 <button
                                   onClick={() => handleMoveSkillOrder(category.id, sIdx, 'up')}
                                   disabled={sIdx === 0}
-                                  className="p-1.5 rounded-lg bg-white border border-slate-200 text-slate-600 disabled:opacity-25 cursor-pointer"
+                                  className="p-2 sm:p-1.5 rounded-lg bg-white border border-slate-200 text-slate-600 disabled:opacity-25 cursor-pointer"
                                   title="Mover para cima"
                                 >
                                   <MoveUp className="w-3 h-3" />
@@ -824,7 +824,7 @@ export const AdminSkillsPage: React.FC = () => {
                                 <button
                                   onClick={() => handleMoveSkillOrder(category.id, sIdx, 'down')}
                                   disabled={sIdx === catSkills.length - 1}
-                                  className="p-1.5 rounded-lg bg-white border border-slate-200 text-slate-600 disabled:opacity-25 cursor-pointer"
+                                  className="p-2 sm:p-1.5 rounded-lg bg-white border border-slate-200 text-slate-600 disabled:opacity-25 cursor-pointer"
                                   title="Mover para baixo"
                                 >
                                   <MoveDown className="w-3 h-3" />
@@ -832,7 +832,7 @@ export const AdminSkillsPage: React.FC = () => {
 
                                 <button
                                   onClick={() => handleEditSkill(skill)}
-                                  className="p-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200 text-[#2563EB] cursor-pointer"
+                                  className="p-2 sm:p-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200 text-[#2563EB] cursor-pointer"
                                   title="Editar competência"
                                 >
                                   <Edit2 className="w-3 h-3" />
@@ -846,7 +846,7 @@ export const AdminSkillsPage: React.FC = () => {
                                       name: skill.name,
                                     })
                                   }
-                                  className="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-600 cursor-pointer"
+                                  className="p-2 sm:p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-600 cursor-pointer"
                                   title="Excluir competência"
                                 >
                                   <Trash2 className="w-3 h-3" />
@@ -907,25 +907,25 @@ export const AdminSkillsPage: React.FC = () => {
 
       {/* CATEGORY MODAL (CREATE / EDIT) */}
       {isCatModalOpen && (
-        <div className="fixed inset-0 z-50 bg-[#0F172A]/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+        <div className="fixed inset-0 z-50 bg-[#0F172A]/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+          <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-2xl max-h-[90dvh] sm:max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
             {/* Modal Header */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-[#2563EB]">
+            <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 px-4 py-3 sm:px-6 sm:py-4 border-b border-slate-200 bg-slate-50 shrink-0">
+              <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                <div className="w-8 h-8 shrink-0 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-[#2563EB]">
                   <Layers className="w-4 h-4" />
                 </div>
-                <h2 className="font-display text-base font-bold text-[#172033]">
+                <h2 className="min-w-0 break-words font-display text-base font-bold leading-snug text-[#172033]">
                   {editingCategory ? 'Editar categoria' : 'Nova categoria de competências'}
                 </h2>
               </div>
 
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2 sm:gap-3 shrink-0 ml-auto">
                 <div className="flex items-center gap-1 bg-slate-200/70 p-1 rounded-lg">
                   <button
                     type="button"
                     onClick={() => setCatModalLang('pt')}
-                    className={`px-2.5 py-1 rounded text-xs font-semibold cursor-pointer ${
+                    className={`min-h-[34px] sm:min-h-0 px-2.5 py-1 rounded text-xs font-semibold cursor-pointer ${
                       catModalLang === 'pt' ? 'bg-[#2563EB] text-white' : 'text-slate-600'
                     }`}
                   >
@@ -934,7 +934,7 @@ export const AdminSkillsPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setCatModalLang('en')}
-                    className={`px-2.5 py-1 rounded text-xs font-semibold cursor-pointer ${
+                    className={`min-h-[34px] sm:min-h-0 px-2.5 py-1 rounded text-xs font-semibold cursor-pointer ${
                       catModalLang === 'en' ? 'bg-[#2563EB] text-white' : 'text-slate-600'
                     }`}
                   >
@@ -943,8 +943,10 @@ export const AdminSkillsPage: React.FC = () => {
                 </div>
 
                 <button
+                  type="button"
                   onClick={() => setIsCatModalOpen(false)}
-                  className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200/70 hover:text-[#172033] cursor-pointer"
+                  aria-label="Fechar modal"
+                  className="inline-flex min-h-[40px] min-w-[40px] sm:min-h-0 sm:min-w-0 items-center justify-center p-1.5 rounded-lg text-slate-500 hover:bg-slate-200/70 hover:text-[#172033] cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -952,7 +954,7 @@ export const AdminSkillsPage: React.FC = () => {
             </div>
 
             {/* Modal Form */}
-            <form onSubmit={handleSaveCategoryModal} className="p-6 space-y-5 overflow-y-auto flex-1">
+            <form onSubmit={handleSaveCategoryModal} className="p-4 sm:p-6 space-y-5 overflow-y-auto flex-1 min-h-0">
               <div>
                 <label className="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
                   Título da categoria ({catModalLang.toUpperCase()})
@@ -964,7 +966,7 @@ export const AdminSkillsPage: React.FC = () => {
                     catModalLang === 'pt' ? setCatTitlePt(e.target.value) : setCatTitleEn(e.target.value)
                   }
                   placeholder="Ex: Infraestrutura & Redes"
-                  className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none font-semibold"
+                  className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-base sm:text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none font-semibold"
                   required
                 />
               </div>
@@ -980,35 +982,35 @@ export const AdminSkillsPage: React.FC = () => {
                     catModalLang === 'pt' ? setCatDescPt(e.target.value) : setCatDescEn(e.target.value)
                   }
                   placeholder="Ex: Competências práticas aplicadas no gerenciamento de redes, servidores e segurança."
-                  className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none leading-relaxed"
+                  className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-base sm:text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none leading-relaxed"
                   required
                 />
               </div>
 
-              <div className="flex items-center justify-between p-3.5 bg-slate-50 border border-slate-200 rounded-xl">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 bg-slate-50 border border-slate-200 rounded-xl">
                 <span className="text-xs text-[#172033] font-semibold">Status de publicação da categoria</span>
                 <select
                   value={catStatus}
                   onChange={(e) => setCatStatus(e.target.value as any)}
-                  className="bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-[#172033] focus:outline-none focus:border-[#2563EB]"
+                  className="w-full sm:w-auto bg-white border border-slate-200 rounded-lg px-3 py-2 sm:py-1.5 text-base sm:text-xs text-[#172033] focus:outline-none focus:border-[#2563EB]"
                 >
                   <option value="published">Publicado (visível no site)</option>
                   <option value="draft">Rascunho (oculto)</option>
                 </select>
               </div>
 
-              <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-slate-200">
+              <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2 sm:gap-2.5 pt-4 border-t border-slate-200">
                 <button
                   type="button"
                   onClick={() => setIsCatModalOpen(false)}
-                  className="px-4 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold cursor-pointer"
+                  className="w-full sm:w-auto min-h-[44px] sm:min-h-0 px-4 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold cursor-pointer"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
                   id="save-cat-modal-btn"
-                  className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold shadow-xs cursor-pointer"
+                  className="w-full sm:w-auto min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-2 px-5 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold shadow-xs cursor-pointer"
                 >
                   <Save className="w-4 h-4" />
                   <span>Salvar categoria</span>
@@ -1021,25 +1023,25 @@ export const AdminSkillsPage: React.FC = () => {
 
       {/* SKILL ITEM MODAL (CREATE / EDIT) */}
       {isSkillModalOpen && (
-        <div className="fixed inset-0 z-50 bg-[#0F172A]/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+        <div className="fixed inset-0 z-50 bg-[#0F172A]/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+          <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-2xl max-h-[90dvh] sm:max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
             {/* Modal Header */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-[#2563EB]">
+            <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 px-4 py-3 sm:px-6 sm:py-4 border-b border-slate-200 bg-slate-50 shrink-0">
+              <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                <div className="w-8 h-8 shrink-0 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-[#2563EB]">
                   <Sparkles className="w-4 h-4" />
                 </div>
-                <h2 className="font-display text-base font-bold text-[#172033]">
+                <h2 className="min-w-0 break-words font-display text-base font-bold leading-snug text-[#172033]">
                   {editingSkill ? 'Editar competência' : 'Nova competência'}
                 </h2>
               </div>
 
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2 sm:gap-3 shrink-0 ml-auto">
                 <div className="flex items-center gap-1 bg-slate-200/70 p-1 rounded-lg">
                   <button
                     type="button"
                     onClick={() => setSkillModalLang('pt')}
-                    className={`px-2.5 py-1 rounded text-xs font-semibold cursor-pointer ${
+                    className={`min-h-[34px] sm:min-h-0 px-2.5 py-1 rounded text-xs font-semibold cursor-pointer ${
                       skillModalLang === 'pt' ? 'bg-[#2563EB] text-white' : 'text-slate-600'
                     }`}
                   >
@@ -1048,7 +1050,7 @@ export const AdminSkillsPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setSkillModalLang('en')}
-                    className={`px-2.5 py-1 rounded text-xs font-semibold cursor-pointer ${
+                    className={`min-h-[34px] sm:min-h-0 px-2.5 py-1 rounded text-xs font-semibold cursor-pointer ${
                       skillModalLang === 'en' ? 'bg-[#2563EB] text-white' : 'text-slate-600'
                     }`}
                   >
@@ -1057,8 +1059,10 @@ export const AdminSkillsPage: React.FC = () => {
                 </div>
 
                 <button
+                  type="button"
                   onClick={() => setIsSkillModalOpen(false)}
-                  className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200/70 hover:text-[#172033] cursor-pointer"
+                  aria-label="Fechar modal"
+                  className="inline-flex min-h-[40px] min-w-[40px] sm:min-h-0 sm:min-w-0 items-center justify-center p-1.5 rounded-lg text-slate-500 hover:bg-slate-200/70 hover:text-[#172033] cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -1066,7 +1070,7 @@ export const AdminSkillsPage: React.FC = () => {
             </div>
 
             {/* Modal Form */}
-            <form onSubmit={handleSaveSkillModal} className="p-6 space-y-5 overflow-y-auto flex-1">
+            <form onSubmit={handleSaveSkillModal} className="p-4 sm:p-6 space-y-5 overflow-y-auto flex-1 min-h-0">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
@@ -1077,7 +1081,7 @@ export const AdminSkillsPage: React.FC = () => {
                     value={skillName}
                     onChange={(e) => setSkillName(e.target.value)}
                     placeholder="Ex: Active Directory / GPO, pfSense, TypeScript"
-                    className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none font-semibold"
+                    className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-base sm:text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none font-semibold"
                     required
                   />
                 </div>
@@ -1089,7 +1093,7 @@ export const AdminSkillsPage: React.FC = () => {
                   <select
                     value={skillCategoryKey}
                     onChange={(e) => setSkillCategoryKey(e.target.value as any)}
-                    className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
+                    className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-base sm:text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none"
                   >
                     {CATEGORY_TAG_OPTIONS.map((opt) => (
                       <option key={opt.key} value={opt.key}>
@@ -1119,35 +1123,35 @@ export const AdminSkillsPage: React.FC = () => {
                       : setSkillAppliedContextEn(e.target.value)
                   }
                   placeholder="Ex: Implementação de regras de grupo para padronização de segurança em +300 computadores."
-                  className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none leading-relaxed"
+                  className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-base sm:text-xs text-[#172033] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 focus:outline-none leading-relaxed"
                   required
                 />
               </div>
 
-              <div className="flex items-center justify-between p-3.5 bg-slate-50 border border-slate-200 rounded-xl">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 bg-slate-50 border border-slate-200 rounded-xl">
                 <span className="text-xs text-[#172033] font-semibold">Status da competência</span>
                 <select
                   value={skillStatus}
                   onChange={(e) => setSkillStatus(e.target.value as any)}
-                  className="bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-[#172033] focus:outline-none focus:border-[#2563EB]"
+                  className="w-full sm:w-auto bg-white border border-slate-200 rounded-lg px-3 py-2 sm:py-1.5 text-base sm:text-xs text-[#172033] focus:outline-none focus:border-[#2563EB]"
                 >
                   <option value="published">Publicado (visível no site)</option>
                   <option value="draft">Rascunho (oculto)</option>
                 </select>
               </div>
 
-              <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-slate-200">
+              <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2 sm:gap-2.5 pt-4 border-t border-slate-200">
                 <button
                   type="button"
                   onClick={() => setIsSkillModalOpen(false)}
-                  className="px-4 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold cursor-pointer"
+                  className="w-full sm:w-auto min-h-[44px] sm:min-h-0 px-4 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold cursor-pointer"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
                   id="save-skill-modal-btn"
-                  className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold shadow-xs cursor-pointer"
+                  className="w-full sm:w-auto min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-2 px-5 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold shadow-xs cursor-pointer"
                 >
                   <Save className="w-4 h-4" />
                   <span>Salvar competência</span>

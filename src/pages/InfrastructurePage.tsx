@@ -97,7 +97,7 @@ export const InfrastructurePage: React.FC = () => {
               <section
                 key={area.id}
                 id={`infra-section-${area.id}`}
-                className="bg-white/5 backdrop-blur-md rounded-2xl p-7 sm:p-9 border border-white/10 space-y-6 shadow-xl"
+                className="bg-white/5 backdrop-blur-md rounded-2xl p-5 sm:p-9 border border-white/10 space-y-6 shadow-xl"
               >
                 {/* Area Header */}
                 <div className="flex items-center gap-3.5 pb-4 border-b border-white/10">
@@ -119,13 +119,13 @@ export const InfrastructurePage: React.FC = () => {
                   {area.items.map((item) => (
                     <div
                       key={item.id}
-                      className="bg-white/5 p-4.5 rounded-xl border border-white/10 hover:border-[#00D4E8]/40 transition-colors space-y-2.5"
+                      className="bg-white/5 p-4 sm:p-4.5 rounded-xl border border-white/10 hover:border-[#00D4E8]/40 transition-colors space-y-2.5 min-w-0"
                     >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-heading font-bold text-sm text-[#00D4E8]">
+                      <div className="flex flex-wrap items-start justify-between gap-x-2 gap-y-1.5 min-w-0">
+                        <span className="font-heading font-bold text-sm text-[#00D4E8] leading-snug min-w-0 break-words">
                           {item.technology}
                         </span>
-                        <TechBadge variant="dark" size="xs">
+                        <TechBadge variant="dark" size="xs" className="max-w-full">
                           {area.areaName}
                         </TechBadge>
                       </div>

@@ -72,6 +72,22 @@ export const AdminLayout: React.FC = () => {
     setMobileMenuOpen(false);
   }, [location.pathname, location.hash]);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [mobileMenuOpen]);
+
   const handleLogout = async () => {
     await logout();
     navigate('/admin/login');
@@ -179,7 +195,11 @@ export const AdminLayout: React.FC = () => {
 
       {/* Dark Navy Sidebar (Desktop collapsible + Mobile drawer) */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex flex-col bg-[#172033] text-slate-200 border-r border-white/10 transition-all duration-200 ease-out lg:sticky lg:top-0 lg:h-screen shrink-0 ${
+        id="admin-mobile-sidebar"
+        role={mobileMenuOpen ? 'dialog' : undefined}
+        aria-modal={mobileMenuOpen ? true : undefined}
+        aria-label={mobileMenuOpen ? 'Menu de navegação administrativa' : undefined}
+        className={`fixed inset-y-0 left-0 z-50 flex max-w-[85vw] flex-col bg-[#172033] text-slate-200 border-r border-white/10 transition-all duration-200 ease-out lg:sticky lg:top-0 lg:h-screen lg:max-w-none shrink-0 ${
           mobileMenuOpen ? 'translate-x-0 w-64' : '-translate-x-full w-64 lg:translate-x-0'
         } ${collapsed ? 'lg:w-[76px]' : 'lg:w-64'}`}
       >
@@ -211,7 +231,7 @@ export const AdminLayout: React.FC = () => {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(false)}
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-white/10 hover:text-white lg:hidden"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg p-2 text-slate-400 hover:bg-white/10 hover:text-white lg:hidden"
             aria-label="Fechar menu"
           >
             <X className="h-5 w-5" />
@@ -336,7 +356,7 @@ export const AdminLayout: React.FC = () => {
         </nav>
 
         {/* Sidebar Footer */}
-        <div className="shrink-0 border-t border-white/10 p-3 space-y-2.5">
+        <div className="shrink-0 border-t border-white/10 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] space-y-2.5">
           {collapsed && (
             <button
               type="button"
@@ -390,15 +410,17 @@ export const AdminLayout: React.FC = () => {
       {/* Main Column */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Compact Top Header */}
-        <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-4 border-b border-slate-200/90 bg-white/95 px-4 backdrop-blur-sm sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3 min-w-0">
+        <header className="sticky top-0 z-30 flex min-h-16 shrink-0 items-center justify-between gap-2 border-b border-slate-200/90 bg-white/95 px-4 backdrop-blur-sm sm:gap-4 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#172033] transition-colors hover:bg-slate-50 lg:hidden"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#172033] transition-colors hover:bg-slate-50 lg:hidden"
               aria-label="Abrir menu de navegação"
+              aria-expanded={mobileMenuOpen}
+              aria-controls="admin-mobile-sidebar"
             >
-              <Menu className="h-4 w-4" />
+              <Menu className="h-5 w-5" />
             </button>
 
             <div className="min-w-0">
@@ -448,17 +470,17 @@ export const AdminLayout: React.FC = () => {
               type="button"
               onClick={handleLogout}
               title="Sair"
-              className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-600 transition-colors hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700 cursor-pointer"
+              className="inline-flex h-11 min-w-[44px] items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-600 transition-colors hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700 cursor-pointer sm:h-9 sm:min-w-0"
               aria-label="Sair da conta"
             >
-              <LogOut className="h-3.5 w-3.5" />
+              <LogOut className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
               <span className="hidden sm:inline">Sair</span>
             </button>
           </div>
         </header>
 
         {/* Main Workspace Content */}
-        <main className="flex-1 w-full max-w-[1320px] mx-auto px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+        <main className="flex-1 min-w-0 w-full max-w-[1320px] mx-auto px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
           <Outlet />
         </main>
       </div>

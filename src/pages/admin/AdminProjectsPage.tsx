@@ -403,7 +403,7 @@ export const AdminProjectsPage: React.FC = () => {
           <button
             type="button"
             onClick={handleOpenNew}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-xs px-4 py-2.5 transition-colors shadow-xs"
+            className="inline-flex w-full sm:w-auto min-h-[44px] sm:min-h-0 items-center justify-center gap-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-xs px-4 py-2.5 transition-colors shadow-xs"
           >
             <Plus className="w-4 h-4" />
             <span>Novo Projeto</span>
@@ -465,7 +465,7 @@ export const AdminProjectsPage: React.FC = () => {
             return (
               <div
                 key={proj.id}
-                className="bg-white border border-slate-200 hover:border-slate-300 rounded-2xl p-5 shadow-xs transition-all flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
+                className="bg-white border border-slate-200 hover:border-slate-300 rounded-2xl p-4 sm:p-5 shadow-xs transition-all flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
               >
                 <div className="space-y-2 flex-1 min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
@@ -503,7 +503,7 @@ export const AdminProjectsPage: React.FC = () => {
                       />
                     )}
 
-                    <span className="text-[11px] text-slate-500 font-mono truncate">
+                    <span className="max-w-full break-all sm:truncate text-[11px] text-slate-500 font-mono">
                       /projetos/{proj.slug}
                     </span>
                   </div>
@@ -535,7 +535,7 @@ export const AdminProjectsPage: React.FC = () => {
                 </div>
 
                 {/* Actions */}
-                <div className="flex flex-wrap items-center justify-end gap-1.5 self-end md:self-center shrink-0">
+                <div className="flex flex-wrap items-center justify-end gap-1.5 w-full md:w-auto self-end md:self-center shrink-0">
                   {/* Reorder */}
                   <div className="flex items-center bg-slate-50 border border-slate-200 rounded-lg p-0.5">
                     <button
@@ -609,20 +609,20 @@ export const AdminProjectsPage: React.FC = () => {
       {isModalOpen && (
         <div className="fixed inset-0 z-50 bg-[#0F172A]/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
           <div
-            className="bg-white border border-slate-200 rounded-2xl max-w-5xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden my-auto"
+            className="bg-white border border-slate-200 rounded-2xl max-w-5xl w-full max-h-[92dvh] sm:max-h-[92vh] flex flex-col shadow-2xl overflow-hidden my-auto"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50/80">
-              <div className="flex items-center gap-3 min-w-0">
+            <div className="flex items-start sm:items-center justify-between gap-2 px-4 py-3.5 sm:px-6 sm:py-4 border-b border-slate-200 bg-slate-50/80 shrink-0">
+              <div className="flex items-start sm:items-center gap-3 min-w-0 flex-1">
                 <div className="w-9 h-9 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-[#2563EB] shrink-0">
                   <Layers className="w-5 h-5" />
                 </div>
-                <div className="min-w-0">
-                  <h3 className="font-display text-base font-bold text-[#172033] truncate">
+                <div className="min-w-0 flex-1">
+                  <h3 className="font-display text-base font-bold text-[#172033] break-words sm:truncate leading-snug">
                     {editingProject ? `Editar Case: ${formData.title}` : 'Criar Novo Case de Projeto'}
                   </h3>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-slate-500 break-words">
                     Formulário completo bilíngue com suporte a galeria de imagens do Storage
                   </p>
                 </div>
@@ -633,7 +633,7 @@ export const AdminProjectsPage: React.FC = () => {
                   type="button"
                   onClick={() => setIsModalOpen(false)}
                   aria-label="Fechar modal"
-                  className="text-slate-400 hover:text-slate-700 p-1.5 rounded-lg hover:bg-slate-200/70 transition-colors"
+                  className="inline-flex min-h-[40px] min-w-[40px] sm:min-h-0 sm:min-w-0 items-center justify-center text-slate-400 hover:text-slate-700 p-1.5 rounded-lg hover:bg-slate-200/70 transition-colors"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -641,11 +641,11 @@ export const AdminProjectsPage: React.FC = () => {
             </div>
 
             {/* Modal Tabs */}
-            <div className="flex items-center px-6 border-b border-slate-200 bg-slate-50/50 overflow-x-auto gap-1.5 py-2">
+            <div className="flex shrink-0 items-center px-4 sm:px-6 border-b border-slate-200 bg-slate-50/50 overflow-x-auto gap-1.5 py-2">
               <button
                 type="button"
                 onClick={() => setActiveTab('general')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5 ${
+                className={`shrink-0 min-h-[38px] sm:min-h-0 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5 ${
                   activeTab === 'general'
                     ? 'bg-[#2563EB] text-white shadow-xs'
                     : 'text-slate-600 hover:text-[#172033] hover:bg-slate-200/60'
@@ -658,7 +658,7 @@ export const AdminProjectsPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setActiveTab('content')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5 ${
+                className={`shrink-0 min-h-[38px] sm:min-h-0 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5 ${
                   activeTab === 'content'
                     ? 'bg-[#2563EB] text-white shadow-xs'
                     : 'text-slate-600 hover:text-[#172033] hover:bg-slate-200/60'
@@ -671,7 +671,7 @@ export const AdminProjectsPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setActiveTab('features')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5 ${
+                className={`shrink-0 min-h-[38px] sm:min-h-0 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5 ${
                   activeTab === 'features'
                     ? 'bg-[#2563EB] text-white shadow-xs'
                     : 'text-slate-600 hover:text-[#172033] hover:bg-slate-200/60'
@@ -684,7 +684,7 @@ export const AdminProjectsPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setActiveTab('gallery')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5 ${
+                className={`shrink-0 min-h-[38px] sm:min-h-0 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5 ${
                   activeTab === 'gallery'
                     ? 'bg-[#2563EB] text-white shadow-xs'
                     : 'text-slate-600 hover:text-[#172033] hover:bg-slate-200/60'
@@ -697,7 +697,7 @@ export const AdminProjectsPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setActiveTab('links')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5 ${
+                className={`shrink-0 min-h-[38px] sm:min-h-0 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5 ${
                   activeTab === 'links'
                     ? 'bg-[#2563EB] text-white shadow-xs'
                     : 'text-slate-600 hover:text-[#172033] hover:bg-slate-200/60'
@@ -709,7 +709,7 @@ export const AdminProjectsPage: React.FC = () => {
             </div>
 
             {/* Modal Form Body */}
-            <form onSubmit={handleSaveProject} className="flex-1 overflow-y-auto p-6 space-y-6 bg-white">
+            <form onSubmit={handleSaveProject} className="flex-1 min-h-0 overflow-y-auto p-4 sm:p-6 space-y-6 bg-white">
               {/* TAB 1: IDENTIFICATION & GENERAL STATUS */}
               {activeTab === 'general' && (
                 <div className="space-y-5">
@@ -719,22 +719,22 @@ export const AdminProjectsPage: React.FC = () => {
                       <label className="text-xs font-semibold text-slate-700">
                         Título do Projeto *
                       </label>
-                      <div className="flex gap-2">
+                      <div className="flex flex-col sm:flex-row gap-2">
                         <input
                           type="text"
                           required
                           value={formData.title}
                           onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                           placeholder="Ex: Operis — Plataforma Helpdesk Multi-Tenant"
-                          className="flex-1 bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-[#172033] placeholder-slate-400 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/15"
+                          className="flex-1 min-w-0 bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-base sm:text-xs text-[#172033] placeholder-slate-400 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/15"
                         />
                         <button
                           type="button"
                           onClick={handleGenerateSlug}
-                          className="px-3 py-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl text-xs text-[#2563EB] flex items-center gap-1.5 font-semibold transition-colors"
+                          className="w-full sm:w-auto min-h-[40px] sm:min-h-0 justify-center whitespace-nowrap px-3 py-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl text-xs text-[#2563EB] flex items-center gap-1.5 font-semibold transition-colors"
                           title="Gerar slug automático a partir do título"
                         >
-                          <Wand2 className="w-3.5 h-3.5" />
+                          <Wand2 className="w-3.5 h-3.5 shrink-0" />
                           <span>Gerar Slug</span>
                         </button>
                       </div>
@@ -751,7 +751,7 @@ export const AdminProjectsPage: React.FC = () => {
                         value={formData.slug}
                         onChange={(e) => setFormData({ ...formData, slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '') })}
                         placeholder="ex: operis"
-                        className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-[#172033] font-mono placeholder-slate-400 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/15"
+                        className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-base sm:text-xs text-[#172033] font-mono placeholder-slate-400 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/15"
                       />
                     </div>
 
@@ -766,7 +766,7 @@ export const AdminProjectsPage: React.FC = () => {
                         value={formData.category_pt}
                         onChange={(e) => setFormData({ ...formData, category_pt: e.target.value })}
                         placeholder="Ex: Sistemas Corporativos / Solução Interna"
-                        className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-[#172033] placeholder-slate-400 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/15"
+                        className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-base sm:text-xs text-[#172033] placeholder-slate-400 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/15"
                       />
                     </div>
 
@@ -781,7 +781,7 @@ export const AdminProjectsPage: React.FC = () => {
                         value={formData.category_en}
                         onChange={(e) => setFormData({ ...formData, category_en: e.target.value })}
                         placeholder="Ex: Enterprise Systems / Internal Solution"
-                        className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-[#172033] placeholder-slate-400 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/15"
+                        className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-base sm:text-xs text-[#172033] placeholder-slate-400 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/15"
                       />
                     </div>
 
@@ -800,7 +800,7 @@ export const AdminProjectsPage: React.FC = () => {
                             status_label_en: e.target.value === 'completed' ? 'Completed & Validated' : 'In Active Development',
                           })
                         }
-                        className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-[#172033] focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/15"
+                        className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-base sm:text-xs text-[#172033] focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/15"
                       >
                         <option value="in-development">Em Desenvolvimento (in-development)</option>
                         <option value="completed">Concluído (completed)</option>
@@ -815,7 +815,7 @@ export const AdminProjectsPage: React.FC = () => {
                       <select
                         value={formData.status}
                         onChange={(e) => setFormData({ ...formData, status: e.target.value as any })}
-                        className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-[#172033] focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/15"
+                        className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-base sm:text-xs text-[#172033] focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/15"
                       >
                         <option value="published">Publicado (visível a todos)</option>
                         <option value="draft">Rascunho (apenas admin)</option>
@@ -833,7 +833,7 @@ export const AdminProjectsPage: React.FC = () => {
                         value={formData.status_label_pt}
                         onChange={(e) => setFormData({ ...formData, status_label_pt: e.target.value })}
                         placeholder="Ex: Em Desenvolvimento Ativo"
-                        className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-[#172033] placeholder-slate-400 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/15"
+                        className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-base sm:text-xs text-[#172033] placeholder-slate-400 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/15"
                       />
                     </div>
 
@@ -846,7 +846,7 @@ export const AdminProjectsPage: React.FC = () => {
                         value={formData.status_label_en}
                         onChange={(e) => setFormData({ ...formData, status_label_en: e.target.value })}
                         placeholder="Ex: In Active Development"
-                        className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-[#172033] placeholder-slate-400 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/15"
+                        className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-base sm:text-xs text-[#172033] placeholder-slate-400 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/15"
                       />
                     </div>
 
@@ -874,7 +874,7 @@ export const AdminProjectsPage: React.FC = () => {
                             value={formData.badge_pt || ''}
                             onChange={(e) => setFormData({ ...formData, badge_pt: e.target.value })}
                             placeholder="Ex: Case Principal / Destaque"
-                            className="w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-[#172033] placeholder-slate-400 mt-1 focus:outline-none focus:border-[#2563EB]"
+                            className="w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-base sm:text-xs text-[#172033] placeholder-slate-400 mt-1 focus:outline-none focus:border-[#2563EB]"
                           />
                         </div>
                         <div>
@@ -884,7 +884,7 @@ export const AdminProjectsPage: React.FC = () => {
                             value={formData.badge_en || ''}
                             onChange={(e) => setFormData({ ...formData, badge_en: e.target.value })}
                             placeholder="Ex: Flagship Case"
-                            className="w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-[#172033] placeholder-slate-400 mt-1 focus:outline-none focus:border-[#2563EB]"
+                            className="w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-base sm:text-xs text-[#172033] placeholder-slate-400 mt-1 focus:outline-none focus:border-[#2563EB]"
                           />
                         </div>
                       </div>
@@ -900,7 +900,7 @@ export const AdminProjectsPage: React.FC = () => {
                         value={formData.subtitle_pt}
                         onChange={(e) => setFormData({ ...formData, subtitle_pt: e.target.value })}
                         placeholder="Ex: Sistema de Gestão de Incidentes com Isolamento Multi-Tenant"
-                        className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-[#172033] placeholder-slate-400 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/15"
+                        className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-base sm:text-xs text-[#172033] placeholder-slate-400 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/15"
                       />
                     </div>
 
@@ -913,7 +913,7 @@ export const AdminProjectsPage: React.FC = () => {
                         value={formData.subtitle_en}
                         onChange={(e) => setFormData({ ...formData, subtitle_en: e.target.value })}
                         placeholder="Ex: Multi-Tenant Incident Management with Row-Level Security"
-                        className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-[#172033] placeholder-slate-400 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/15"
+                        className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-base sm:text-xs text-[#172033] placeholder-slate-400 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/15"
                       />
                     </div>
 
@@ -928,7 +928,7 @@ export const AdminProjectsPage: React.FC = () => {
                         value={formData.short_summary_pt}
                         onChange={(e) => setFormData({ ...formData, short_summary_pt: e.target.value })}
                         placeholder="Síntese de 2 a 3 linhas sobre o projeto para o card da home..."
-                        className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-[#172033] placeholder-slate-400 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/15"
+                        className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-base sm:text-xs text-[#172033] placeholder-slate-400 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/15"
                       />
                     </div>
 
@@ -942,7 +942,7 @@ export const AdminProjectsPage: React.FC = () => {
                         value={formData.short_summary_en}
                         onChange={(e) => setFormData({ ...formData, short_summary_en: e.target.value })}
                         placeholder="2-3 sentence summary for the homepage card..."
-                        className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-[#172033] placeholder-slate-400 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/15"
+                        className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-base sm:text-xs text-[#172033] placeholder-slate-400 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/15"
                       />
                     </div>
                   </div>
@@ -964,7 +964,7 @@ export const AdminProjectsPage: React.FC = () => {
                         value={formData.problem_pt}
                         onChange={(e) => setFormData({ ...formData, problem_pt: e.target.value })}
                         placeholder="Qual dor ou gargalo operacional motivou a criação do projeto?"
-                        className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-[#172033] placeholder-slate-400 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/15"
+                        className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-base sm:text-xs text-[#172033] placeholder-slate-400 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/15"
                       />
                     </div>
 
@@ -978,7 +978,7 @@ export const AdminProjectsPage: React.FC = () => {
                         value={formData.problem_en}
                         onChange={(e) => setFormData({ ...formData, problem_en: e.target.value })}
                         placeholder="What operational pain point motivated the project?"
-                        className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-[#172033] placeholder-slate-400 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/15"
+                        className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-base sm:text-xs text-[#172033] placeholder-slate-400 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/15"
                       />
                     </div>
                   </div>
@@ -995,7 +995,7 @@ export const AdminProjectsPage: React.FC = () => {
                         value={formData.solution_pt}
                         onChange={(e) => setFormData({ ...formData, solution_pt: e.target.value })}
                         placeholder="Como a aplicação resolve o problema tecnicamente?"
-                        className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-[#172033] placeholder-slate-400 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/15"
+                        className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-base sm:text-xs text-[#172033] placeholder-slate-400 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/15"
                       />
                     </div>
 
@@ -1009,7 +1009,7 @@ export const AdminProjectsPage: React.FC = () => {
                         value={formData.solution_en}
                         onChange={(e) => setFormData({ ...formData, solution_en: e.target.value })}
                         placeholder="How does the system resolve the issue technically?"
-                        className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-[#172033] placeholder-slate-400 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/15"
+                        className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-base sm:text-xs text-[#172033] placeholder-slate-400 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/15"
                       />
                     </div>
                   </div>
@@ -1026,7 +1026,7 @@ export const AdminProjectsPage: React.FC = () => {
                         value={formData.architecture_overview_pt}
                         onChange={(e) => setFormData({ ...formData, architecture_overview_pt: e.target.value })}
                         placeholder="Estrutura de camadas, desacoplamento e fluxo de dados..."
-                        className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-[#172033] placeholder-slate-400 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/15"
+                        className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-base sm:text-xs text-[#172033] placeholder-slate-400 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/15"
                       />
                     </div>
 
@@ -1040,7 +1040,7 @@ export const AdminProjectsPage: React.FC = () => {
                         value={formData.architecture_overview_en}
                         onChange={(e) => setFormData({ ...formData, architecture_overview_en: e.target.value })}
                         placeholder="Layered structure, decoupling and data flow..."
-                        className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-[#172033] placeholder-slate-400 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/15"
+                        className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-base sm:text-xs text-[#172033] placeholder-slate-400 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/15"
                       />
                     </div>
                   </div>
@@ -1056,7 +1056,7 @@ export const AdminProjectsPage: React.FC = () => {
                         value={formData.architecture_diagram_description_pt || ''}
                         onChange={(e) => setFormData({ ...formData, architecture_diagram_description_pt: e.target.value })}
                         placeholder="Ex: React SPA → Supabase Auth → PostgreSQL RLS → JSON Response"
-                        className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-[#172033] font-mono placeholder-slate-400 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/15"
+                        className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-base sm:text-xs text-[#172033] font-mono placeholder-slate-400 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/15"
                       />
                     </div>
 
@@ -1069,14 +1069,14 @@ export const AdminProjectsPage: React.FC = () => {
                         value={formData.architecture_diagram_description_en || ''}
                         onChange={(e) => setFormData({ ...formData, architecture_diagram_description_en: e.target.value })}
                         placeholder="Ex: React SPA → Supabase Auth → PostgreSQL RLS → JSON Response"
-                        className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-[#172033] font-mono placeholder-slate-400 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/15"
+                        className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-base sm:text-xs text-[#172033] font-mono placeholder-slate-400 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/15"
                       />
                     </div>
                   </div>
 
                   {/* Highlights List */}
                   <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-xs font-bold text-[#172033] uppercase tracking-wider">
                         Destaques da Arquitetura (Highlights)
                       </span>
@@ -1108,7 +1108,7 @@ export const AdminProjectsPage: React.FC = () => {
                               setFormData({ ...formData, architecture_highlights_pt: updated });
                             }}
                             placeholder={`Destaque #${index + 1} em Português...`}
-                            className="w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-[#172033] placeholder-slate-400 focus:outline-none focus:border-[#2563EB]"
+                            className="w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-base sm:text-xs text-[#172033] placeholder-slate-400 focus:outline-none focus:border-[#2563EB]"
                           />
                           <input
                             type="text"
@@ -1119,7 +1119,7 @@ export const AdminProjectsPage: React.FC = () => {
                               setFormData({ ...formData, architecture_highlights_en: updated });
                             }}
                             placeholder={`Highlight #${index + 1} in English...`}
-                            className="w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-[#172033] placeholder-slate-400 focus:outline-none focus:border-[#2563EB]"
+                            className="w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-base sm:text-xs text-[#172033] placeholder-slate-400 focus:outline-none focus:border-[#2563EB]"
                           />
                         </div>
                         <button
@@ -1149,7 +1149,7 @@ export const AdminProjectsPage: React.FC = () => {
                 <div className="space-y-5">
                   {/* Features List */}
                   <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-xs font-bold text-[#172033] uppercase tracking-wider">
                         Funcionalidades Principais (Features)
                       </span>
@@ -1181,7 +1181,7 @@ export const AdminProjectsPage: React.FC = () => {
                               setFormData({ ...formData, features_pt: updated });
                             }}
                             placeholder={`Funcionalidade #${index + 1} (PT)...`}
-                            className="w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-[#172033] placeholder-slate-400 focus:outline-none focus:border-[#2563EB]"
+                            className="w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-base sm:text-xs text-[#172033] placeholder-slate-400 focus:outline-none focus:border-[#2563EB]"
                           />
                           <input
                             type="text"
@@ -1192,7 +1192,7 @@ export const AdminProjectsPage: React.FC = () => {
                               setFormData({ ...formData, features_en: updated });
                             }}
                             placeholder={`Feature #${index + 1} (EN)...`}
-                            className="w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-[#172033] placeholder-slate-400 focus:outline-none focus:border-[#2563EB]"
+                            className="w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-base sm:text-xs text-[#172033] placeholder-slate-400 focus:outline-none focus:border-[#2563EB]"
                           />
                         </div>
                         <button
@@ -1217,10 +1217,10 @@ export const AdminProjectsPage: React.FC = () => {
 
                   {/* Technologies List */}
                   <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-xs font-bold text-[#172033] uppercase tracking-wider flex items-center gap-1.5">
-                        <Cpu className="w-4 h-4 text-[#2563EB]" />
-                        Tecnologias Utilizadas & Papel da Ferramenta
+                        <Cpu className="w-4 h-4 shrink-0 text-[#2563EB]" />
+                        <span>Tecnologias Utilizadas & Papel da Ferramenta</span>
                       </span>
                       <button
                         type="button"
@@ -1249,7 +1249,7 @@ export const AdminProjectsPage: React.FC = () => {
                               setFormData({ ...formData, technologies: updated });
                             }}
                             placeholder="Nome (ex: PostgreSQL)"
-                            className="w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-[#172033] font-semibold placeholder-slate-400 focus:outline-none focus:border-[#2563EB]"
+                            className="w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-base sm:text-xs text-[#172033] font-semibold placeholder-slate-400 focus:outline-none focus:border-[#2563EB]"
                           />
                         </div>
                         <div>
@@ -1262,10 +1262,10 @@ export const AdminProjectsPage: React.FC = () => {
                               setFormData({ ...formData, technologies: updated });
                             }}
                             placeholder="Papel no projeto (PT)"
-                            className="w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-slate-700 placeholder-slate-400 focus:outline-none focus:border-[#2563EB]"
+                            className="w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-base sm:text-xs text-slate-700 placeholder-slate-400 focus:outline-none focus:border-[#2563EB]"
                           />
                         </div>
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-2 min-w-0">
                           <input
                             type="text"
                             value={tech.role_en || ''}
@@ -1275,7 +1275,7 @@ export const AdminProjectsPage: React.FC = () => {
                               setFormData({ ...formData, technologies: updated });
                             }}
                             placeholder="Role in project (EN)"
-                            className="flex-1 bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-slate-700 placeholder-slate-400 focus:outline-none focus:border-[#2563EB]"
+                            className="flex-1 min-w-0 bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-base sm:text-xs text-slate-700 placeholder-slate-400 focus:outline-none focus:border-[#2563EB]"
                           />
                           <button
                             type="button"
@@ -1283,7 +1283,7 @@ export const AdminProjectsPage: React.FC = () => {
                               const updated = formData.technologies.filter((_, i) => i !== index);
                               setFormData({ ...formData, technologies: updated.length ? updated : [{ name: '', role_pt: '', role_en: '' }] });
                             }}
-                            className="text-rose-600 hover:bg-rose-50 rounded-md p-1.5 transition-colors"
+                            className="shrink-0 text-rose-600 hover:bg-rose-50 rounded-md p-2 sm:p-1.5 transition-colors"
                             title="Remover tecnologia"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -1308,7 +1308,7 @@ export const AdminProjectsPage: React.FC = () => {
                           value={formData.daniel_role_title_pt}
                           onChange={(e) => setFormData({ ...formData, daniel_role_title_pt: e.target.value })}
                           placeholder="Ex: Arquiteto de Software e Desenvolvedor Fullstack"
-                          className="w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-[#172033] placeholder-slate-400 mt-1 focus:outline-none focus:border-[#2563EB]"
+                          className="w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-base sm:text-xs text-[#172033] placeholder-slate-400 mt-1 focus:outline-none focus:border-[#2563EB]"
                         />
                       </div>
                       <div>
@@ -1318,13 +1318,13 @@ export const AdminProjectsPage: React.FC = () => {
                           value={formData.daniel_role_title_en}
                           onChange={(e) => setFormData({ ...formData, daniel_role_title_en: e.target.value })}
                           placeholder="Ex: Software Architect & Fullstack Developer"
-                          className="w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-[#172033] placeholder-slate-400 mt-1 focus:outline-none focus:border-[#2563EB]"
+                          className="w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-base sm:text-xs text-[#172033] placeholder-slate-400 mt-1 focus:outline-none focus:border-[#2563EB]"
                         />
                       </div>
                     </div>
 
                     <div className="space-y-2 pt-2">
-                      <div className="flex items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="text-[11px] font-bold text-slate-600 uppercase">
                           Contribuições Específicas de Daniel
                         </span>
@@ -1356,7 +1356,7 @@ export const AdminProjectsPage: React.FC = () => {
                                 setFormData({ ...formData, daniel_role_contributions_pt: updated });
                               }}
                               placeholder={`Contribuição #${index + 1} (PT)...`}
-                              className="w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-[#172033] placeholder-slate-400 focus:outline-none focus:border-[#2563EB]"
+                              className="w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-base sm:text-xs text-[#172033] placeholder-slate-400 focus:outline-none focus:border-[#2563EB]"
                             />
                             <input
                               type="text"
@@ -1367,7 +1367,7 @@ export const AdminProjectsPage: React.FC = () => {
                                 setFormData({ ...formData, daniel_role_contributions_en: updated });
                               }}
                               placeholder={`Contribution #${index + 1} (EN)...`}
-                              className="w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-[#172033] placeholder-slate-400 focus:outline-none focus:border-[#2563EB]"
+                              className="w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-base sm:text-xs text-[#172033] placeholder-slate-400 focus:outline-none focus:border-[#2563EB]"
                             />
                           </div>
                           <button
@@ -1449,29 +1449,42 @@ export const AdminProjectsPage: React.FC = () => {
                           className="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col md:flex-row gap-4 items-start"
                         >
                           {/* Image Thumbnail Preview */}
-                          <div className="w-full md:w-48 aspect-video bg-slate-100 rounded-lg border border-slate-200 overflow-hidden shrink-0 relative group">
-                            {item.imageUrl ? (
-                              <img
-                                src={item.imageUrl}
-                                alt={item.title_pt || item.title || 'Screenshot'}
-                                referrerPolicy="no-referrer"
-                                className="w-full h-full object-cover"
-                              />
-                            ) : (
-                              <div className="w-full h-full flex items-center justify-center text-slate-400">
-                                <ImageIcon className="w-6 h-6" />
-                              </div>
-                            )}
+                          <div className="w-full md:w-48 shrink-0 space-y-2">
+                            <div className="w-full aspect-video bg-slate-100 rounded-lg border border-slate-200 overflow-hidden relative group">
+                              {item.imageUrl ? (
+                                <img
+                                  src={item.imageUrl}
+                                  alt={item.title_pt || item.title || 'Screenshot'}
+                                  referrerPolicy="no-referrer"
+                                  className="w-full h-full object-cover"
+                                />
+                              ) : (
+                                <div className="w-full h-full flex items-center justify-center text-slate-400">
+                                  <ImageIcon className="w-6 h-6" />
+                                </div>
+                              )}
 
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setTargetGalleryIndex(gIdx);
+                                  setIsMediaPickerOpen(true);
+                                }}
+                                className="hidden sm:flex absolute inset-0 bg-[#0F172A]/60 opacity-0 group-hover:opacity-100 transition-opacity items-center justify-center text-[10px] text-white font-semibold gap-1"
+                              >
+                                <Edit2 className="w-3 h-3" />
+                                <span>Trocar Imagem</span>
+                              </button>
+                            </div>
                             <button
                               type="button"
                               onClick={() => {
                                 setTargetGalleryIndex(gIdx);
                                 setIsMediaPickerOpen(true);
                               }}
-                              className="absolute inset-0 bg-[#0F172A]/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-[10px] text-white font-semibold gap-1"
+                              className="flex sm:hidden w-full min-h-[40px] items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#172033] hover:bg-slate-50"
                             >
-                              <Edit2 className="w-3 h-3" />
+                              <Edit2 className="w-3.5 h-3.5 text-[#2563EB]" />
                               <span>Trocar Imagem</span>
                             </button>
                           </div>
@@ -1490,7 +1503,7 @@ export const AdminProjectsPage: React.FC = () => {
                                     setFormData({ ...formData, gallery: updated });
                                   }}
                                   placeholder="Ex: Visão do Dashboard Principal"
-                                  className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-[#172033] placeholder-slate-400 mt-0.5 focus:outline-none focus:border-[#2563EB]"
+                                  className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 text-base sm:text-xs text-[#172033] placeholder-slate-400 mt-0.5 focus:outline-none focus:border-[#2563EB]"
                                 />
                               </div>
                               <div>
@@ -1504,7 +1517,7 @@ export const AdminProjectsPage: React.FC = () => {
                                     setFormData({ ...formData, gallery: updated });
                                   }}
                                   placeholder="Ex: Main Dashboard View"
-                                  className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-[#172033] placeholder-slate-400 mt-0.5 focus:outline-none focus:border-[#2563EB]"
+                                  className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 text-base sm:text-xs text-[#172033] placeholder-slate-400 mt-0.5 focus:outline-none focus:border-[#2563EB]"
                                 />
                               </div>
                             </div>
@@ -1521,7 +1534,7 @@ export const AdminProjectsPage: React.FC = () => {
                                     setFormData({ ...formData, gallery: updated });
                                   }}
                                   placeholder="Ex: Painel com métricas consolidadas em tempo real"
-                                  className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-[#172033] placeholder-slate-400 mt-0.5 focus:outline-none focus:border-[#2563EB]"
+                                  className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 text-base sm:text-xs text-[#172033] placeholder-slate-400 mt-0.5 focus:outline-none focus:border-[#2563EB]"
                                 />
                               </div>
                               <div>
@@ -1535,7 +1548,7 @@ export const AdminProjectsPage: React.FC = () => {
                                     setFormData({ ...formData, gallery: updated });
                                   }}
                                   placeholder="Ex: Real-time aggregated ticket metrics"
-                                  className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-[#172033] placeholder-slate-400 mt-0.5 focus:outline-none focus:border-[#2563EB]"
+                                  className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 text-base sm:text-xs text-[#172033] placeholder-slate-400 mt-0.5 focus:outline-none focus:border-[#2563EB]"
                                 />
                               </div>
                             </div>
@@ -1552,7 +1565,7 @@ export const AdminProjectsPage: React.FC = () => {
                                     setFormData({ ...formData, gallery: updated });
                                   }}
                                   placeholder="Ex: Dashboard Operis em produção"
-                                  className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-[#172033] placeholder-slate-400 mt-0.5 focus:outline-none focus:border-[#2563EB]"
+                                  className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 text-base sm:text-xs text-[#172033] placeholder-slate-400 mt-0.5 focus:outline-none focus:border-[#2563EB]"
                                 />
                               </div>
                               <div>
@@ -1566,7 +1579,7 @@ export const AdminProjectsPage: React.FC = () => {
                                     setFormData({ ...formData, gallery: updated });
                                   }}
                                   placeholder="Ex: Live Operis dashboard console"
-                                  className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-[#172033] placeholder-slate-400 mt-0.5 focus:outline-none focus:border-[#2563EB]"
+                                  className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 text-base sm:text-xs text-[#172033] placeholder-slate-400 mt-0.5 focus:outline-none focus:border-[#2563EB]"
                                 />
                               </div>
                             </div>
@@ -1674,7 +1687,7 @@ export const AdminProjectsPage: React.FC = () => {
                                 setFormData({ ...formData, links: updated });
                               }}
                               placeholder="Rótulo (ex: Repositório GitHub)"
-                              className="w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-[#172033] font-medium placeholder-slate-400 focus:outline-none focus:border-[#2563EB]"
+                              className="w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-base sm:text-xs text-[#172033] font-medium placeholder-slate-400 focus:outline-none focus:border-[#2563EB]"
                             />
                           </div>
                           <div>
@@ -1687,10 +1700,10 @@ export const AdminProjectsPage: React.FC = () => {
                                 setFormData({ ...formData, links: updated });
                               }}
                               placeholder="URL (ex: https://github.com/...)"
-                              className="w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-[#172033] font-mono placeholder-slate-400 focus:outline-none focus:border-[#2563EB]"
+                              className="w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-base sm:text-xs text-[#172033] font-mono placeholder-slate-400 focus:outline-none focus:border-[#2563EB]"
                             />
                           </div>
-                          <div className="flex items-center gap-2">
+                          <div className="flex items-center gap-2 min-w-0">
                             <select
                               value={link.type}
                               onChange={(e) => {
@@ -1698,7 +1711,7 @@ export const AdminProjectsPage: React.FC = () => {
                                 updated[lIdx] = { ...updated[lIdx], type: e.target.value as any };
                                 setFormData({ ...formData, links: updated });
                               }}
-                              className="flex-1 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-700 focus:outline-none focus:border-[#2563EB]"
+                              className="flex-1 min-w-0 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-base sm:text-xs text-slate-700 focus:outline-none focus:border-[#2563EB]"
                             >
                               <option value="github">GitHub</option>
                               <option value="demo">Demonstração / Live</option>
@@ -1711,7 +1724,7 @@ export const AdminProjectsPage: React.FC = () => {
                                 const updated = formData.links.filter((_, i) => i !== lIdx);
                                 setFormData({ ...formData, links: updated });
                               }}
-                              className="text-rose-600 hover:bg-rose-50 rounded-md p-1.5 transition-colors"
+                              className="shrink-0 text-rose-600 hover:bg-rose-50 rounded-md p-2 sm:p-1.5 transition-colors"
                               title="Remover link"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
@@ -1725,11 +1738,11 @@ export const AdminProjectsPage: React.FC = () => {
               )}
 
               {/* Modal Footer */}
-              <div className="flex items-center justify-between pt-4 border-t border-slate-200">
+              <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-2.5 pt-4 border-t border-slate-200">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-[#172033] rounded-xl hover:bg-slate-100 transition-colors"
+                  className="w-full sm:w-auto min-h-[44px] sm:min-h-0 px-4 py-2 text-xs font-semibold text-slate-600 hover:text-[#172033] rounded-xl hover:bg-slate-100 transition-colors"
                 >
                   Cancelar
                 </button>
@@ -1737,7 +1750,7 @@ export const AdminProjectsPage: React.FC = () => {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-xs px-5 py-2.5 rounded-xl flex items-center gap-2 transition-colors disabled:opacity-50 shadow-xs"
+                  className="w-full sm:w-auto min-h-[44px] sm:min-h-0 bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-xs px-5 py-2.5 rounded-xl flex items-center justify-center gap-2 transition-colors disabled:opacity-50 shadow-xs"
                 >
                   {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <CheckCircle2 className="w-4 h-4" />}
                   <span>{editingProject ? 'Salvar Alterações do Projeto' : 'Publicar Novo Projeto'}</span>

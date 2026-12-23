@@ -36,25 +36,25 @@ export const AdminSplitEditorLayout: React.FC<AdminSplitEditorLayoutProps> = ({
           <button
             type="button"
             onClick={() => setMobileTab('editor')}
-            className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition-colors ${
+            className={`flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition-colors ${
               mobileTab === 'editor'
                 ? 'bg-[#172033] text-white'
                 : 'text-slate-600 hover:text-[#172033]'
             }`}
           >
-            <PenLine className="h-3.5 w-3.5" />
+            <PenLine className="h-3.5 w-3.5 shrink-0" />
             {editorLabel}
           </button>
           <button
             type="button"
             onClick={() => setMobileTab('preview')}
-            className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition-colors ${
+            className={`flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition-colors ${
               mobileTab === 'preview'
                 ? 'bg-[#172033] text-white'
                 : 'text-slate-600 hover:text-[#172033]'
             }`}
           >
-            <Eye className="h-3.5 w-3.5" />
+            <Eye className="h-3.5 w-3.5 shrink-0" />
             {previewLabel}
           </button>
         </div>

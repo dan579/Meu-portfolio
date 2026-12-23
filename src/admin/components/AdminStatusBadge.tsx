@@ -68,9 +68,9 @@ export const AdminStatusBadge: React.FC<AdminStatusBadgeProps> = ({
   const styles = variantClasses[variant];
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-[11px] font-semibold tracking-tight ${styles.wrapper} ${className}`}
+      className={`inline-flex max-w-full items-center gap-1.5 rounded-md border px-2 py-0.5 text-[11px] font-semibold tracking-tight whitespace-normal break-words sm:whitespace-nowrap ${styles.wrapper} ${className}`}
     >
-      {dot && <span className={`h-1.5 w-1.5 rounded-full ${styles.dot}`} />}
+      {dot && <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${styles.dot}`} />}
       {icon}
       <span>{label}</span>
     </span>
